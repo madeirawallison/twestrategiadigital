@@ -17,13 +17,19 @@
   --cream:#fbf6fb;
   --white:#ffffff;
   --sand:#f4d8ef;
-  --gold:#d539b4;
+  --gold:#d539b4;      /* rosa decorativo: títulos grandes, números e fundos escuros */
+  --gold-ink:#b02aad;  /* rosa de texto e botões (padrão --pink-ink da home): 5,55:1 com branco */
   --gold-soft:#f5c8ee;
   --dark:#1b1024;
   --dark2:#3a1646;
   --purple:#5c1e63;
   --line: rgba(23,18,29,.1);
   --line-light: rgba(255,255,255,.14);
+  /* tokens (base 4px), iguais aos da home */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
+  --space-6:32px; --space-7:48px; --space-8:64px; --space-9:80px; --space-10:96px;
+  --section-y:clamp(56px,8vw,88px); --card-pad:clamp(20px,2.5vw,28px); --grid-gap:clamp(16px,2vw,24px);
+  --radius-sm:12px; --radius-md:20px; --radius-lg:28px; --radius-pill:999px;
 }
 
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -48,9 +54,9 @@ h1,h2,h3{font-family:'Cormorant Garamond', serif; font-weight:600; letter-spacin
 .eyebrow{
   display:inline-flex; align-items:center; gap:.6em;
   font-size:12px; letter-spacing:.2em; text-transform:uppercase;
-  font-weight:700; color:var(--gold); margin-bottom:18px;
+  font-weight:700; color:var(--gold-ink); margin-bottom:18px;
 }
-.eyebrow::before{content:''; width:30px; height:1px; background:var(--gold); display:inline-block;}
+.eyebrow::before{content:''; width:30px; height:1px; background:var(--gold-ink); display:inline-block;}
 .eyebrow.on-dark{color:var(--gold-soft);}
 .eyebrow.on-dark::before{background:var(--gold-soft);}
 
@@ -59,12 +65,12 @@ h1,h2,h3{font-family:'Cormorant Garamond', serif; font-weight:600; letter-spacin
   display:inline-flex; align-items:center; justify-content:center; gap:10px;
   font-family:'Inter',sans-serif; font-weight:700; font-size:15.5px;
   padding:18px 34px; border-radius:100px; text-decoration:none;
-  background:var(--gold); color:#fff;
+  background:var(--gold-ink); color:#fff;
   box-shadow:0 14px 30px -10px rgba(213,57,180,.55);
   transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
   border:none; cursor:pointer; white-space:nowrap;
 }
-.btn:hover{ transform:translateY(-2px); box-shadow:0 18px 36px -8px rgba(213,57,180,.65); background:#c22ea4;}
+.btn:hover{ transform:translateY(-2px); box-shadow:0 18px 36px -8px rgba(213,57,180,.65); background:#9a2397;}
 .btn svg{width:18px; height:18px; flex:none;}
 .btn-row{ display:flex; justify-content:center; margin:38px 0 6px; }
 .btn-sub{
@@ -135,7 +141,7 @@ h1,h2,h3{font-family:'Cormorant Garamond', serif; font-weight:600; letter-spacin
 .hero .btn-sub{ text-align:left; }
 
 /* ---------------- SECTION GENERIC ---------------- */
-section{ padding:88px 0; }
+section{ padding:var(--section-y) 0; }
 .section-cream{ background:var(--cream); }
 .section-white{ background:var(--white); }
 .section-dark{
@@ -157,7 +163,7 @@ h2.title em{ color:var(--gold); font-style:italic; font-weight:500; }
   font-size:clamp(22px,2.6vw,28px); color:var(--ink); max-width:680px; margin:34px auto 0;
   line-height:1.5;
 }
-.problem-quote .hl{ color:var(--gold); }
+.problem-quote .hl{ color:var(--gold-ink); }
 
 /* ---------------- SOLUTION ---------------- */
 .solution{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
@@ -222,10 +228,10 @@ h2.title em{ color:var(--gold); font-style:italic; font-weight:500; }
 .price-tag{
   display:inline-flex; align-items:baseline; gap:14px; margin:26px 0 8px;
 }
-.price-old{ font-size:20px; color:rgba(255,255,255,.5); text-decoration:line-through; font-family:'Inter'; }
+.price-old{ font-size:20px; color:rgba(255,255,255,.66); text-decoration:line-through; font-family:'Inter'; }
 .price-new{ font-family:'Cormorant Garamond'; font-weight:700; font-size:64px; color:var(--gold-soft); }
-.price-new sup{ font-size:26px; top:-24px; position:relative; }
-.price-note{ font-size:13.5px; color:rgba(255,255,255,.55); letter-spacing:.04em; margin-bottom:10px; }
+.price-new sup{ font-size:.45em; vertical-align:baseline; position:static; margin-right:.05em; }
+.price-note{ font-size:13.5px; color:rgba(255,255,255,.72); letter-spacing:.04em; margin-bottom:10px; }
 
 /* ---------------- FINAL CTA ---------------- */
 .final{ text-align:center; }
@@ -241,7 +247,9 @@ footer a{ color:var(--gold-soft); text-decoration:none; }
 /* ---------------- RESPONSIVE ---------------- */
 @media (max-width:860px){
   .hero .wrap{ grid-template-columns:1fr; }
-  .hero-visual{ order:-1; }
+  /* celular: título e botão primeiro, foto menor depois */
+  .hero-visual{ justify-self:center; margin-top:var(--space-6); }
+  .hero-photo-frame{ width:240px; max-width:100%; }
   .hero .btn-row, .hero .btn-sub{ text-align:center; justify-content:center; }
   .solution{ grid-template-columns:1fr; gap:32px; }
   .solution-num{ font-size:80px; }
@@ -249,18 +257,43 @@ footer a{ color:var(--gold-soft); text-decoration:none; }
   .about{ grid-template-columns:1fr; }
   .about-photo{ max-width:340px; margin:0 auto; }
   .foryou{ padding:40px 26px; }
-  section{ padding:64px 0; }
+  section{ padding:var(--section-y) 0; }
   .price-new{ font-size:46px; }
 }
 @media (max-width:480px){
   .btn{ width:100%; }
   .btn-row{ padding:0 8px; }
+  /* 320 a 360px: o texto do botão pode quebrar em vez de estourar a largura */
+  .btn-row .btn{ white-space:normal; text-align:center; padding:16px 24px; }
+  .nav .btn{ width:auto; flex:none; }
+  .nav-logo{ font-size:18px; line-height:1.2; }
+}
+
+/* textos claros sobre os fundos escuros do topo e da oferta */
+.hero .btn-sub, .pricing .btn-sub{ color:rgba(255,255,255,.72); }
+
+/* texto só para leitor de tela */
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+/* acessibilidade: skip link e foco visível (padrão da home) */
+.skip{ position:absolute; left:-9999px; top:0; z-index:100; background:#fff; color:#1a1026; padding:.75rem 1rem; border-radius:0 0 12px 0; font-weight:800; text-decoration:none; }
+.skip:focus{ left:0; }
+a:focus-visible, button:focus-visible{ outline:3px solid #ffd23f; outline-offset:3px; }
+.section-cream a:focus-visible, .section-white a:focus-visible{ outline-color:var(--purple); }
+.section-cream .foryou a:focus-visible{ outline-color:#ffd23f; }
+main:focus{ outline:none; }
+
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  .btn{ transition:none; }
+  .btn:hover{ transform:none; }
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<nav class="nav">
+<nav class="nav" aria-label="Topo">
   <div class="wrap">
     <div class="nav-logo">Tawana Madeira <span>&middot; Estratégia Digital</span></div>
     <a class="btn" href="https://pay.hotmart.com/O106856620J" target="_blank" rel="noopener">Quero o guia</a>
@@ -268,16 +301,17 @@ footer a{ color:var(--gold-soft); text-decoration:none; }
 </nav>
 
 <!-- HERO -->
-<header class="hero">
+<main id="conteudo" tabindex="-1">
+<section class="hero">
   <div class="wrap">
     <div>
       <span class="eyebrow on-dark">Guia prático &middot; Reels &amp; conteúdo</span>
       <h1 class="hero-title">Os primeiros <em>3 segundos</em> decidem se o seu conteúdo será assistido ou ignorado.</h1>
       <p class="hero-sub">É nesse intervalo que as pessoas escolhem ficar ou deslizar para o próximo vídeo. Você pode ter uma boa ideia, um conteúdo valioso e uma edição impecável, mas se a abertura não despertar interesse, grande parte das pessoas nunca chegará até a sua mensagem.</p>
-      <div class="btn-row" style="justify-content:flex-start;">
+      <div class="btn-row">
         <a class="btn" href="https://pay.hotmart.com/O106856620J" target="_blank" rel="noopener">
           Quero meu Guia dos 100 Ganchos
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
       <span class="btn-sub">Acesso imediato &middot; de R$49,90 por R$29,90</span>
@@ -292,7 +326,7 @@ footer a{ color:var(--gold-soft); text-decoration:none; }
       </div>
     </div>
   </div>
-</header>
+</section>
 
 <!-- PROBLEM -->
 <section class="section-cream problem-block">
@@ -332,10 +366,10 @@ footer a{ color:var(--gold-soft); text-decoration:none; }
     <h2 class="title">Estrutura, não sorte.</h2>
     <p class="lede">Cada gancho foi pensado para abrir caminho para o assunto, nunca para competir com ele.</p>
     <div class="check-grid">
-      <div class="check-card"><span class="mark">✔</span><p>100 ganchos organizados por estratégia.</p></div>
-      <div class="check-card"><span class="mark">✔</span><p>Estruturas para despertar curiosidade, identificação, contraste, autoridade e outros gatilhos que aumentam a retenção.</p></div>
-      <div class="check-card"><span class="mark">✔</span><p>Modelos fáceis de adaptar ao seu jeito de comunicar.</p></div>
-      <div class="check-card"><span class="mark">✔</span><p>Um guia para consultar sempre que for gravar um novo vídeo.</p></div>
+      <div class="check-card"><span class="mark" aria-hidden="true">✔</span><p>100 ganchos organizados por estratégia.</p></div>
+      <div class="check-card"><span class="mark" aria-hidden="true">✔</span><p>Estruturas para despertar curiosidade, identificação, contraste, autoridade e outros gatilhos que aumentam a retenção.</p></div>
+      <div class="check-card"><span class="mark" aria-hidden="true">✔</span><p>Modelos fáceis de adaptar ao seu jeito de comunicar.</p></div>
+      <div class="check-card"><span class="mark" aria-hidden="true">✔</span><p>Um guia para consultar sempre que for gravar um novo vídeo.</p></div>
     </div>
     <div class="btn-row">
       <a class="btn" href="https://pay.hotmart.com/O106856620J" target="_blank" rel="noopener">Quero acesso ao guia</a>
@@ -385,15 +419,15 @@ footer a{ color:var(--gold-soft); text-decoration:none; }
     <span class="eyebrow on-dark" style="justify-content:center;">Oferta de lançamento</span>
     <h2 class="title" style="text-align:center; margin:0 auto;">Tenha acesso imediato ao<br><em>Guia dos 100 Ganchos</em>.</h2>
     <div class="price-tag">
-      <span class="price-old">R$ 49,90</span>
-      <span class="price-new"><sup>R$</sup> 29,90</span>
+      <span class="price-old"><span class="sr-only">De </span>R$ 49,90</span>
+      <span class="price-new"><span class="sr-only">por </span><sup>R$</sup> 29,90</span>
     </div>
     <p class="price-note">Valor especial de lançamento por tempo limitado.</p>
     <p class="lede" style="margin:0 auto 8px; text-align:center; color:rgba(255,255,255,.78);">Transforme a forma como você começa os seus vídeos, do trava-trava à primeira frase, direto para a gravação.</p>
     <div class="btn-row">
       <a class="btn" href="https://pay.hotmart.com/O106856620J" target="_blank" rel="noopener">
         Quero meu Guia dos 100 Ganchos
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
     <span class="btn-sub" style="text-align:center;">Pagamento seguro via Hotmart &middot; acesso imediato após a compra</span>
@@ -411,6 +445,8 @@ footer a{ color:var(--gold-soft); text-decoration:none; }
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">

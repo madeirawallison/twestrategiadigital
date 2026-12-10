@@ -26,7 +26,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{--bg:#140b06;--orange:#f26b1d;--orange2:#ff8a3d;--yellow:#ffc21a;--cream:#fff6e9;--coffee:#2a1810;--muted:rgba(255,246,233,.68);--line:rgba(255,246,233,.14);--card:rgba(255,246,233,.06)}
+:root{--bg:#140b06;--orange:#f26b1d;--orange2:#ff8a3d;--yellow:#ffc21a;--cream:#fff6e9;--coffee:#2a1810;--muted:rgba(255,246,233,.68);--line:rgba(255,246,233,.14);--card:rgba(255,246,233,.06);--orange-ink:#c2410c;--orange-grad:linear-gradient(135deg,#c2410c,#b4380a)}
+/* laranja: --orange e --orange2 ficam só para fundos e detalhes decorativos; texto e botões usam --orange-ink (5,18:1 com branco) */
+/* tokens (base 4px), iguais aos da home */
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:80px;--space-10:96px;--section-y:clamp(56px,8vw,96px);--card-pad:clamp(20px,2.5vw,28px);--grid-gap:clamp(16px,2vw,24px);--radius-sm:12px;--radius-md:20px;--radius-lg:28px;--radius-pill:999px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--cream);background:radial-gradient(circle at 85% 0%,rgba(242,107,29,.35),transparent 30%),radial-gradient(circle at 5% 60%,rgba(255,194,26,.08),transparent 30%),linear-gradient(160deg,#24140c,#100804);overflow-x:hidden}
@@ -42,7 +45,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;height:74px;background:rgba(2
 .nav-links a:hover{color:#fff}
 .nav-back{padding-right:1.2rem;border-right:1px solid var(--line)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;padding:.95rem 1.4rem;font-weight:800;font-size:.95rem;transition:.25s ease;border:1px solid transparent;cursor:pointer}
-.btn-primary{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;box-shadow:0 18px 40px rgba(242,107,29,.28)}
+.btn-primary{background:var(--orange-grad);color:#fff;box-shadow:0 18px 40px rgba(242,107,29,.28)}
 .btn-primary:hover{transform:translateY(-2px)}
 .btn-secondary{border-color:rgba(255,246,233,.28);color:#fff;background:rgba(255,246,233,.05)}
 .btn-secondary:hover{background:rgba(255,246,233,.12)}
@@ -50,8 +53,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;height:74px;background:rgba(2
 h1{font-size:clamp(2.5rem,5.2vw,4.6rem);line-height:1.02;letter-spacing:-.04em;margin:1.1rem 0;font-weight:800}
 h2{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:.9rem 0 1rem}
 .lead{font-size:1.08rem;line-height:1.8;color:var(--muted);max-width:560px}
-section{padding:90px 0}
-.section-head{text-align:center;max-width:760px;margin:0 auto 3rem}
+section{padding:var(--section-y) 0}
+.section-head{text-align:center;max-width:760px;margin:0 auto var(--space-7)}
 .section-head p{color:var(--muted);line-height:1.8}
 .hero{min-height:100vh;padding:140px 0 70px;display:flex;align-items:center}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center}
@@ -70,12 +73,12 @@ section{padding:90px 0}
 .quote{max-width:820px;margin:2.4rem auto 0;border-left:3px solid var(--orange);padding:.3rem 0 .3rem 1.2rem;font-size:1.2rem;font-weight:600}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:s}
 .step{display:grid;grid-template-columns:50px 1fr;gap:1rem;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:1.2rem}
-.step i{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--orange),var(--orange2));display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff}
-.step h4{margin-bottom:.25rem}.step span{color:var(--muted);font-size:.9rem;line-height:1.6}
+.step i{width:46px;height:46px;border-radius:15px;background:var(--orange-grad);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff}
+.step h3{font-size:1rem;margin-bottom:.25rem}.step span{color:var(--muted);font-size:.9rem;line-height:1.6}
 .light{background:var(--cream);color:var(--coffee)}
 .light .section-head p,.light .card p{color:#6b5547}
 .light .card{background:#fff;border-color:#f0dfcc;box-shadow:0 10px 30px -18px rgba(59,31,20,.35)}
-.light .pill{background:#fff}
+.light .pill{background:#fff;color:var(--orange-ink);border-color:rgba(194,65,12,.45)}
 .videos{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
 .vcard{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000}
 .vcard video{width:100%;aspect-ratio:9/16;object-fit:cover}
@@ -84,8 +87,8 @@ section{padding:90px 0}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:1.4rem;justify-content:center}
 .plan{border:1px solid #f0dfcc;background:#fff;border-radius:26px;padding:2rem;position:relative;color:var(--coffee)}
 .plan.hot{border:2px solid var(--orange);box-shadow:0 30px 60px -30px rgba(242,107,29,.6)}
-.plan .tag{position:absolute;top:-13px;right:22px;background:var(--orange);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.1em;border-radius:999px;padding:.35rem .8rem}
-.plan h3{font-size:.85rem;letter-spacing:.14em;color:var(--orange)}
+.plan .tag{position:absolute;top:-13px;right:22px;background:var(--orange-ink);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.1em;border-radius:999px;padding:.35rem .8rem}
+.plan h3{font-size:.85rem;letter-spacing:.14em;color:var(--orange-ink)}
 .plan .price{font-size:3rem;font-weight:800;margin:.4rem 0}.plan .price small{font-size:1rem;color:#8a7262;font-weight:500}
 .plan ul{list-style:none;margin:1rem 0 1.4rem}.plan li{padding:.4rem 0;border-bottom:1px solid #f3e7da;font-size:.94rem}
 .plan li::before{content:"✓ ";color:var(--orange);font-weight:800}
@@ -105,13 +108,16 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
 .footer-inner{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
 .footer-inner a{margin-right:1rem}.footer-inner a:hover{color:#fff}
 .sticky-cta{display:none;position:fixed;left:0;right:0;bottom:0;padding:.8rem 4%;background:rgba(20,11,6,.92);border-top:1px solid var(--line);z-index:60}
-.sticky-cta .btn{width:100%}
+.sticky-cta .btn{display:flex;width:100%;max-width:520px;margin:0 auto}
 /* faixa rolando */
 .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(242,107,29,.16),rgba(255,194,26,.08));padding:.95rem 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marquee-track{display:flex;gap:2.4rem;width:max-content;animation:mq 38s linear infinite;font-weight:800;font-size:.92rem;white-space:nowrap}
 .marquee-track span{display:inline-flex;align-items:center;gap:.5rem}
-.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee:hover .marquee-track,.marquee-wrap:focus-within .marquee-track,.marquee-wrap.parada .marquee-track{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
+.marquee-wrap{position:relative}
+.marquee-toggle{position:absolute;right:var(--space-3);top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(20,11,6,.92);color:var(--cream);font-size:1rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.marquee-toggle:hover{background:#2a170d}
 /* diferenciais */
 .diffs{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
 .diff{border-radius:24px;padding:1.6rem 1.4rem;background:linear-gradient(150deg,rgba(242,107,29,.22),rgba(242,107,29,.04));border:1px solid rgba(242,107,29,.38);position:relative;overflow:hidden}
@@ -139,7 +145,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
 @keyframes tp{50%{opacity:.3;transform:translateY(-2px)}}
 /* cardápio da mesa */
 .menu-screen{background:#fff8f0;color:#2a170d}
-.mn-head{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;padding:1rem .9rem .8rem}
+.mn-head{background:var(--orange-grad);color:#fff;padding:1rem .9rem .8rem}
 .mn-head b{font-size:1rem;display:block}.mn-head small{opacity:.9;font-size:.74rem}
 .mn-tabs{display:flex;gap:.4rem;padding:.6rem .7rem;font-size:.7rem;font-weight:800}
 .mn-tabs span{padding:.3rem .6rem;border-radius:999px;background:#f3e2d0}.mn-tabs span.on{background:#2a170d;color:#fff}
@@ -147,20 +153,20 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
 .mn-item{display:grid;grid-template-columns:46px 1fr auto;gap:.6rem;align-items:center;background:#fff;border:1px solid #f0dfcc;border-radius:14px;padding:.5rem;font-size:.78rem}
 .mn-item .ic{width:46px;height:46px;border-radius:12px;background:#ffe8d4;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
 .mn-item small{display:block;color:#8a7262}
-.mn-item .add{width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;transition:.2s}
+.mn-item .add{width:28px;height:28px;border-radius:50%;background:var(--orange-ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;transition:.2s}
 .mn-item.pick{border-color:var(--orange);box-shadow:0 0 0 3px rgba(242,107,29,.18)}
 .mn-item.pick .add{transform:scale(1.2);background:#16a34a}
 .mn-actions{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;padding:.6rem .7rem}
 .mn-actions span{text-align:center;font-size:.72rem;font-weight:800;border-radius:10px;padding:.5rem;background:#2a170d;color:#fff;transition:.25s}
 .mn-actions span.flash{background:#16a34a;transform:scale(1.05)}
-.mn-cart{margin:0 .7rem .8rem;background:var(--orange);color:#fff;border-radius:14px;padding:.7rem .9rem;display:flex;justify-content:space-between;font-weight:800;font-size:.82rem}
+.mn-cart{margin:0 .7rem .8rem;background:var(--orange-ink);color:#fff;border-radius:14px;padding:.7rem .9rem;display:flex;justify-content:space-between;font-weight:800;font-size:.82rem}
 .toast{position:absolute;left:50%;top:84px;transform:translate(-50%,-10px);background:#16a34a;color:#fff;font-size:.74rem;font-weight:800;padding:.45rem .8rem;border-radius:999px;opacity:0;transition:.3s;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* pedido digital */
 .order-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:3rem;align-items:center}
 .tabs{display:inline-flex;padding:.3rem;border-radius:999px;background:rgba(255,246,233,.07);border:1px solid var(--line);margin-bottom:1.4rem}
 .tabs button{font:inherit;font-weight:800;font-size:.85rem;border:0;background:transparent;color:var(--muted);padding:.6rem 1.1rem;border-radius:999px;cursor:pointer}
-.tabs button.on{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff}
+.tabs button.on{background:var(--orange-grad);color:#fff}
 .tabpane{display:none}.tabpane.on{display:block}
 .checks{list-style:none;margin:1.2rem 0 1.6rem}
 .checks li{padding:.5rem 0 .5rem 1.9rem;position:relative;line-height:1.55;color:var(--cream)}
@@ -172,7 +178,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
 .feat .card{transition:.25s}.feat .card:hover{transform:translateY(-4px);border-color:var(--orange)}
 .feat .ico{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--orange),var(--orange2));display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:.8rem}
 .board{position:sticky;top:100px;background:#2a170d;color:var(--cream);border-radius:26px;padding:1.3rem;box-shadow:0 30px 60px -30px rgba(42,23,13,.7)}
-.board h4{font-size:.8rem;letter-spacing:.12em;color:var(--orange2);margin-bottom:.9rem}
+.board h3{font-size:.8rem;letter-spacing:.12em;color:var(--orange2);margin-bottom:.9rem}
 .tables{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
 .tb{border-radius:14px;padding:.65rem .5rem;text-align:center;font-weight:800;font-size:.85rem;border:1px solid rgba(255,246,233,.14);background:rgba(255,246,233,.05);transition:.4s}
 .tb small{display:block;font-weight:600;font-size:.66rem;color:var(--muted);margin-top:.15rem}
@@ -197,7 +203,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
 .pdv-cart div{display:flex;justify-content:space-between;padding:.25rem 0;border-bottom:1px solid var(--line)}
 .pdv-cart .tot{font-weight:800;font-size:.95rem;border:0;margin-top:.3rem;color:var(--yellow)}
 .pdv-pay{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin-top:.6rem}
-.pdv-pay span{background:var(--orange);border-radius:8px;text-align:center;padding:.35rem;font-weight:800;font-size:.68rem}
+.pdv-pay span{background:var(--orange-ink);border-radius:8px;text-align:center;padding:.35rem;font-weight:800;font-size:.68rem}
 /* antes e depois */
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:980px;margin:0 auto}
 .vs .col{border-radius:24px;padding:1.6rem;border:1px solid var(--line)}
@@ -212,7 +218,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
 .faq{max-width:820px;margin:0 auto}
 .faq details{border:1px solid #f0dfcc;background:#fff;border-radius:18px;padding:1.05rem 1.3rem;margin-bottom:.7rem}
 .faq summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:1rem}
-.faq summary::after{content:"+";color:var(--orange);font-size:1.3rem;line-height:1}
+.faq summary::after{content:"+";color:var(--orange-ink);font-size:1.3rem;line-height:1}
 .faq details[open] summary::after{content:"–"}
 .faq details p{color:#6b5547;line-height:1.7;margin-top:.7rem;font-size:.94rem}
 /* preço */
@@ -224,10 +230,10 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
 .setup-box{margin:1rem 0 0;background:#fff7ee;border:1px dashed #f3c9a3;border-radius:14px;padding:.75rem;font-size:.86rem;line-height:1.55;color:#6b5547}
 .setup-box b{color:var(--coffee)}
 .impl-note{text-align:center;color:#6b5547;font-size:.9rem;line-height:1.6;margin:-.4rem 0 0}
-.price-card .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.12em;border-radius:999px;padding:.35rem .9rem}
+.price-card .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--orange-ink);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.12em;border-radius:999px;padding:.35rem .9rem}
 .perday{display:flex;align-items:baseline;justify-content:center;gap:.45rem;flex-wrap:wrap}
 .perday small{font-size:1rem;color:#8a7262;font-weight:600}
-.perday b{font-size:clamp(3.6rem,7vw,4.8rem);letter-spacing:-.05em;line-height:1;color:var(--orange)}
+.perday b{font-size:clamp(3.6rem,7vw,4.8rem);letter-spacing:-.05em;line-height:1;color:var(--orange-ink)}
 .perday span{font-size:1.3rem;font-weight:800}
 .permonth{display:inline-block;margin:.6rem 0 1.2rem;background:#fff1e3;border-radius:999px;padding:.4rem 1rem;font-weight:800;color:#6b5547}
 .price-flags{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.4rem}
@@ -255,7 +261,32 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
 .inc-grid span{color:var(--muted);font-size:.84rem;line-height:1.5}
 @media(max-width:980px){.price-grid{grid-template-columns:1fr}.inc-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.inc-grid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.marquee-track,.tb.call,.typing span{animation:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee-track,.tb.call,.typing span{animation:none}
+  .marquee-toggle{display:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .btn:hover,.btn-primary:hover,.btn-demo:hover,.feat .card:hover,.inc-grid div:hover{transform:none}
+}
+/* acessibilidade: skip link e foco visível (padrão da home) */
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:#fff;color:#1a1026;padding:.75rem 1rem;border-radius:0 0 12px 0;font-weight:800}
+.skip:focus{left:0}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,video:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.light a:focus-visible,.light button:focus-visible,.light summary:focus-visible,.light [tabindex]:focus-visible{outline-color:var(--coffee)}
+.calc input:focus-visible{outline-color:#ffd23f}
+main:focus{outline:none}
+section[id]{scroll-margin-top:90px}
+/* menu mobile (gaveta, igual à home) */
+.nav-toggle{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,246,233,.06);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;flex-shrink:0}
+@media(max-width:980px){
+  .nav-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:var(--space-3) 4% var(--space-5);background:#1a0e07;border-bottom:1px solid var(--line);max-height:calc(100vh - 74px);overflow:auto;font-size:.9rem}
+  .nav-links.aberto{display:flex}
+  .nav-links>a:not(.btn){display:flex;align-items:center;width:100%;min-height:48px;padding:0;border:0;border-bottom:1px solid var(--line);text-align:left}
+  /* o WhatsApp fica só no botão fixo do rodapé */
+  .nav-links .btn{display:none}
+}
 @media(max-width:980px){
   .diffs{grid-template-columns:repeat(2,1fr)}
   .order-grid,.mesas-grid,.pdv,.vs{grid-template-columns:1fr}
@@ -271,7 +302,6 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
   .grid3,.steps{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
   .plans{grid-template-columns:1fr}
-  .nav-links a:not(.btn){display:none}
   .deck{flex-direction:column;align-items:flex-start}
   .sticky-cta{display:block}
 }
@@ -279,30 +309,33 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
 </style>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<nav>
+<nav aria-label="Principal">
   <div class="container nav-inner">
-    <a href="#top"><img src="img/logo.png" alt="ZapDelivery"></a>
-    <div class="nav-links">
+    <a href="#top"><img src="img/logo.png" alt="ZapDelivery, início"></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span aria-hidden="true">☰</span></button>
+    <div class="nav-links" id="menu-principal">
       <a href="#pedido-digital">Pedido digital</a>
       <a href="#mesas">Mesas e Balcão</a>
       <a href="#recursos">Recursos</a>
       <a href="#planos">Planos</a>
       <a class="nav-back" href="https://www.twestrategiadigital.com.br/" target="_blank" rel="noopener">← Site da TW</a>
-      <a href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapDelivery" target="_blank" class="btn btn-primary btn-sm js-cta" data-loc="nav">Falar no WhatsApp</a>
+      <a href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapDelivery" target="_blank" rel="noopener" class="btn btn-primary btn-sm js-cta" data-loc="nav">Falar no WhatsApp</a>
     </div>
   </div>
 </nav>
 
-<header class="hero" id="top">
+<main id="conteudo" tabindex="-1">
+<section class="hero" id="top">
   <div class="container hero-grid">
     <div>
       <span class="pill">Delivery · Mesas · Balcão <span class="badge-new">NOVO</span></span>
       <h1>O cliente pede no WhatsApp ou na mesa. O pedido chega <span class="hl">certo</span> na cozinha.</h1>
       <p class="lead">Delivery pelo WhatsApp com pagamento automático, cardápio por QR Code nas mesas, comandas, garçom, PDV no balcão e relatórios em uma só plataforma. <b style="color:#fff">Sem limite de pedidos e sem comissão por pedido.</b></p>
       <div class="hero-actions">
-        <a class="btn btn-primary js-cta" data-loc="hero" href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapDelivery" target="_blank">Falar com um consultor</a>
-        <a class="btn btn-demo js-demo" data-loc="hero" href="https://wa.me/553140428030?text=Oi" target="_blank" rel="noopener">🍔 Faça um pedido de teste</a>
+        <a class="btn btn-primary js-cta" data-loc="hero" href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapDelivery" target="_blank" rel="noopener">Falar com um consultor</a>
+        <a class="btn btn-demo js-demo" data-loc="hero" href="https://wa.me/553140428030?text=Oi" target="_blank" rel="noopener"><span aria-hidden="true">🍔</span> Faça um pedido de teste</a>
       </div>
       <p class="demo-hint">Teste no seu WhatsApp: a loja de demonstração atende na hora. Pode ir até o link de pagamento, não precisa pagar.</p>
       <div class="stats">
@@ -314,13 +347,16 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
     </div>
     <video class="hero-video" src="videos/ZapDelivery-01-do-oi-ao-pago.mp4" poster="videos/ZapDelivery-01-do-oi-ao-pago.jpg" autoplay muted loop playsinline preload="metadata"></video>
   </div>
-</header>
+</section>
 
+<div class="marquee-wrap">
+<button type="button" class="marquee-toggle" aria-pressed="false" aria-label="Pausar a faixa animada"><span aria-hidden="true">❚❚</span></button>
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
     <span>📲 Pedido pelo WhatsApp</span><span>🔳 QR Code por mesa</span><span>🙋 Chamar o garçom</span><span>🧾 Pedir a conta</span><span>🍽️ Comandas por mesa</span><span>👨‍🍳 Tela da cozinha</span><span>🖨️ Impressão automática</span><span>🏪 PDV no balcão</span><span>💳 Pix e cartão</span><span>➗ Divisão da conta</span><span>💰 Comissão do garçom</span><span>📊 Relatórios</span><span>♾️ Sem limite de pedidos</span><span>🚫 Sem comissão por pedido</span>
     <span>📲 Pedido pelo WhatsApp</span><span>🔳 QR Code por mesa</span><span>🙋 Chamar o garçom</span><span>🧾 Pedir a conta</span><span>🍽️ Comandas por mesa</span><span>👨‍🍳 Tela da cozinha</span><span>🖨️ Impressão automática</span><span>🏪 PDV no balcão</span><span>💳 Pix e cartão</span><span>➗ Divisão da conta</span><span>💰 Comissão do garçom</span><span>📊 Relatórios</span><span>♾️ Sem limite de pedidos</span><span>🚫 Sem comissão por pedido</span>
   </div>
+</div>
 </div>
 
 <section id="diferenciais">
@@ -354,28 +390,28 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
       <span class="pill">Pedido digital</span>
       <h2>O seu cliente faz o pedido sozinho, do jeito que preferir</h2>
       <p class="lead">Sem baixar aplicativo e sem cadastro. Em casa, pelo WhatsApp que ele já usa. No salão, pelo QR Code da mesa.</p>
-      <div class="tabs" role="tablist">
-        <button type="button" class="on" data-tab="whats" role="tab" aria-selected="true">📲 Delivery no WhatsApp</button>
-        <button type="button" data-tab="mesa" role="tab" aria-selected="false">🔳 Na mesa, por QR</button>
+      <div class="tabs" role="tablist" aria-label="Como o cliente faz o pedido">
+        <button type="button" class="on" data-tab="whats" role="tab" id="tab-whats" aria-controls="pane-whats" aria-selected="true"><span aria-hidden="true">📲</span> Delivery no WhatsApp</button>
+        <button type="button" data-tab="mesa" role="tab" id="tab-mesa" aria-controls="pane-mesa" aria-selected="false" tabindex="-1"><span aria-hidden="true">🔳</span> Na mesa, por QR</button>
       </div>
-      <div class="tabpane on" data-pane="whats">
+      <div class="tabpane on" data-pane="whats" id="pane-whats" role="tabpanel" aria-labelledby="tab-whats">
         <ul class="checks">
           <li>Manda um "oi" e recebe o cardápio com os números dos itens.</li>
           <li>Digita o pedido do jeito dele: "2x 03 e uma coca lata". O sistema confere itens e preços.</li>
           <li>Escolhe entrega ou retirada e paga por Pix ou cartão no link.</li>
           <li>Recebe cada etapa: em preparo, saiu para entrega, liberado no balcão.</li>
         </ul>
-        <a class="btn btn-demo js-demo" data-loc="pedido-digital" href="https://wa.me/553140428030?text=Oi" target="_blank" rel="noopener">🍔 Faça um pedido de teste</a>
+        <a class="btn btn-demo js-demo" data-loc="pedido-digital" href="https://wa.me/553140428030?text=Oi" target="_blank" rel="noopener"><span aria-hidden="true">🍔</span> Faça um pedido de teste</a>
         <p class="demo-hint" style="margin:1rem 0 0">Loja de demonstração (31) 4042-8030. Pode ir até o link de pagamento, não precisa pagar.</p>
       </div>
-      <div class="tabpane" data-pane="mesa">
+      <div class="tabpane" data-pane="mesa" id="pane-mesa" role="tabpanel" aria-labelledby="tab-mesa">
         <ul class="checks">
           <li>Aponta a câmera para o QR Code da mesa e o cardápio abre no navegador.</li>
           <li>Escolhe os itens, escreve observações ("sem cebola") e envia direto para a cozinha.</li>
           <li>Chama o garçom e pede a conta pelo próprio celular.</li>
           <li>Você decide, mesa por mesa, se o QR aceita pedido ou só mostra o cardápio, e se o pedido exige comanda aberta pelo garçom.</li>
         </ul>
-        <a class="btn btn-primary js-cta" data-loc="pedido-digital-mesa" href="https://wa.me/553140428010?text=Quero%20ver%20o%20card%C3%A1pio%20por%20QR%20Code%20nas%20mesas%20do%20ZapDelivery" target="_blank">Quero ver o QR na mesa</a>
+        <a class="btn btn-primary js-cta" data-loc="pedido-digital-mesa" href="https://wa.me/553140428010?text=Quero%20ver%20o%20card%C3%A1pio%20por%20QR%20Code%20nas%20mesas%20do%20ZapDelivery" target="_blank" rel="noopener">Quero ver o QR na mesa</a>
       </div>
     </div>
     <div class="phone-wrap reveal">
@@ -417,19 +453,19 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
   <div class="container">
     <div class="section-head reveal"><span class="pill">Como funciona</span><h2>Do "oi" ao pedido pago, sem ninguém digitar nada</h2><p>O fluxo atende, confere o pedido, cobra e manda para a cozinha. A equipe só prepara e entrega.</p></div>
     <div class="steps">
-      <div class="step reveal"><i>1</i><div><h4>Pede pelos números</h4><span>O cliente recebe o cardápio e digita "2x 03, 1 coca lata". O sistema confere itens e preços.</span></div></div>
-      <div class="step reveal"><i>2</i><div><h4>Entrega ou retirada</h4><span>Na retirada no balcão não precisa de endereço. Fora da área? O próprio WhatsApp oferece a retirada.</span></div></div>
-      <div class="step reveal"><i>3</i><div><h4>Paga pelo link</h4><span>Pix ou cartão pelo Mercado Pago, com prazo. Aprovou, a confirmação é automática.</span></div></div>
-      <div class="step reveal"><i>4</i><div><h4>Vai para a cozinha</h4><span>A comanda entra no atendimento e pode ser impressa na térmica de 58 mm.</span></div></div>
-      <div class="step reveal"><i>5</i><div><h4>Cliente avisado</h4><span>"Em preparo", "saiu para entrega" e "liberado no balcão", enviados a cada etapa do Kanban.</span></div></div>
-      <div class="step reveal"><i>6</i><div><h4>Não pagou?</h4><span>O link expira, o cliente é avisado e o pedido vai para "pendentes" para a equipe recuperar a venda.</span></div></div>
+      <div class="step reveal"><i>1</i><div><h3>Pede pelos números</h3><span>O cliente recebe o cardápio e digita "2x 03, 1 coca lata". O sistema confere itens e preços.</span></div></div>
+      <div class="step reveal"><i>2</i><div><h3>Entrega ou retirada</h3><span>Na retirada no balcão não precisa de endereço. Fora da área? O próprio WhatsApp oferece a retirada.</span></div></div>
+      <div class="step reveal"><i>3</i><div><h3>Paga pelo link</h3><span>Pix ou cartão pelo Mercado Pago, com prazo. Aprovou, a confirmação é automática.</span></div></div>
+      <div class="step reveal"><i>4</i><div><h3>Vai para a cozinha</h3><span>A comanda entra no atendimento e pode ser impressa na térmica de 58 mm.</span></div></div>
+      <div class="step reveal"><i>5</i><div><h3>Cliente avisado</h3><span>"Em preparo", "saiu para entrega" e "liberado no balcão", enviados a cada etapa do Kanban.</span></div></div>
+      <div class="step reveal"><i>6</i><div><h3>Não pagou?</h3><span>O link expira, o cliente é avisado e o pedido vai para "pendentes" para a equipe recuperar a venda.</span></div></div>
     </div>
     <div class="demo-band reveal">
       <div>
         <h3>Veja funcionando no seu WhatsApp</h3>
         <p>Mande um "oi" para a nossa hamburgueria de demonstração e faça um pedido do começo ao fim: cardápio, entrega ou retirada e link de pagamento. Não precisa pagar, é só para conhecer.</p>
       </div>
-      <a class="btn btn-primary js-demo" data-loc="como-funciona" href="https://wa.me/553140428030?text=Oi" target="_blank" rel="noopener">🍔 Fazer pedido de teste</a>
+      <a class="btn btn-primary js-demo" data-loc="como-funciona" href="https://wa.me/553140428030?text=Oi" target="_blank" rel="noopener"><span aria-hidden="true">🍔</span> Fazer pedido de teste</a>
     </div>
   </div>
 </section>
@@ -439,16 +475,16 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
     <div class="section-head reveal"><span class="pill">Novo módulo <span class="badge-new">NOVO</span></span><h2>Mesas e Balcão: o salão inteiro no mesmo sistema do delivery</h2><p>Do QR Code na mesa ao fechamento da conta. O garçom anota menos, a cozinha recebe tudo impresso e você vê o salão em tempo real.</p></div>
     <div class="mesas-grid">
       <div class="feat">
-        <div class="card reveal"><div class="ico">🔳</div><h3>QR Code por mesa</h3><p>O cliente abre o cardápio no celular, faz o pedido, chama o garçom e pede a conta. Você define o que cada mesa pode fazer.</p></div>
-        <div class="card reveal"><div class="ico">🍽️</div><h3>Comandas por mesa</h3><p>Mais de uma comanda na mesma mesa: cada grupo ou pessoa com a sua conta, sem confusão na hora de pagar.</p></div>
-        <div class="card reveal"><div class="ico">🧑‍🍳</div><h3>Garçom com código e área</h3><p>Cada garçom entra com o próprio código, atende a sua área e tem a comissão calculada sozinha.</p></div>
-        <div class="card reveal"><div class="ico">🖨️</div><h3>Tela da cozinha com impressão</h3><p>O pedido aparece na tela da cozinha e sai impresso automaticamente, com as observações do cliente.</p></div>
-        <div class="card reveal"><div class="ico">🧾</div><h3>Fechamento de conta</h3><p>Taxa de serviço, divisão da conta e várias formas de pagamento na mesma conta: Pix, cartão e dinheiro.</p></div>
-        <div class="card reveal"><div class="ico">🔀</div><h3>Transferir e juntar comandas</h3><p>O cliente mudou de mesa ou dois grupos se juntaram? Transfira ou junte as comandas em segundos.</p></div>
-        <div class="card reveal" style="grid-column:1/-1"><div class="ico">📊</div><h3>Relatórios do salão</h3><p>Vendas por mesa, por garçom e por forma de pagamento, comissões e itens mais pedidos, junto com os números do delivery.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">🔳</div><h3>QR Code por mesa</h3><p>O cliente abre o cardápio no celular, faz o pedido, chama o garçom e pede a conta. Você define o que cada mesa pode fazer.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">🍽️</div><h3>Comandas por mesa</h3><p>Mais de uma comanda na mesma mesa: cada grupo ou pessoa com a sua conta, sem confusão na hora de pagar.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">🧑‍🍳</div><h3>Garçom com código e área</h3><p>Cada garçom entra com o próprio código, atende a sua área e tem a comissão calculada sozinha.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">🖨️</div><h3>Tela da cozinha com impressão</h3><p>O pedido aparece na tela da cozinha e sai impresso automaticamente, com as observações do cliente.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">🧾</div><h3>Fechamento de conta</h3><p>Taxa de serviço, divisão da conta e várias formas de pagamento na mesma conta: Pix, cartão e dinheiro.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">🔀</div><h3>Transferir e juntar comandas</h3><p>O cliente mudou de mesa ou dois grupos se juntaram? Transfira ou junte as comandas em segundos.</p></div>
+        <div class="card reveal" style="grid-column:1/-1"><div class="ico" aria-hidden="true">📊</div><h3>Relatórios do salão</h3><p>Vendas por mesa, por garçom e por forma de pagamento, comissões e itens mais pedidos, junto com os números do delivery.</p></div>
       </div>
-      <div class="board reveal" aria-label="Exemplo do mapa de mesas">
-        <h4>SALÃO AGORA</h4>
+      <div class="board reveal" role="group" aria-label="Exemplo do mapa de mesas">
+        <h3>SALÃO AGORA</h3>
         <div class="tables" id="tables">
           <div class="tb busy">01<small>2 comandas</small></div><div class="tb">02<small>livre</small></div><div class="tb busy">03<small>R$ 86</small></div>
           <div class="tb">04<small>livre</small></div><div class="tb busy">05<small>R$ 142</small></div><div class="tb busy">06<small>R$ 54</small></div>
@@ -475,7 +511,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
         <li>Mesmo caixa, mesma cozinha e mesmos relatórios do delivery e do salão.</li>
       </ul>
     </div>
-    <div class="pdv-screen reveal" aria-label="Exemplo da tela do PDV">
+    <div class="pdv-screen reveal" role="group" aria-label="Exemplo da tela do PDV">
       <div class="pdv-bar"><i></i><i></i><i></i></div>
       <div class="pdv-cols">
         <div class="pdv-prods">
@@ -498,15 +534,15 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
   <div class="container">
     <div class="section-head reveal"><span class="pill">Recursos</span><h2>Tudo o que o seu restaurante precisa, em um só lugar</h2></div>
     <div class="grid3">
-      <div class="card reveal"><h3>🍔 Cardápio no sistema</h3><p>Itens, preços e categorias. Marque "esgotado" com um clique e o pedido já recusa o item.</p></div>
-      <div class="card reveal"><h3>💳 Pagamento confirmado sozinho</h3><p>Pix e cartão pelo Mercado Pago, direto na sua conta. Sem conferir comprovante.</p></div>
-      <div class="card reveal"><h3>📋 Kanban da cozinha</h3><p>Aguardando pagamento → em preparo → saiu ou liberado → entregue. Etiqueta de ENTREGA ou RETIRADA em cada card.</p></div>
-      <div class="card reveal"><h3>♾️ Sem limite de pedidos</h3><p>Delivery, mesa e balcão sem teto mensal e sem comissão. O preço não sobe porque você vendeu mais.</p></div>
-      <div class="card reveal"><h3>🖨️ Comanda térmica</h3><p>Impressão em 58 mm pelo computador ou pelo celular, em impressora Bluetooth ou USB.</p></div>
-      <div class="card reveal"><h3>📊 Relatórios</h3><p>Vendas do dia, fechamento de caixa, mais vendidos, tempo de preparo e entrega, horário de pico. Exporta para Excel.</p></div>
-      <div class="card reveal"><h3>👥 Equipe no mesmo número</h3><p>Atendentes, cozinha e entrega no mesmo WhatsApp, cada um com o seu acesso.</p></div>
-      <div class="card reveal"><h3>🗂️ Histórico do cliente</h3><p>Pedidos e conversas ficam no contato, com tags de quem compra online e no balcão.</p></div>
-      <div class="card reveal"><h3>🤖 Atende fora do horário</h3><p>O fluxo mostra horário, localização e cardápio mesmo com a loja fechada.</p></div>
+      <div class="card reveal"><h3><span aria-hidden="true">🍔</span> Cardápio no sistema</h3><p>Itens, preços e categorias. Marque "esgotado" com um clique e o pedido já recusa o item.</p></div>
+      <div class="card reveal"><h3><span aria-hidden="true">💳</span> Pagamento confirmado sozinho</h3><p>Pix e cartão pelo Mercado Pago, direto na sua conta. Sem conferir comprovante.</p></div>
+      <div class="card reveal"><h3><span aria-hidden="true">📋</span> Kanban da cozinha</h3><p>Aguardando pagamento → em preparo → saiu ou liberado → entregue. Etiqueta de ENTREGA ou RETIRADA em cada card.</p></div>
+      <div class="card reveal"><h3><span aria-hidden="true">♾️</span> Sem limite de pedidos</h3><p>Delivery, mesa e balcão sem teto mensal e sem comissão. O preço não sobe porque você vendeu mais.</p></div>
+      <div class="card reveal"><h3><span aria-hidden="true">🖨️</span> Comanda térmica</h3><p>Impressão em 58 mm pelo computador ou pelo celular, em impressora Bluetooth ou USB.</p></div>
+      <div class="card reveal"><h3><span aria-hidden="true">📊</span> Relatórios</h3><p>Vendas do dia, fechamento de caixa, mais vendidos, tempo de preparo e entrega, horário de pico. Exporta para Excel.</p></div>
+      <div class="card reveal"><h3><span aria-hidden="true">👥</span> Equipe no mesmo número</h3><p>Atendentes, cozinha e entrega no mesmo WhatsApp, cada um com o seu acesso.</p></div>
+      <div class="card reveal"><h3><span aria-hidden="true">🗂️</span> Histórico do cliente</h3><p>Pedidos e conversas ficam no contato, com tags de quem compra online e no balcão.</p></div>
+      <div class="card reveal"><h3><span aria-hidden="true">🤖</span> Atende fora do horário</h3><p>O fluxo mostra horário, localização e cardápio mesmo com a loja fechada.</p></div>
     </div>
   </div>
 </section>
@@ -547,22 +583,22 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
 
 <section class="light" id="planos">
   <div class="container">
-    <div class="section-head reveal"><span class="pill">Planos</span><h2>Tudo incluído a partir de <span style="color:var(--orange)">R$ 10 por dia</span></h2><p>Todas as funções nos dois planos. A diferença é o tamanho da equipe e a quantidade de números de WhatsApp. Sem fidelidade: você fica porque vende mais.</p></div>
+    <div class="section-head reveal"><span class="pill">Planos</span><h2>Tudo incluído a partir de <span style="color:var(--orange-ink)">R$ 10 por dia</span></h2><p>Todas as funções nos dois planos. A diferença é o tamanho da equipe e a quantidade de números de WhatsApp. Sem fidelidade: você fica porque vende mais.</p></div>
     <div class="price-grid">
       <div class="price-card reveal">
         <span class="tag tag-soft">ESSENCIAL</span>
         <div class="perday"><small>apenas</small><b>R$ 10</b><span>por dia</span></div>
         <div class="permonth">R$ 300 / mês</div>
-        <div class="price-flags"><span>👥 5 usuários · 1 WhatsApp</span><span>♾️ Sem limite de pedidos</span><span>🚫 Sem comissão por pedido</span><span>🔓 Sem fidelidade</span></div>
-        <a class="btn btn-secondary js-cta" style="width:100%;border-color:rgba(242,107,29,.45);color:var(--orange)" data-loc="plano-essencial" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Essencial%20do%20ZapDelivery" target="_blank">Quero o Essencial</a>
+        <div class="price-flags"><span><span aria-hidden="true">👥</span> 5 usuários · 1 WhatsApp</span><span><span aria-hidden="true">♾️</span> Sem limite de pedidos</span><span><span aria-hidden="true">🚫</span> Sem comissão por pedido</span><span><span aria-hidden="true">🔓</span> Sem fidelidade</span></div>
+        <a class="btn btn-secondary js-cta" style="width:100%;border-color:rgba(194,65,12,.45);color:var(--orange-ink)" data-loc="plano-essencial" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Essencial%20do%20ZapDelivery" target="_blank" rel="noopener">Quero o Essencial</a>
         <p class="setup-box">Implantação: <b>R$ 300</b>, o valor de uma mensalidade.<br>A 1ª mensalidade só vence <b>30 dias depois</b>.</p>
       </div>
       <div class="price-card hot reveal">
         <span class="tag">PROFISSIONAL · MAIS COMPLETO</span>
         <div class="perday"><small>apenas</small><b>R$ 15</b><span>por dia</span></div>
         <div class="permonth">R$ 450 / mês</div>
-        <div class="price-flags"><span>👥 10 usuários · 2 WhatsApp</span><span>♾️ Sem limite de pedidos</span><span>🚫 Sem comissão por pedido</span><span>🔓 Sem fidelidade</span></div>
-        <a class="btn btn-primary js-cta" style="width:100%" data-loc="plano-profissional" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Profissional%20do%20ZapDelivery" target="_blank">Quero o Profissional</a>
+        <div class="price-flags"><span><span aria-hidden="true">👥</span> 10 usuários · 2 WhatsApp</span><span><span aria-hidden="true">♾️</span> Sem limite de pedidos</span><span><span aria-hidden="true">🚫</span> Sem comissão por pedido</span><span><span aria-hidden="true">🔓</span> Sem fidelidade</span></div>
+        <a class="btn btn-primary js-cta" style="width:100%" data-loc="plano-profissional" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Profissional%20do%20ZapDelivery" target="_blank" rel="noopener">Quero o Profissional</a>
         <p class="setup-box">Implantação: <b>R$ 450</b>, o valor de uma mensalidade.<br>A 1ª mensalidade só vence <b>30 dias depois</b>.</p>
       </div>
       <p class="impl-note reveal">Na implantação assistida a gente cadastra o cardápio, monta o fluxo do WhatsApp, configura mesas e cozinha, conecta o Mercado Pago e treina a equipe.</p>
@@ -583,15 +619,15 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
     <div class="included reveal">
       <div class="included-head"><span class="pill">Incluído na mensalidade</span><h3>Seu restaurante funcionando no automático a partir de <span class="hl">R$ 10 por dia</span></h3></div>
       <div class="inc-grid">
-        <div><i>✓</i><b>📲 Pedido pelo WhatsApp</b><span>Cardápio, conferência do pedido e entrega ou retirada.</span></div>
-        <div><i>✓</i><b>💳 Pagamento automático</b><span>Pix e cartão pelo Mercado Pago, aprovado sozinho.</span></div>
-        <div><i>✓</i><b>📋 Gestor de pedidos</b><span>Kanban da cozinha e avisos de status ao cliente.</span></div>
-        <div><i>✓</i><b>🔳 Mesas e QR Code</b><span>Cardápio na mesa, chamar garçom e pedir a conta.</span></div>
-        <div><i>✓</i><b>🍽️ Comandas e garçons</b><span>Várias comandas por mesa, código, área e comissão.</span></div>
-        <div><i>✓</i><b>👨‍🍳 Cozinha com impressão</b><span>Tela da cozinha e comanda térmica automática.</span></div>
-        <div><i>✓</i><b>🏪 Balcão com PDV</b><span>Venda rápida com Pix, cartão ou dinheiro.</span></div>
-        <div><i>✓</i><b>🔁 Pedidos pendentes</b><span>Link expirou? O pedido fica separado para a equipe recuperar a venda.</span></div>
-        <div><i>✓</i><b>📊 Relatórios</b><span>Vendas, caixa, mais vendidos, garçons e horários de pico.</span></div>
+        <div><i aria-hidden="true">✓</i><b><span aria-hidden="true">📲</span> Pedido pelo WhatsApp</b><span>Cardápio, conferência do pedido e entrega ou retirada.</span></div>
+        <div><i aria-hidden="true">✓</i><b><span aria-hidden="true">💳</span> Pagamento automático</b><span>Pix e cartão pelo Mercado Pago, aprovado sozinho.</span></div>
+        <div><i aria-hidden="true">✓</i><b><span aria-hidden="true">📋</span> Gestor de pedidos</b><span>Kanban da cozinha e avisos de status ao cliente.</span></div>
+        <div><i aria-hidden="true">✓</i><b><span aria-hidden="true">🔳</span> Mesas e QR Code</b><span>Cardápio na mesa, chamar garçom e pedir a conta.</span></div>
+        <div><i aria-hidden="true">✓</i><b><span aria-hidden="true">🍽️</span> Comandas e garçons</b><span>Várias comandas por mesa, código, área e comissão.</span></div>
+        <div><i aria-hidden="true">✓</i><b><span aria-hidden="true">👨‍🍳</span> Cozinha com impressão</b><span>Tela da cozinha e comanda térmica automática.</span></div>
+        <div><i aria-hidden="true">✓</i><b><span aria-hidden="true">🏪</span> Balcão com PDV</b><span>Venda rápida com Pix, cartão ou dinheiro.</span></div>
+        <div><i aria-hidden="true">✓</i><b><span aria-hidden="true">🔁</span> Pedidos pendentes</b><span>Link expirou? O pedido fica separado para a equipe recuperar a venda.</span></div>
+        <div><i aria-hidden="true">✓</i><b><span aria-hidden="true">📊</span> Relatórios</b><span>Vendas, caixa, mais vendidos, garçons e horários de pico.</span></div>
       </div>
     </div>
     <p class="note reveal">As taxas do Mercado Pago (Pix e cartão) seguem o contrato do estabelecimento com o Mercado Pago.</p>
@@ -618,7 +654,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
   <div class="container">
     <div class="deck reveal">
       <div><span class="pill">Apresentação</span><h2 style="font-size:1.7rem;margin:.7rem 0 .3rem">Quer ver tudo com calma?</h2><p style="color:var(--muted)">Baixe a apresentação completa do ZapDelivery em PDF.</p></div>
-      <a class="btn btn-secondary" href="ZapDelivery-Apresentacao.pdf" target="_blank" rel="noopener" download>📄 Baixar apresentação</a>
+      <a class="btn btn-secondary" href="ZapDelivery-Apresentacao.pdf" target="_blank" rel="noopener" download><span aria-hidden="true">📄</span> Baixar apresentação</a>
     </div>
   </div>
 </section>
@@ -628,20 +664,22 @@ footer{border-top:1px solid var(--line);padding:2rem 0 6rem;color:var(--muted);f
     <span class="pill">TW Estratégia Digital</span>
     <h2>Quantos pedidos chegam hoje pelo seu WhatsApp?</h2>
     <p>Conte como funciona o seu delivery hoje e a gente mostra o ZapDelivery rodando com o seu cardápio.</p>
-    <a class="btn btn-primary js-cta" data-loc="final" href="https://wa.me/553140428010?text=Quero%20ver%20o%20ZapDelivery%20funcionando%20com%20o%20meu%20card%C3%A1pio" target="_blank">📲 Fale com nosso consultor comercial</a>
+    <a class="btn btn-primary js-cta" data-loc="final" href="https://wa.me/553140428010?text=Quero%20ver%20o%20ZapDelivery%20funcionando%20com%20o%20meu%20card%C3%A1pio" target="_blank" rel="noopener"><span aria-hidden="true">📲</span> Fale com nosso consultor comercial</a>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="container footer-inner">
     <div><strong>ZapDelivery</strong> — por TW Estratégia Digital.</div>
-    <div><a href="https://www.twestrategiadigital.com.br/" target="_blank" rel="noopener">Site institucional</a><a href="/zaptw/">ZapTW</a><a href="https://zapdelivery.twestrategiadigital.com.br" target="_blank" rel="noopener">🍔 Acessar plataforma</a></div>
+    <div><a href="https://www.twestrategiadigital.com.br/" target="_blank" rel="noopener">Site institucional</a><a href="/zaptw/">ZapTW</a><a href="https://zapdelivery.twestrategiadigital.com.br" target="_blank" rel="noopener"><span aria-hidden="true">🍔</span> Acessar plataforma</a></div>
     <div>Telefone: (31) 4042-8010 · contato@twestrategiadigital.com.br</div>
   </div>
 </footer>
 
 <div class="sticky-cta">
-  <a class="btn btn-primary js-cta" data-loc="sticky" href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapDelivery" target="_blank">Falar no WhatsApp agora</a>
+  <a class="btn btn-primary js-cta" data-loc="sticky" href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapDelivery" target="_blank" rel="noopener">Falar no WhatsApp agora</a>
 </div>
 
 <script>
@@ -676,16 +714,57 @@ var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)')
 var timers = [];
 function clearT(){ timers.forEach(clearTimeout); timers = []; }
 
-// abas do pedido digital
-var tabs = document.querySelectorAll('.tabs button');
-tabs.forEach(function(b){
-  b.addEventListener('click', function(){
-    var t = b.dataset.tab;
-    tabs.forEach(function(x){ x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
-    document.querySelectorAll('.tabpane').forEach(function(p){ p.classList.toggle('on', p.dataset.pane === t); });
-    document.getElementById('phoneWhats').style.display = t === 'whats' ? '' : 'none';
-    document.getElementById('phoneMesa').style.display = t === 'mesa' ? '' : 'none';
-    if(t === 'mesa') runMesa(); else runChat();
+// menor movimento: o vídeo do topo fica parado no primeiro quadro
+var heroVideo = document.querySelector('.hero-video');
+if(reduce && heroVideo){ heroVideo.removeAttribute('autoplay'); heroVideo.pause(); }
+
+// botão para pausar e retomar a faixa rolando
+(function(){
+  var wrap = document.querySelector('.marquee-wrap'), btn = wrap && wrap.querySelector('.marquee-toggle'); if(!btn) return;
+  btn.addEventListener('click', function(){
+    var parada = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(parada));
+    wrap.classList.toggle('parada', parada);
+    btn.firstElementChild.textContent = parada ? '▶' : '❚❚';
+  });
+})();
+
+// menu: gaveta no celular/tablet (abaixo de 980px), Esc fecha e o foco volta ao botão
+(function(){
+  var nav = document.querySelector('nav'), toggle = nav.querySelector('.nav-toggle'), menu = document.getElementById('menu-principal');
+  function gaveta(v, foco){
+    toggle.setAttribute('aria-expanded', String(v)); toggle.setAttribute('aria-label', v ? 'Fechar menu' : 'Abrir menu');
+    menu.classList.toggle('aberto', v);
+    if(!v && foco) setTimeout(function(){ toggle.focus(); }, 0);
+  }
+  toggle.addEventListener('click', function(){ gaveta(toggle.getAttribute('aria-expanded') !== 'true'); });
+  menu.addEventListener('click', function(e){ var a = e.target.closest('a'); if(!a || !menu.classList.contains('aberto')) return;
+    gaveta(false, (a.getAttribute('href') || '').charAt(0) !== '#'); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menu.classList.contains('aberto')) gaveta(false, true); });
+  document.addEventListener('click', function(e){ if(menu.classList.contains('aberto') && !nav.contains(e.target)) gaveta(false); });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 980 && menu.classList.contains('aberto')) gaveta(false); });
+})();
+
+// abas do pedido digital (padrão ARIA: setas, Home e End trocam de aba)
+var tabs = [].slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+function ativarAba(b, foco){
+  var t = b.dataset.tab;
+  tabs.forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll('.tabpane').forEach(function(p){ p.classList.toggle('on', p.dataset.pane === t); });
+  document.getElementById('phoneWhats').style.display = t === 'whats' ? '' : 'none';
+  document.getElementById('phoneMesa').style.display = t === 'mesa' ? '' : 'none';
+  if(foco) b.focus();
+  if(t === 'mesa') runMesa(); else runChat();
+}
+tabs.forEach(function(b, i){
+  b.addEventListener('click', function(){ ativarAba(b); });
+  b.addEventListener('keydown', function(e){
+    var n = null;
+    if(e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+    else if(e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+    else if(e.key === 'Home') n = tabs[0];
+    else if(e.key === 'End') n = tabs[tabs.length - 1];
+    if(n){ e.preventDefault(); ativarAba(n, true); }
   });
 });
 

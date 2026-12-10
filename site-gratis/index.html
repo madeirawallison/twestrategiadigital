@@ -13,70 +13,94 @@
   <meta property="og:url" content="https://www.twestrategiadigital.com.br/site-gratis/" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <style>
-    :root{--pink:#d63bd3;--purple2:#8b35ff;--purple:#6b2576;--lilac:#d8b4ff;--muted:#bfb4d7;--soft:#f6efff;--line:rgba(255,255,255,.16);--card:rgba(255,255,255,.075);--dark:#1a1026;--wa:#25d366;--yellow:#ffd23f}
+    :root{--pink:#d63bd3;--purple2:#8b35ff;--purple:#6b2576;--lilac:#d8b4ff;--muted:#bfb4d7;--soft:#f6efff;--line:rgba(255,255,255,.16);--card:rgba(255,255,255,.075);--dark:#1a1026;--wa:#25d366;--yellow:#ffd23f;--pink-ink:#b02aad}
+    /* ── TOKENS (base 4px), os mesmos da home ── */
+    :root{
+      --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:80px;--space-10:96px;
+      --section-y:clamp(56px,8vw,96px);--card-pad:clamp(20px,2.5vw,28px);--grid-gap:clamp(16px,2vw,24px);--stack-gap:var(--space-4);
+      --radius-sm:12px;--radius-md:20px;--radius-lg:28px;--radius-pill:999px;
+      --container:1180px;--measure-head:760px;
+    }
     *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+    .skip{position:absolute;left:-9999px;top:0;z-index:100;background:#fff;color:#1a1026;padding:.75rem 1rem;border-radius:0 0 12px 0;font-weight:800}
+    .skip:focus{left:0}
+    main:focus{outline:none}
     body{font-family:'Inter',sans-serif;color:#fff;background:radial-gradient(circle at 12% 12%,rgba(214,59,211,.28),transparent 28%),radial-gradient(circle at 90% 0%,rgba(139,53,255,.35),transparent 26%),linear-gradient(135deg,#070615 0%,#0b0718 45%,#1a0b33 100%);overflow-x:hidden}
-    a{color:inherit;text-decoration:none}.container{width:min(1120px,92%);margin:0 auto}
-    .bar{background:linear-gradient(90deg,#1a0629,#3a0f55 50%,#1a0629);border-bottom:1px solid rgba(255,79,232,.35);font-size:.86rem;font-weight:700;text-align:center;padding:.65rem 1rem}
-    .bar b{color:#ff4fe8}.bar span{color:var(--yellow)}.bar a{margin-left:.6rem;text-decoration:underline}
+    a{color:inherit;text-decoration:none}.container{width:min(var(--container),92%);margin:0 auto}
+    .bar{background:linear-gradient(90deg,#1a0629,#3a0f55 50%,#1a0629);border-bottom:1px solid rgba(255,79,232,.35);font-size:.86rem;font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center;min-height:44px;padding:.35rem 1rem}
+    .bar b{color:#ff4fe8}.bar span{color:var(--yellow)}.bar a{margin-left:.3rem;padding:.9rem .3rem;text-decoration:underline}
     nav{padding:1.2rem 0}.logo{font-weight:800;letter-spacing:.08em}.logo span{color:var(--pink)}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border-radius:999px;padding:1rem 1.5rem;font-weight:800;transition:.2s ease}
     .btn-wa{background:var(--wa);color:#04140a;box-shadow:0 18px 40px rgba(37,211,102,.25)}.btn-wa:hover{transform:translateY(-2px)}
     .btn-ghost{border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.05)}
-    .pill{display:inline-flex;gap:.45rem;padding:.45rem .85rem;border-radius:999px;background:#fff;color:#050410;font-size:.78rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.pill b{color:var(--pink)}
-    .hero{padding:60px 0 80px;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+    .pill{display:inline-flex;gap:.45rem;padding:.45rem .85rem;border-radius:999px;background:#fff;color:#050410;font-size:.78rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.pill b{color:var(--pink-ink)}
+    .hero{padding:60px 0 80px;display:grid;grid-template-columns:1.1fr .9fr;gap:var(--space-7);align-items:center}
     h1{font-weight:900;font-size:clamp(3rem,7vw,5.6rem);line-height:.92;letter-spacing:-.045em;text-transform:uppercase;margin:1.2rem 0 .6rem}
     h1 .g{background:linear-gradient(90deg,#ff4fe8,#a65bff);-webkit-background-clip:text;background-clip:text;color:transparent}
     .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.8rem,3.5vw,2.6rem);color:#f4e8ff}
     .hero p{color:var(--muted);line-height:1.8;margin:1.4rem 0 2rem;max-width:560px}
     .hero p strong{color:#fff}
     .actions{display:flex;gap:1rem;flex-wrap:wrap}
-    .conta{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border-radius:30px;padding:2rem}
-    .conta small{display:block;color:var(--lilac);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;margin-bottom:1rem}
+    .conta{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border-radius:var(--radius-lg);padding:2rem}
+    .conta > small{display:block;color:var(--lilac);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;margin-bottom:1rem}
     .linha{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px dashed rgba(255,255,255,.18);font-weight:600}
     .linha span{color:#efe6ff}.linha b{font-weight:900;white-space:nowrap}.linha b.gratis{color:var(--wa)}
     .total{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-top:1.2rem}
     .total span{color:var(--muted);font-size:.9rem;line-height:1.4}.total strong{font-size:2.6rem;font-weight:900;letter-spacing:-.03em;color:var(--yellow);white-space:nowrap}.total strong small{font-size:1rem;color:var(--muted)}
     .conta p{color:var(--muted);font-size:.85rem;margin-top:1rem;line-height:1.6}
-    section{padding:80px 0}.head{text-align:center;max-width:720px;margin:0 auto 2.8rem}.head h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin:.8rem 0}.head h2 em{color:var(--pink)}.head p{color:var(--muted);line-height:1.8}
-    .motivos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
-    .motivo{border:1px solid var(--line);background:var(--card);border-radius:26px;padding:1.6rem}.motivo .ic{font-size:1.8rem;margin-bottom:.8rem}.motivo h3{margin-bottom:.4rem;font-size:1.05rem}.motivo p{color:var(--muted);line-height:1.65;font-size:.92rem}
+    section{padding:var(--section-y) 0}.head{text-align:center;max-width:var(--measure-head);margin:0 auto var(--space-7)}.head h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin:.8rem 0}.head h2 em{color:var(--pink)}.head p{color:var(--muted);line-height:1.8}
+    .motivos{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--grid-gap)}
+    .motivo{border:1px solid var(--line);background:var(--card);border-radius:var(--radius-lg);padding:var(--card-pad)}.motivo .ic{font-size:1.8rem;margin-bottom:.8rem}.motivo h3{margin-bottom:.4rem;font-size:1.05rem}.motivo p{color:var(--muted);line-height:1.65;font-size:.92rem}
     .plano27{background:linear-gradient(135deg,rgba(214,59,211,.16),rgba(139,53,255,.14));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .plano27-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center}
-    .plano27 h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.1}.plano27 h2 em{color:var(--pink)}
+    .plano27-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--space-7);align-items:center}
+    .plano27 h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin-top:.9rem}.plano27 h2 em{color:var(--pink)}
     .plano27 .txt p{color:var(--muted);line-height:1.8;margin-top:1rem}
-    .check{display:grid;gap:.8rem;list-style:none}
-    .check li{display:flex;gap:1rem;align-items:flex-start;border:1px solid var(--line);background:rgba(0,0,0,.2);border-radius:20px;padding:1rem 1.2rem}
+    .check{display:grid;gap:var(--space-3);list-style:none}
+    .check li{display:flex;gap:1rem;align-items:flex-start;border:1px solid var(--line);background:rgba(0,0,0,.2);border-radius:var(--radius-md);padding:1rem 1.2rem}
     .check li i{flex-shrink:0;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--pink),var(--purple2));display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:.9rem}
     .check li b{display:block}.check li span{color:var(--muted);font-size:.88rem;line-height:1.5}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}.step{border:1px solid var(--line);background:var(--card);border-radius:26px;padding:1.6rem}.step .n{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--pink),var(--purple2));display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:1rem}.step h3{margin-bottom:.4rem}.step p{color:var(--muted);line-height:1.65;font-size:.92rem}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--grid-gap)}.step{border:1px solid var(--line);background:var(--card);border-radius:var(--radius-lg);padding:var(--card-pad)}.step .n{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--pink),var(--purple2));display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:1rem}.step h3{margin-bottom:.4rem}.step p{color:var(--muted);line-height:1.65;font-size:.92rem}
     .plans-wrap{background:var(--soft);color:var(--dark)}.plans-wrap .head p{color:#6d5a7a}
-    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;align-items:stretch}
-    .plan{background:#fff;border:1px solid rgba(107,37,118,.12);border-radius:28px;padding:2rem;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(44,20,65,.07);position:relative}
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--grid-gap);align-items:stretch}
+    .plan{background:#fff;border:1px solid rgba(107,37,118,.12);border-radius:var(--radius-lg);padding:2rem;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(44,20,65,.07);position:relative}
     .plan.hot{border:2px solid var(--pink);box-shadow:0 25px 70px rgba(214,59,211,.2)}
-    .plan .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--pink),var(--purple2));color:#fff;font-size:.72rem;font-weight:900;letter-spacing:.08em;padding:.4rem .9rem;border-radius:99px;white-space:nowrap}
+    .plan .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#b42fb1,var(--purple2));color:#fff;font-size:.72rem;font-weight:900;letter-spacing:.08em;padding:.4rem .9rem;border-radius:99px;white-space:nowrap}
     .plan h3{font-size:1.3rem;color:var(--purple)}.plan .what{color:#6d5a7a;font-size:.88rem;margin-top:.3rem}
-    .plan .label{margin-top:1.2rem;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9a8aa6}
+    .plan .label{margin-top:1.2rem;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#76678a}
     .plan .price{font-size:2.8rem;font-weight:900;letter-spacing:-.03em}.plan .price small{font-size:1rem;font-weight:700;color:#6d5a7a}
-    .plan .fee{font-size:.85rem;color:#1d8a4a;font-weight:700;margin-bottom:1.2rem}
+    .plan .fee{font-size:.85rem;color:#1a7a41;font-weight:700;margin-bottom:1.2rem}
     .plan ul{list-style:none;display:grid;gap:.55rem;margin-bottom:1.6rem;font-size:.92rem;color:#3d2c4a}.plan li:before{content:'✔ ';color:var(--pink);font-weight:900}
     .plan .btn{margin-top:auto}
     .note{text-align:center;color:#6d5a7a;font-size:.88rem;margin-top:1.6rem}
-    .rules{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}.rule{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:1.4rem}.rule h4{margin-bottom:.4rem}.rule p{color:var(--muted);font-size:.9rem;line-height:1.65}
+    .rules{display:grid;grid-template-columns:1fr 1fr;gap:var(--grid-gap)}.rule{border:1px solid var(--line);background:var(--card);border-radius:var(--radius-md);padding:var(--card-pad)}.rule h3{font-size:1rem;margin-bottom:.4rem}.rule p{color:var(--muted);font-size:.9rem;line-height:1.65}
     .final{text-align:center;background:linear-gradient(135deg,var(--purple),#16092e 60%,#050411)}.final h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.4rem);margin-bottom:1rem}.final p{color:rgba(255,255,255,.8);margin:0 auto 2rem;max-width:620px;line-height:1.7}
-    footer{padding:28px 0;color:var(--muted);font-size:.85rem;text-align:center;background:#060511}
+    footer{padding:var(--space-6) 0 calc(var(--space-6) + 88px);color:var(--muted);font-size:.85rem;text-align:center;background:#060511}footer a{display:inline-flex;align-items:center;min-height:44px}
+    .btn-outline-dark{color:var(--purple);border:1px solid rgba(107,37,118,.3);background:#fff}
+    .mt-6{margin-top:1.6rem}
+    /* ── FOCO VISÍVEL ── */
+    a:focus-visible,button:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+    .plans-wrap a:focus-visible,.pill a:focus-visible{outline-color:var(--purple)}
     .wa-float{position:fixed;right:20px;bottom:20px;width:62px;height:62px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:99}.wa-float svg{width:34px;height:34px;color:#fff}
     @media(max-width:900px){.hero,.steps,.plans,.rules,.motivos,.plano27-grid{grid-template-columns:1fr}.plan.hot{order:-1}}
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+      .btn:hover,.wa-float:hover{transform:none}
+    }
   </style>
 </head>
 <body>
-  <div class="bar">🚀 <b>PLANEJE 2027</b> · Criação e manutenção do site grátis · <span>você paga só a hospedagem, a partir de R$ 59/mês</span> <a href="#planos">Ver planos →</a></div>
-  <nav class="container"><a class="logo" href="/">TW <span>ESTRATÉGIA</span> DIGITAL</a></nav>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="bar"><p><span aria-hidden="true">🚀</span> <b>PLANEJE 2027</b> · Criação e manutenção do site grátis · <span>você paga só a hospedagem, a partir de R$ 59/mês</span> <a href="#planos">Ver planos →</a></p></div>
+    <nav class="container" aria-label="Principal"><a class="logo" href="/">TW <span>ESTRATÉGIA</span> DIGITAL</a></nav>
+  </header>
 
-  <header class="container hero">
+  <main id="conteudo" tabindex="-1">
+  <section class="container hero" aria-labelledby="titulo-hero">
     <div>
       <span class="pill">Planeje <b>2027</b></span>
-      <h1>Seu site<br><span class="g">grátis</span></h1>
+      <h1 id="titulo-hero">Seu site<br><span class="g">grátis</span></h1>
       <div class="sub">Comece 2027 com o pé direito.</div>
       <p>Organize o seu negócio e chegue em 2027 em outro patamar. <strong>Se o que faltava era um site, agora tem solução:</strong> a TW cria e mantém o seu site de graça. Você paga só a hospedagem, <strong>a partir de R$ 59/mês, com domínio .com.br incluso e sem fidelidade</strong>.</p>
       <div class="actions">
@@ -93,7 +117,7 @@
       <div class="total"><span>Você paga só a hospedagem,<br>a partir de</span><strong>R$ 59<small>/mês</small></strong></div>
       <p>Site pronto em até 5 dias úteis. Sem fidelidade.</p>
     </div>
-  </header>
+  </section>
 
   <section>
     <div class="container">
@@ -113,9 +137,9 @@
     <div class="container plano27-grid">
       <div class="txt">
         <span class="pill">Checklist 2027</span>
-        <h2 style="margin-top:.9rem">Organize o seu negócio e esteja em <em>outro patamar</em></h2>
+        <h2>Organize o seu negócio e esteja em <em>outro patamar</em></h2>
         <p>Começar o ano organizado faz diferença o ano inteiro. Veja o que a TW deixa pronto para você entrar em 2027 com o pé direito.</p>
-        <div class="actions" style="margin-top:1.6rem"><a class="btn btn-wa" href="https://wa.me/553140428010?text=Quero%20meu%20site%20gr%C3%A1tis" target="_blank" rel="noopener">📲 Quero começar 2027 assim</a></div>
+        <div class="actions mt-6"><a class="btn btn-wa" href="https://wa.me/553140428010?text=Quero%20meu%20site%20gr%C3%A1tis" target="_blank" rel="noopener">📲 Quero começar 2027 assim</a></div>
       </div>
       <ul class="check">
         <li><i>✓</i><div><b>Site profissional no ar</b><span>Pronto para o celular, com a cara da sua marca, em até 5 dias úteis.</span></div></li>
@@ -157,7 +181,7 @@
           <div class="price">R$ 89<small>/mês</small></div>
           <div class="fee">Criação e manutenção grátis · domínio incluso</div>
           <ul><li>Até 5 páginas</li><li>Tudo do Essencial</li><li>Formulário de contato e galeria</li><li>Google Meu Negócio configurado</li><li>3 atualizações por mês</li></ul>
-          <a class="btn btn-ghost" style="color:var(--purple);border-color:rgba(107,37,118,.3)" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Profissional%20do%20site%20gr%C3%A1tis" target="_blank" rel="noopener">Quero o Profissional</a>
+          <a class="btn btn-outline-dark" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Profissional%20do%20site%20gr%C3%A1tis" target="_blank" rel="noopener">Quero o Profissional</a>
         </div>
         <div class="plan">
           <h3>Premium</h3><div class="what">Site completo, com métricas e prioridade</div>
@@ -165,7 +189,7 @@
           <div class="price">R$ 129<small>/mês</small></div>
           <div class="fee">Criação e manutenção grátis · domínio incluso</div>
           <ul><li>Até 10 páginas</li><li>Tudo do Profissional</li><li>Pixel do Meta + Google Analytics</li><li>Relatório mensal de visitas</li><li>6 atualizações por mês, com prioridade</li></ul>
-          <a class="btn btn-ghost" style="color:var(--purple);border-color:rgba(107,37,118,.3)" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Premium%20do%20site%20gr%C3%A1tis" target="_blank" rel="noopener">Quero o Premium</a>
+          <a class="btn btn-outline-dark" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Premium%20do%20site%20gr%C3%A1tis" target="_blank" rel="noopener">Quero o Premium</a>
         </div>
       </div>
       <p class="note">Loja virtual, sistemas e sites maiores: plano sob medida, com orçamento pelo WhatsApp.</p>
@@ -176,10 +200,10 @@
     <div class="container">
       <div class="head"><h2>Grátis e <em>sem pegadinha</em></h2><p>As regras cabem em uma página, e você lê antes de fechar.</p></div>
       <div class="rules">
-        <div class="rule"><h4>🔓 Sem fidelidade</h4><p>Cancele quando quiser, com 30 dias de aviso pelo WhatsApp. Sem multa.</p></div>
-        <div class="rule"><h4>🌐 Domínio incluso</h4><p>O domínio .com.br já vem no plano: não tem taxa de ativação nem custo extra de registro ou renovação.</p></div>
-        <div class="rule"><h4>📄 Quer sair? Você escolhe o que leva</h4><p>Como a criação e a manutenção são grátis, o domínio e o site ficam registrados pela TW enquanto o plano estiver ativo. Se cancelar antes de 12 meses, você pode não levar nada (sem custo) ou levar o domínio por R$ 129, o site por R$ 149, ou os dois por R$ 249. <strong>Depois de 12 mensalidades pagas, o domínio e o site são seus, sem custo:</strong> transferimos o registro do domínio e enviamos os arquivos do site.</p></div>
-        <div class="rule"><h4>🔒 Preço garantido</h4><p>O valor da hospedagem fica garantido por 12 meses. Depois, reajuste anual pelo IPCA, com aviso de 30 dias.</p></div>
+        <div class="rule"><h3><span aria-hidden="true">🔓</span> Sem fidelidade</h3><p>Cancele quando quiser, com 30 dias de aviso pelo WhatsApp. Sem multa.</p></div>
+        <div class="rule"><h3><span aria-hidden="true">🌐</span> Domínio incluso</h3><p>O domínio .com.br já vem no plano: não tem taxa de ativação nem custo extra de registro ou renovação.</p></div>
+        <div class="rule"><h3><span aria-hidden="true">📄</span> Quer sair? Você escolhe o que leva</h3><p>Como a criação e a manutenção são grátis, o domínio e o site ficam registrados pela TW enquanto o plano estiver ativo. Se cancelar antes de 12 meses, você pode não levar nada (sem custo) ou levar o domínio por R$ 129, o site por R$ 149, ou os dois por R$ 249. <strong>Depois de 12 mensalidades pagas, o domínio e o site são seus, sem custo:</strong> transferimos o registro do domínio e enviamos os arquivos do site.</p></div>
+        <div class="rule"><h3><span aria-hidden="true">🔒</span> Preço garantido</h3><p>O valor da hospedagem fica garantido por 12 meses. Depois, reajuste anual pelo IPCA, com aviso de 30 dias.</p></div>
       </div>
     </div>
   </section>
@@ -191,6 +215,8 @@
       <a class="btn btn-wa" href="https://wa.me/553140428010?text=Quero%20meu%20site%20gr%C3%A1tis" target="_blank" rel="noopener">📲 Chamar no WhatsApp · (31) 4042-8010</a>
     </div>
   </section>
+
+  </main>
 
   <footer>TW Estratégia Digital · (31) 4042-8010 · <a href="/politica-de-privacidade/">Política de Privacidade</a></footer>
 

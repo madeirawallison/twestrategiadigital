@@ -24,7 +24,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
 <style>
-:root{--bg:#09071a;--bg2:#120b2d;--purple:#6b2576;--purple2:#8b35ff;--pink:#d63bd3;--lilac:#d8b4ff;--white:#fff;--muted:#bfb4d7;--soft:#f6efff;--card:rgba(255,255,255,.075);--line:rgba(255,255,255,.16);--darktext:#1a1026}
+:root{--bg:#09071a;--bg2:#120b2d;--purple:#6b2576;--purple2:#8b35ff;--pink:#d63bd3;--lilac:#d8b4ff;--white:#fff;--muted:#bfb4d7;--soft:#f6efff;--card:rgba(255,255,255,.075);--line:rgba(255,255,255,.16);--darktext:#1a1026;--pink-ink:#b02aad}
+/* tokens (base 4px), iguais aos da home */
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:80px;--space-10:96px;--section-y:clamp(56px,8vw,96px);--card-pad:clamp(20px,2.5vw,28px);--grid-gap:clamp(16px,2vw,24px);--radius-sm:12px;--radius-md:20px;--radius-lg:28px;--radius-pill:999px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Inter',sans-serif;color:var(--white);background:radial-gradient(circle at 12% 12%,rgba(214,59,211,.28),transparent 28%),radial-gradient(circle at 90% 0%,rgba(139,53,255,.35),transparent 26%),linear-gradient(135deg,#070615 0%,#130925 45%,#241044 100%);overflow-x:hidden}
@@ -37,14 +39,15 @@ img,video{max-width:100%;display:block}
 nav{position:fixed;top:0;left:0;right:0;z-index:50;height:76px;background:rgba(8,6,24,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
 .logo{font-weight:800;letter-spacing:.08em;font-size:1.05rem;display:flex;align-items:center;gap:.5rem}
-.logo span{color:var(--pink)}
+.logo-text{white-space:nowrap}
+.logo-text span{color:var(--pink)}
 .logo-mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--pink),var(--purple2));flex:none}
 .nav-links{display:flex;align-items:center;gap:1.6rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
 .nav-links a:hover{color:var(--white)}
 .nav-back{color:var(--muted);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding-right:1.2rem;border-right:1px solid var(--line)}
 .nav-back:hover{color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;padding:.92rem 1.35rem;font-weight:800;font-size:.92rem;transition:.25s ease;border:1px solid transparent;cursor:pointer}
-.btn-primary{background:linear-gradient(135deg,var(--pink),var(--purple2));color:#fff;box-shadow:0 18px 40px rgba(214,59,211,.25)}
+.btn-primary{background:linear-gradient(135deg,#b42fb1,var(--purple2));color:#fff;box-shadow:0 18px 40px rgba(214,59,211,.25)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 50px rgba(214,59,211,.34)}
 .btn-secondary{border-color:rgba(255,255,255,.26);color:#fff;background:rgba(255,255,255,.05)}
 .btn-secondary:hover{background:rgba(255,255,255,.11);transform:translateY(-2px)}
@@ -83,27 +86,27 @@ h1 em{color:var(--pink);font-style:italic}
 .floating strong{display:block;color:var(--purple);margin-bottom:.35rem}
 .floating p{font-size:.8rem;line-height:1.5;color:#5b4a68}
 
-section{padding:95px 0}
-.section-head{text-align:center;max-width:760px;margin:0 auto 3.3rem}
+section{padding:var(--section-y) 0}
+.section-head{text-align:center;max-width:760px;margin:0 auto var(--space-7)}
 .section-head h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.8vw,3.4rem);line-height:1.1;letter-spacing:-.03em;margin:.9rem 0 1rem}
 .section-head h2 em{color:var(--pink);font-style:italic}
 .section-head p{color:var(--muted);line-height:1.85}
 
 /* ================= NEUTRAL DARK (like .about) ================= */
 .neutral{background:rgba(255,255,255,.035);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
 .flow-item{display:grid;grid-template-columns:52px 1fr;gap:1rem;align-items:start;border:1px solid var(--line);background:var(--card);border-radius:24px;padding:1.3rem}
 .flow-num{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--pink),var(--purple2));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;color:#fff}
-.flow-item h4{margin-bottom:.3rem;font-size:1rem}
+.flow-item h3{margin-bottom:.3rem;font-size:1rem}
 .flow-item span{color:var(--muted);font-size:.88rem;line-height:1.6}
 
 /* ================= FUSION (radial dark) ================= */
 .fusion{background:radial-gradient(circle at 15% 40%,rgba(214,59,211,.22),transparent 28%),radial-gradient(circle at 85% 65%,rgba(139,53,255,.2),transparent 25%),#0a0718}
 .fusion-alt{background:radial-gradient(circle at 85% 30%,rgba(214,59,211,.22),transparent 28%),radial-gradient(circle at 12% 70%,rgba(139,53,255,.2),transparent 25%),#0a0718}
 .fusion-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.4rem;align-items:center}
-.fusion h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.6vw,3.2rem);line-height:1.1}
-.fusion h2 em{color:var(--pink);font-style:italic}
-.fusion p{color:var(--muted);line-height:1.85;margin-top:1rem}
+.fusion h2,.fusion-alt h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.6vw,3.2rem);line-height:1.1}
+.fusion h2 em,.fusion-alt h2 em{color:var(--pink);font-style:italic}
+.fusion p,.fusion-alt p{color:var(--muted);line-height:1.85;margin-top:1rem}
 .cloud-chip{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.4rem;background:var(--card);border:1px solid var(--line);padding:.6rem 1.1rem;border-radius:999px;font-size:.82rem;font-weight:700;color:var(--lilac)}
 
 .net-box{aspect-ratio:1/1;max-width:400px;margin:0 auto;border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--line);position:relative;overflow:hidden;box-shadow:0 35px 90px rgba(0,0,0,.35)}
@@ -117,13 +120,13 @@ section{padding:95px 0}
 .light-section .section-head p{color:#6d5a7a}
 .light-section .pill{color:var(--purple);border-color:rgba(107,37,118,.2);background:#fff}
 .light-section .section-head h2{color:var(--darktext)}
-.card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--grid-gap)}
 .light-card{background:#fff;border:1px solid rgba(107,37,118,.10);border-radius:26px;padding:1.6rem;box-shadow:0 18px 50px rgba(44,20,65,.07);transition:.25s ease;position:relative}
 .light-card:hover{transform:translateY(-5px);box-shadow:0 25px 70px rgba(44,20,65,.12)}
 .light-card.new{border-color:rgba(214,59,211,.45)}
 .icon-box{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(214,59,211,.18),rgba(139,53,255,.16));font-size:1.35rem;margin-bottom:1rem}
 .light-card.new .icon-box{background:linear-gradient(135deg,var(--pink),var(--purple2))}
-.light-card h4{font-size:1.03rem;margin-bottom:.5rem;color:#1d1029}
+.light-card h3{font-size:1.03rem;margin-bottom:.5rem;color:#1d1029}
 .light-card p{color:#6d5a7a;font-size:.9rem;line-height:1.65}
 .badge-new{position:absolute;top:1.1rem;right:1.1rem;background:var(--pink);color:#fff;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;padding:.28rem .6rem;border-radius:999px;font-weight:800}
 
@@ -134,7 +137,7 @@ section{padding:95px 0}
 .kanban{border:1px solid var(--line);background:var(--card);border-radius:26px;padding:1.2rem;overflow-x:auto}
 .kanban-cols{display:flex;gap:.8rem;min-width:600px}
 .kcol{flex:1;background:rgba(0,0,0,.18);border-radius:16px;padding:.7rem}
-.kcol h5{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--lilac);margin:.2rem .3rem .6rem;font-weight:800}
+.kcol h3{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--lilac);margin:.2rem .3rem .6rem;font-weight:800}
 .kcard{background:rgba(255,255,255,.07);border-radius:10px;padding:.55rem .65rem;margin-bottom:.5rem;font-size:.74rem;color:#f1eaff}
 .kcard .who{display:flex;align-items:center;gap:.4rem;margin-bottom:.3rem;font-weight:700}
 .kcard .dot2{width:14px;height:14px;border-radius:50%;flex:none;font-size:.5rem;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
@@ -144,7 +147,7 @@ section{padding:95px 0}
 .ai-cards{display:grid;gap:1rem;margin-top:1.5rem}
 
 /* ================= VIDEOS ================= */
-.video-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.video-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--grid-gap)}
 .video-caption span{display:block;font-weight:500;color:var(--muted);font-size:.76rem;margin-top:.15rem}
 .video-more{text-align:center;margin-top:1.8rem;font-size:.9rem;color:var(--muted)}
 .video-more a{color:var(--lilac);font-weight:700;border-bottom:1px solid rgba(216,180,255,.4)}
@@ -173,13 +176,13 @@ section{padding:95px 0}
 .bar-value{position:absolute;top:-2.1rem;left:0;right:0;text-align:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.35rem;color:#fff}
 .bar-label{margin-top:1rem;font-size:.85rem;color:var(--muted);text-align:center}
 .bar-label b{display:block;color:#fff;font-size:.9rem;margin-bottom:.15rem}
-.cost-note{margin-top:1.4rem;font-size:.78rem;color:rgba(255,255,255,.4)}
+.cost-note{margin-top:1.4rem;font-size:.78rem;color:var(--muted)}
 
 /* ================= PRICING ================= */
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--grid-gap)}
 .plan{background:#fff;border:1px solid rgba(107,37,118,.10);border-radius:26px;padding:1.6rem;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(44,20,65,.07);position:relative}
 .plan.featured{border:2px solid var(--pink);box-shadow:0 25px 70px rgba(214,59,211,.18)}
-.plan-pop{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--pink),var(--purple2));color:#fff;font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;padding:.32rem .8rem;border-radius:999px;font-weight:800;white-space:nowrap}
+.plan-pop{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#b42fb1,var(--purple2));color:#fff;font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;padding:.32rem .8rem;border-radius:999px;font-weight:800;white-space:nowrap}
 .plan h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--purple);font-weight:800}
 .plan .price{font-family:'Playfair Display',serif;font-weight:700;font-size:1.9rem;margin-top:.5rem;color:var(--darktext)}
 .plan .price span{font-size:.75rem;font-weight:500;color:#6d5a7a;font-family:'Inter'}
@@ -190,15 +193,15 @@ section{padding:95px 0}
 .plans-note{text-align:center;margin-top:1.6rem;font-size:.82rem;color:#6d5a7a}
 
 /* ================= IMPLEMENTATION (faq style) ================= */
-.impl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.impl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--grid-gap)}
 .impl-card{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:1.5rem}
 .impl-icon{width:44px;height:44px;border-radius:14px;background:rgba(214,59,211,.14);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1rem}
-.impl-card h4{margin-bottom:.6rem}
+.impl-card h3{font-size:1rem;margin-bottom:.6rem}
 .impl-card p{color:var(--muted);line-height:1.7;font-size:.9rem}
 .impl-card .em{color:var(--pink);font-weight:800}
 
 /* ================= FINAL CTA (exact .cta clone) ================= */
-.cta{padding:100px 0;background:linear-gradient(135deg,var(--purple),#16092e 60%,#050411);text-align:center;position:relative;overflow:hidden}
+.cta{padding:var(--section-y) 0;background:linear-gradient(135deg,var(--purple),#16092e 60%,#050411);text-align:center;position:relative;overflow:hidden}
 .cta:before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:rgba(214,59,211,.25);left:50%;top:-250px;transform:translateX(-50%);filter:blur(20px)}
 .cta .container{position:relative}
 .cta h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.8rem);line-height:1.1;margin-bottom:1rem}
@@ -215,51 +218,78 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:#060511;color:
 /* ================= reveal on scroll ================= */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.is-visible{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .btn:hover,.light-card:hover{transform:none}
+}
+
+/* ================= acessibilidade: skip link e foco visível (padrão da home) ================= */
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:#fff;color:#1a1026;padding:.75rem 1rem;border-radius:0 0 12px 0;font-weight:800}
+.skip:focus{left:0}
+a:focus-visible,button:focus-visible,video:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.light-section a:focus-visible,.light-section button:focus-visible{outline-color:var(--purple)}
+main:focus{outline:none}
+section[id],.hero{scroll-margin-top:92px}
+
+/* ================= menu mobile (gaveta, igual à home) ================= */
+.nav-toggle{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;flex-shrink:0}
 
 /* ================= sticky mobile cta ================= */
 .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0a0718;border-top:1px solid var(--line);padding:.8rem 1rem;display:none}
-.sticky-cta .btn{width:100%}
-@media(max-width:720px){.sticky-cta{display:block}body{padding-bottom:76px}}
+.sticky-cta .btn{display:flex;width:100%;max-width:520px;margin:0 auto}
+@media(max-width:940px){.sticky-cta{display:block}body{padding-bottom:76px}}
 
 @media(max-width:1180px){.nav-links span.label-full{display:none}}
 @media(max-width:940px){
-  .nav-links{display:none}
-  .hero-grid,.fusion-grid,.metrics-grid{grid-template-columns:1fr}
+  .nav-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:var(--space-3) 4% var(--space-5);background:#0d0820;border-bottom:1px solid var(--line);max-height:calc(100vh - 76px);overflow:auto;font-size:.9rem}
+  .nav-links.aberto{display:flex}
+  .nav-links>a:not(.btn){display:flex;align-items:center;width:100%;min-height:48px;padding:0;border:0;border-bottom:1px solid var(--line);text-align:left}
+  .nav-links .btn{margin-top:var(--space-3)}
+  .hero-grid,.fusion-grid,.metrics-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid>*,.fusion-grid>*,.metrics-grid>*{min-width:0}
   .flow,.card-grid,.video-grid,.plans,.impl-grid{grid-template-columns:1fr 1fr}
   .hero-stats{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
-  .flow,.card-grid,.video-grid,.plans,.impl-grid,.hero-stats{grid-template-columns:1fr}
+  .flow,.card-grid,.plans,.impl-grid,.hero-stats{grid-template-columns:1fr}
   .kanban-cols{min-width:520px}
+  /* vídeos: carrossel horizontal em vez de quatro vídeos empilhados */
+  .video-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:var(--space-3);-webkit-overflow-scrolling:touch}
+  .video-card{scroll-snap-align:center}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<nav>
+<nav aria-label="Principal">
   <div class="container nav-inner">
-    <a class="logo" href="#top"><span class="logo-mark"></span>Zap<span>TW</span></a>
-    <div class="nav-links">
+    <a class="logo" href="#top" aria-label="ZapTW, início"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">Zap<span>TW</span></span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span aria-hidden="true">☰</span></button>
+    <div class="nav-links" id="menu-principal">
       <a href="#problema">Problema</a>
       <a href="#solucao">Solução</a>
       <a href="#recursos">Recursos</a><a href="/zaptw/manual/">Manual</a>
       <a href="#video">Vídeos</a>
       <a href="#planos">Planos</a>
       <a class="nav-back" href="https://www.twestrategiadigital.com.br/" target="_blank" rel="noopener">← Site da TW</a>
-      <a href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapTW" target="_blank" class="btn btn-primary btn-sm js-cta" data-loc="nav">Falar no WhatsApp</a>
+      <a href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapTW" target="_blank" rel="noopener" class="btn btn-primary btn-sm js-cta" data-loc="nav">Falar no WhatsApp</a>
     </div>
   </div>
 </nav>
 
-<header class="hero" id="top">
+<main id="conteudo" tabindex="-1">
+<section class="hero" id="top">
   <div class="container hero-grid">
     <div>
       <span class="pill"><b>Novo</b> agora com Webchat no seu site</span>
       <h1>A venda começa no <em>WhatsApp profissional.</em></h1>
       <p>Central de Atendimento + CRM + Inteligência Artificial + Webchat em uma única plataforma. Um número, vários atendentes, nenhuma conversa perdida.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary js-cta" data-loc="hero" href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapTW" target="_blank">Falar com um consultor</a>
+        <a class="btn btn-primary js-cta" data-loc="hero" href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapTW" target="_blank" rel="noopener">Falar com um consultor</a>
         <a class="btn btn-secondary" href="#planos">Ver planos e preços</a>
       </div>
       <div class="hero-stats">
@@ -290,7 +320,7 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:#060511;color:
       </div>
     </div>
   </div>
-</header>
+</section>
 
 <!-- ================= PROBLEMA ================= -->
 <section class="neutral" id="problema">
@@ -301,12 +331,12 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:#060511;color:
       <p>O crescimento traz complexidade. Se você ainda atende pelo WhatsApp pessoal, no aparelho de alguém, está limitando o próprio lucro — mesmo sem perceber.</p>
     </div>
     <div class="flow reveal">
-      <div class="flow-item"><div class="flow-num">✕</div><div><h4>Conversas perdidas</h4><span>Clientes sem resposta e orçamentos esquecidos no meio do caminho.</span></div></div>
-      <div class="flow-item"><div class="flow-num">✕</div><div><h4>Falta de controle</h4><span>Se o vendedor sai da empresa, ele leva os contatos e o histórico junto.</span></div></div>
-      <div class="flow-item"><div class="flow-num">✕</div><div><h4>Escalabilidade zero</h4><span>Dependência de aparelhos físicos e números individuais por pessoa.</span></div></div>
-      <div class="flow-item"><div class="flow-num">✕</div><div><h4>Ponto cego</h4><span>Você sabe, agora, quantos orçamentos foram fechados hoje?</span></div></div>
-      <div class="flow-item"><div class="flow-num">✕</div><div><h4>Falta de relatórios</h4><span>Gestão baseada em "achismo" em vez de números reais.</span></div></div>
-      <div class="flow-item"><div class="flow-num">✕</div><div><h4>Perda de oportunidades</h4><span>Atendimento lento é o motivo nº1 do cliente desistir da compra.</span></div></div>
+      <div class="flow-item"><div class="flow-num">✕</div><div><h3>Conversas perdidas</h3><span>Clientes sem resposta e orçamentos esquecidos no meio do caminho.</span></div></div>
+      <div class="flow-item"><div class="flow-num">✕</div><div><h3>Falta de controle</h3><span>Se o vendedor sai da empresa, ele leva os contatos e o histórico junto.</span></div></div>
+      <div class="flow-item"><div class="flow-num">✕</div><div><h3>Escalabilidade zero</h3><span>Dependência de aparelhos físicos e números individuais por pessoa.</span></div></div>
+      <div class="flow-item"><div class="flow-num">✕</div><div><h3>Ponto cego</h3><span>Você sabe, agora, quantos orçamentos foram fechados hoje?</span></div></div>
+      <div class="flow-item"><div class="flow-num">✕</div><div><h3>Falta de relatórios</h3><span>Gestão baseada em "achismo" em vez de números reais.</span></div></div>
+      <div class="flow-item"><div class="flow-num">✕</div><div><h3>Perda de oportunidades</h3><span>Atendimento lento é o motivo nº1 do cliente desistir da compra.</span></div></div>
     </div>
   </div>
 </section>
@@ -319,7 +349,7 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:#060511;color:
       <h2>Conheça o <em>ZapChat Cloud</em></h2>
       <p>Uma plataforma 100% em nuvem que centraliza toda a comunicação comercial da sua empresa — WhatsApp e, agora, Webchat no seu próprio site, no mesmo painel.</p>
       <p>Esqueça servidores caros ou infraestrutura complexa. Basta internet para transformar seu atendimento em uma máquina de vendas.</p>
-      <div class="cloud-chip">☁️ 100% Cloud · Web e Mobile · Seguro</div>
+      <div class="cloud-chip"><span aria-hidden="true">☁️</span> 100% Cloud · Web e Mobile · Seguro</div>
     </div>
     <div class="net-box reveal" aria-hidden="true">
       <svg viewBox="0 0 400 400"><g id="lines"></g><g id="nodes"></g></svg>
@@ -336,10 +366,10 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:#060511;color:
       <p>Distribuição inteligente por setor, histórico completo e, agora, mais um canal de entrada para o seu cliente falar com você.</p>
     </div>
     <div class="card-grid reveal">
-      <div class="light-card"><div class="icon-box">📞</div><h4>Número único</h4><p>Use apenas um número para toda a empresa. O cliente sempre sabe onde te encontrar.</p></div>
-      <div class="light-card"><div class="icon-box">👥</div><h4>Multi-atendentes</h4><p>Comercial, financeiro, suporte e produção usando o mesmo canal, ao mesmo tempo.</p></div>
-      <div class="light-card"><div class="icon-box">🤖</div><h4>Auto-atendimento</h4><p>Distribuição inteligente por setores e respostas automáticas fora do horário comercial.</p></div>
-      <div class="light-card new"><span class="badge-new">Novo</span><div class="icon-box">💻</div><h4>Webchat no site</h4><p>Um widget de chat direto no seu site, caindo na mesma caixa de entrada do WhatsApp.</p></div>
+      <div class="light-card"><div class="icon-box" aria-hidden="true">📞</div><h3>Número único</h3><p>Use apenas um número para toda a empresa. O cliente sempre sabe onde te encontrar.</p></div>
+      <div class="light-card"><div class="icon-box" aria-hidden="true">👥</div><h3>Multi-atendentes</h3><p>Comercial, financeiro, suporte e produção usando o mesmo canal, ao mesmo tempo.</p></div>
+      <div class="light-card"><div class="icon-box" aria-hidden="true">🤖</div><h3>Auto-atendimento</h3><p>Distribuição inteligente por setores e respostas automáticas fora do horário comercial.</p></div>
+      <div class="light-card new"><span class="badge-new">Novo</span><div class="icon-box" aria-hidden="true">💻</div><h3>Webchat no site</h3><p>Um widget de chat direto no seu site, caindo na mesma caixa de entrada do WhatsApp.</p></div>
     </div>
   </div>
 </section>
@@ -360,10 +390,10 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:#060511;color:
     </div>
     <div class="kanban reveal" aria-hidden="true">
       <div class="kanban-cols">
-        <div class="kcol"><h5>Qualificação</h5><div class="kcard"><div class="who"><span class="dot2" style="background:var(--pink)">C</span>Cliente A</div>Interesse no plano Growth</div></div>
-        <div class="kcol"><h5>Oportunidade</h5><div class="kcard"><div class="who"><span class="dot2" style="background:var(--purple2)">B</span>Cliente B</div>Orçamento enviado</div><div class="kcard"><div class="who"><span class="dot2" style="background:#3b82f6">D</span>Cliente D</div>Aguardando retorno</div></div>
-        <div class="kcol"><h5>Negociação</h5><div class="kcard"><div class="who"><span class="dot2" style="background:#10b981">E</span>Cliente E</div>Ajuste de proposta</div></div>
-        <div class="kcol"><h5>Ganho</h5><div class="kcard"><div class="who"><span class="dot2" style="background:var(--pink)">F</span>Cliente F</div><span class="val">Fechado ✓</span></div></div>
+        <div class="kcol"><h3>Qualificação</h3><div class="kcard"><div class="who"><span class="dot2" style="background:var(--pink)">C</span>Cliente A</div>Interesse no plano Growth</div></div>
+        <div class="kcol"><h3>Oportunidade</h3><div class="kcard"><div class="who"><span class="dot2" style="background:var(--purple2)">B</span>Cliente B</div>Orçamento enviado</div><div class="kcard"><div class="who"><span class="dot2" style="background:#3b82f6">D</span>Cliente D</div>Aguardando retorno</div></div>
+        <div class="kcol"><h3>Negociação</h3><div class="kcard"><div class="who"><span class="dot2" style="background:#10b981">E</span>Cliente E</div>Ajuste de proposta</div></div>
+        <div class="kcol"><h3>Ganho</h3><div class="kcard"><div class="who"><span class="dot2" style="background:var(--pink)">F</span>Cliente F</div><span class="val">Fechado ✓</span></div></div>
       </div>
     </div>
   </div>
@@ -376,15 +406,15 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:#060511;color:
       <span class="pill">O poder da inteligência artificial</span>
       <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.6vw,3.2rem);line-height:1.1;margin-top:1rem;">A IA cuida do tom. <em style="color:var(--pink);font-style:italic;">Sua equipe cuida do cliente.</em></h2>
       <div class="ai-cards">
-        <div class="flow-item" style="grid-template-columns:1fr;"><h4>Correção &amp; refinamento</h4><span>IA integrada que corrige textos e melhora o tom da conversa antes do envio.</span></div>
-        <div class="flow-item" style="grid-template-columns:1fr;"><h4>Respostas automáticas</h4><span>Sugestões inteligentes para agilizar o atendimento e fluxos automatizados personalizados.</span></div>
+        <div class="flow-item" style="grid-template-columns:1fr;"><h3>Correção &amp; refinamento</h3><span>IA integrada que corrige textos e melhora o tom da conversa antes do envio.</span></div>
+        <div class="flow-item" style="grid-template-columns:1fr;"><h3>Respostas automáticas</h3><span>Sugestões inteligentes para agilizar o atendimento e fluxos automatizados personalizados.</span></div>
       </div>
     </div>
     <div class="floating reveal" style="max-width:440px;margin:0 auto;">
       <strong>Antes / depois da IA</strong>
-      <p style="margin-top:.6rem;text-decoration:line-through;opacity:.55;">"pode manda os valors pra vc"</p>
+      <p style="margin-top:.6rem;text-decoration:line-through;color:#6d5a7a;">"pode manda os valors pra vc"</p>
       <p>→ "Claro! Posso te enviar os valores agora mesmo."</p>
-      <p style="margin-top:.8rem;text-decoration:line-through;opacity:.55;">sem resposta às 22h37</p>
+      <p style="margin-top:.8rem;text-decoration:line-through;color:#6d5a7a;">sem resposta às 22h37</p>
       <p>→ resposta automática enviada em 2 segundos</p>
     </div>
   </div>
@@ -471,7 +501,7 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:#060511;color:
         <div class="price">R$ 240<span>/mês</span></div>
         <div class="meta-line">Equipes enxutas · 1 canal · até 5 usuários</div>
         <ul><li>CRM + Kanban</li><li>Inteligência artificial</li><li>Relatórios</li><li>API</li></ul>
-        <a class="btn btn-secondary js-cta" style="border-color:rgba(107,37,118,.25);color:var(--purple)" data-loc="plano-start" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Start%20do%20ZapTW" target="_blank">Escolher Start</a>
+        <a class="btn btn-secondary js-cta" style="border-color:rgba(107,37,118,.25);color:var(--purple)" data-loc="plano-start" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Start%20do%20ZapTW" target="_blank" rel="noopener">Escolher Start</a>
       </div>
       <div class="plan featured">
         <span class="plan-pop">Mais escolhido</span>
@@ -479,21 +509,21 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:#060511;color:
         <div class="price">R$ 390<span>/mês</span></div>
         <div class="meta-line">Crescimento · 2 canais · até 10 usuários</div>
         <ul><li>Todos os recursos do Start</li><li>WhatsApp + Webchat juntos</li><li>Suporte prioritário</li></ul>
-        <a class="btn btn-primary js-cta" data-loc="plano-growth" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Growth%20do%20ZapTW" target="_blank">Escolher Growth</a>
+        <a class="btn btn-primary js-cta" data-loc="plano-growth" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Growth%20do%20ZapTW" target="_blank" rel="noopener">Escolher Growth</a>
       </div>
       <div class="plan">
         <h3>Business</h3>
         <div class="price">R$ 690<span>/mês</span></div>
         <div class="meta-line">Escalável · 3 canais · até 20 usuários</div>
         <ul><li>Estrutura comercial completa</li><li>Alta demanda de atendimento</li><li>Todos os recursos incluídos</li></ul>
-        <a class="btn btn-secondary js-cta" style="border-color:rgba(107,37,118,.25);color:var(--purple)" data-loc="plano-business" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Business%20do%20ZapTW" target="_blank">Escolher Business</a>
+        <a class="btn btn-secondary js-cta" style="border-color:rgba(107,37,118,.25);color:var(--purple)" data-loc="plano-business" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Business%20do%20ZapTW" target="_blank" rel="noopener">Escolher Business</a>
       </div>
       <div class="plan">
         <h3>Enterprise</h3>
         <div class="price" style="font-size:1.3rem;">Sob consulta</div>
         <div class="meta-line">Personalizado · canais e usuários sob consulta</div>
         <ul><li>Projetos customizados</li><li>Fluxos específicos</li><li>Atendimento dedicado</li></ul>
-        <a class="btn btn-secondary js-cta" style="border-color:rgba(107,37,118,.25);color:var(--purple)" data-loc="plano-enterprise" href="https://wa.me/553140428010?text=Quero%20falar%20sobre%20o%20plano%20Enterprise%20do%20ZapTW" target="_blank">Falar com consultor</a>
+        <a class="btn btn-secondary js-cta" style="border-color:rgba(107,37,118,.25);color:var(--purple)" data-loc="plano-enterprise" href="https://wa.me/553140428010?text=Quero%20falar%20sobre%20o%20plano%20Enterprise%20do%20ZapTW" target="_blank" rel="noopener">Falar com consultor</a>
       </div>
     </div>
     <p class="plans-note">Usuário adicional: R$ 30 (até 10 usuários) ou R$ 25 (acima de 10). Canal extra: R$ 90/número — o Webchat conta como um canal.</p>
@@ -508,9 +538,9 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:#060511;color:
       <h2>Do fechamento à <em>primeira conversa</em>, em até 24 horas.</h2>
     </div>
     <div class="impl-grid reveal">
-      <div class="impl-card"><div class="impl-icon">🚀</div><h4>Setup em 24h</h4><p>Operação funcionando em até 24 horas após a contratação. Sem obras ou espera.</p></div>
-      <div class="impl-card"><div class="impl-icon">🛡️</div><h4>Sem fidelidade</h4><p>Você permanece pelos resultados. Cancelamento livre após 90 dias de utilização.</p></div>
-      <div class="impl-card"><div class="impl-icon">💳</div><h4>Implantação única</h4><p>Investimento único: <span class="em">Start R$ 350</span> · <span class="em">Growth R$ 500</span> · <span class="em">Business R$ 800</span>.</p></div>
+      <div class="impl-card"><div class="impl-icon" aria-hidden="true">🚀</div><h3>Setup em 24h</h3><p>Operação funcionando em até 24 horas após a contratação. Sem obras ou espera.</p></div>
+      <div class="impl-card"><div class="impl-icon" aria-hidden="true">🛡️</div><h3>Sem fidelidade</h3><p>Você permanece pelos resultados. Cancelamento livre após 90 dias de utilização.</p></div>
+      <div class="impl-card"><div class="impl-icon" aria-hidden="true">💳</div><h3>Implantação única</h3><p>Investimento único: <span class="em">Start R$ 350</span> · <span class="em">Growth R$ 500</span> · <span class="em">Business R$ 800</span>.</p></div>
     </div>
   </div>
 </section>
@@ -521,27 +551,46 @@ footer{padding:34px 0;border-top:1px solid var(--line);background:#060511;color:
     <span class="pill">TW Estratégia Digital</span>
     <h2>Vamos profissionalizar o <em>WhatsApp</em> da sua empresa?</h2>
     <p>Estamos prontos para montar seu fluxo de atendimento — WhatsApp e Webchat — e começar a vender mais.</p>
-    <a class="btn btn-primary js-cta" data-loc="final" href="https://wa.me/553140428010?text=Quero%20profissionalizar%20o%20WhatsApp%20da%20minha%20empresa%20com%20o%20ZapTW" target="_blank">📲 Fale com nosso consultor comercial agora</a>
+    <a class="btn btn-primary js-cta" data-loc="final" href="https://wa.me/553140428010?text=Quero%20profissionalizar%20o%20WhatsApp%20da%20minha%20empresa%20com%20o%20ZapTW" target="_blank" rel="noopener"><span aria-hidden="true">📲</span> Fale com nosso consultor comercial agora</a>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="container footer-inner">
     <div><strong>ZapTW</strong> — por TW Estratégia Digital.</div>
     <div class="footer-access">
       <a href="https://www.twestrategiadigital.com.br/" target="_blank" rel="noopener">Site institucional</a><a href="/zaptw/manual/">Manual de utilização</a>
-      <a href="https://zapchat.twestrategiadigital.com.br" target="_blank" rel="noopener">💬 Acessar plataforma</a>
-      <a href="http://atendimento.twestrategiadigital.com.br/" target="_blank" rel="noopener">🎫 Suporte</a>
+      <a href="https://zapchat.twestrategiadigital.com.br" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> Acessar plataforma</a>
+      <a href="http://atendimento.twestrategiadigital.com.br/" target="_blank" rel="noopener"><span aria-hidden="true">🎫</span> Suporte</a>
     </div>
     <div>Telefone: (31) 4042-8010 · contato@twestrategiadigital.com.br</div>
   </div>
 </footer>
 
 <div class="sticky-cta">
-  <a class="btn btn-primary js-cta" data-loc="sticky" href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapTW" target="_blank">Falar no WhatsApp agora</a>
+  <a class="btn btn-primary js-cta" data-loc="sticky" href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapTW" target="_blank" rel="noopener">Falar no WhatsApp agora</a>
 </div>
 
 <script>
+/* Menu: gaveta no celular/tablet (abaixo de 940px), Esc fecha e o foco volta ao botão */
+(function(){
+  var nav=document.querySelector('nav'),toggle=nav.querySelector('.nav-toggle'),menu=document.getElementById('menu-principal');
+  function gaveta(v,foco){
+    toggle.setAttribute('aria-expanded',String(v));toggle.setAttribute('aria-label',v?'Fechar menu':'Abrir menu');
+    menu.classList.toggle('aberto',v);
+    if(!v&&foco)setTimeout(function(){toggle.focus()},0);
+  }
+  toggle.addEventListener('click',function(){gaveta(toggle.getAttribute('aria-expanded')!=='true')});
+  menu.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!menu.classList.contains('aberto'))return;
+    /* link de âncora: o foco segue para a seção; demais links: o foco volta ao botão */
+    gaveta(false,(a.getAttribute('href')||'').charAt(0)!=='#')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('aberto'))gaveta(false,true)});
+  document.addEventListener('click',function(e){if(menu.classList.contains('aberto')&&!nav.contains(e.target))gaveta(false)});
+  window.addEventListener('resize',function(){if(window.innerWidth>940&&menu.classList.contains('aberto'))gaveta(false)});
+})();
+
 // reveal on scroll
 var els = document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window){
