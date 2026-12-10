@@ -44,9 +44,9 @@
       <a href="{{r}}contato/">Contato</a>
     </nav>
     <a class="btn btn-zap btn-pequeno" href="https://wa.me/553140428010?text=Oi!%20Quero%20conhecer%20o%20Pedido%20J%C3%A1" target="_blank" rel="noopener">Falar com consultor</a>
-    <button class="abre-menu" type="button" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu"><span></span></button>
+    <button class="abre-menu" type="button" aria-expanded="false" aria-controls="gaveta" aria-label="Menu"><span></span></button>
   </div>
-  <div class="gaveta" id="gaveta">
+  <nav class="gaveta" id="gaveta" aria-label="Menu principal">
     <div class="wrap">
       <p>Funcionalidades</p>
 {{gaveta-funcionalidades}}
@@ -57,7 +57,7 @@
       <a href="{{r}}contato/">Contato</a>
       <a class="btn btn-zap" href="https://wa.me/553140428010?text=Oi!%20Quero%20conhecer%20o%20Pedido%20J%C3%A1" target="_blank" rel="noopener">Falar com consultor no WhatsApp</a>
     </div>
-  </div>
+  </nav>
 </header>
 <main id="conteudo">
 {{conteudo}}
@@ -73,23 +73,23 @@
         <p>Delivery pelo WhatsApp, cardápio digital, mesas, balcão, cozinha e caixa em um só sistema. Mensalidade fixa, sem comissão por pedido.</p>
       </div>
       <div>
-        <h4>Funcionalidades</h4>
+        <h2 class="rodape-titulo">Funcionalidades</h2>
         <ul>
 {{rodape-funcionalidades}}
         </ul>
       </div>
       <div>
-        <h4>Pedido Já</h4>
+        <h2 class="rodape-titulo">Pedido Já</h2>
         <ul>
           <li><a href="{{r}}planos/">Planos e preços</a></li>
           <li><a href="{{r}}perguntas-frequentes/">Perguntas frequentes</a></li>
           <li><a href="{{r}}contato/">Contato</a></li>
           <li><a href="https://wa.me/553140428030?text=Oi" target="_blank" rel="noopener">Fazer um pedido de teste</a></li>
-          <li><a href="{{r}}assets/apresentacao.pdf">Apresentação em PDF</a></li>
+          <li><a href="{{r}}assets/apresentacao.pdf" download>Apresentação (PDF, 3 MB)</a></li>
         </ul>
       </div>
       <div>
-        <h4>Atendimento</h4>
+        <h2 class="rodape-titulo">Atendimento</h2>
         <ul>
           <li><a href="https://wa.me/553140428010?text=Oi!%20Quero%20conhecer%20o%20Pedido%20J%C3%A1" target="_blank" rel="noopener">WhatsApp comercial<br>(31) 4042-8010</a></li>
           <li><a href="mailto:contato@twestrategiadigital.com.br">contato@twestrategiadigital.com.br</a></li>

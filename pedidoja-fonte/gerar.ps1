@@ -20,17 +20,17 @@ $funcs = @(
 )
 
 function Sub-Menu($r) {
-  ($funcs | ForEach-Object { "          <a href=""${r}funcionalidades/$($_[0])/""><span>$($_[1])</span><div><strong>$($_[2])</strong><small>$($_[3])</small></div></a>" }) -join "`n"
+  ($funcs | ForEach-Object { "          <a href=""${r}funcionalidades/$($_[0])/""><span aria-hidden=""true"">$($_[1])</span><div><strong>$($_[2])</strong><small>$($_[3])</small></div></a>" }) -join "`n"
 }
 function Gaveta($r) {
-  ($funcs | ForEach-Object { "      <a href=""${r}funcionalidades/$($_[0])/"">$($_[1]) $($_[2])</a>" }) -join "`n"
+  ($funcs | ForEach-Object { "      <a href=""${r}funcionalidades/$($_[0])/""><span aria-hidden=""true"">$($_[1])</span> $($_[2])</a>" }) -join "`n"
 }
 function Rodape($r) {
   ($funcs | ForEach-Object { "          <li><a href=""${r}funcionalidades/$($_[0])/"">$($_[2])</a></li>" }) -join "`n"
 }
 function Cartoes($r, $exceto) {
   ($funcs | Where-Object { $_[0] -ne $exceto } | ForEach-Object {
-    "<a class=""cartao"" href=""${r}funcionalidades/$($_[0])/""><div class=""ico"">$($_[1])</div><h3>$($_[2])</h3><p>$($_[3]).</p><span class=""mais"">Ver como funciona →</span></a>"
+    "<a class=""cartao"" href=""${r}funcionalidades/$($_[0])/""><div class=""ico"" aria-hidden=""true"">$($_[1])</div><h3>$($_[2])</h3><p>$($_[3]).</p><span class=""mais"">Ver como funciona →</span></a>"
   }) -join "`n"
 }
 
@@ -69,7 +69,7 @@ foreach ($arq in Get-ChildItem (Join-Path $fonte 'paginas') -Filter *.html) {
       <h2>Quer ver isso com o seu cardápio?</h2>
       <p>Fale com o nosso comercial: a gente mostra o sistema funcionando e monta a implantação de acordo com a sua operação.</p>
       <div class="acoes">
-        <a class="btn btn-zap" href="https://wa.me/553140428010?text=Oi!%20Quero%20conhecer%20o%20Pedido%20J%C3%A1" target="_blank" rel="noopener">📲 Falar com o comercial</a>
+        <a class="btn btn-zap" href="https://wa.me/553140428010?text=Oi!%20Quero%20conhecer%20o%20Pedido%20J%C3%A1" target="_blank" rel="noopener"><span aria-hidden="true">📲</span> Falar com o comercial</a>
         <a class="btn btn-linha" href="{{r}}planos/">Ver planos e preços</a>
       </div>
     </div>
