@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow">
+<title>[Homologação] ZapTW | Atendimento, vendas e IA no WhatsApp da sua empresa</title>
+<meta name="description" content="Um número para a equipe inteira, com filas, fluxos automáticos, funil de vendas, IA, 2ª via de boleto e recuperação de vendas. No ar em até 24 horas, a partir de R$ 240 por mês." />
+<meta name="theme-color" content="#f7f2ff">
+<link rel="icon" type="image/png" href="img/zaptw-icone-64.png">
+<link rel="apple-touch-icon" href="img/zaptw-icone-180.png">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+/* Identidade do produto ZapTW: roxo profundo, violeta e magenta do logo sobre lilás claro.
+   Sora (títulos, como nos vídeos e na apresentação) e DM Sans (texto, como no painel). */
+:root{
+  --ink:#1b0d3a;--body:#51456c;--violet:#5b1fd1;--violet-hover:#4915b0;--magenta:#b80d95;
+  --bg:#f7f2ff;--lilac:#ece2fe;--line:#ddd0f5;
+  --deep:#160b30;--deep-2:#22124a;--deep-line:#43307a;--on-deep:#d8ccf3;--lav:#c9adff;--rosa:#ff8be6;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:80px;--space-10:96px;
+  --section-y:clamp(56px,8vw,104px);--grid-gap:clamp(16px,2vw,24px);--card-pad:clamp(20px,2.5vw,32px);
+  --r-md:16px;--r-lg:24px;--nav-h:72px;
+  --display:'Sora',system-ui,sans-serif;--text:'DM Sans',system-ui,sans-serif
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--text);font-size:1.0625rem;line-height:1.6;color:var(--body);background:var(--bg)}
+img,video,svg{max-width:100%;display:block}
+img{height:auto}
+a{color:inherit}
+ul,ol{list-style:none}
+.container{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding-block:var(--section-y)}
+section[id]{scroll-margin-top:var(--nav-h)}
+h1,h2,h3{font-family:var(--display);color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(2.25rem,4.5vw,3.5rem);line-height:1.1;letter-spacing:-.035em;font-weight:700}
+h2{font-size:clamp(1.75rem,3.4vw,2.625rem);line-height:1.16;letter-spacing:-.03em;font-weight:700}
+h3{font-size:1.1875rem;line-height:1.35;letter-spacing:-.015em;font-weight:600}
+.head{max-width:720px;margin-bottom:var(--space-7)}
+.head p{margin-top:var(--space-4);font-size:1.125rem}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+p,li,small,figcaption{text-wrap:pretty}
+.nb{white-space:nowrap}
+.frase{display:inline-block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* acessibilidade */
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--ink);color:#fff;padding:12px 16px;border-radius:0 0 12px 0;font-weight:700}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+.dark :focus-visible,.sticky-cta :focus-visible{outline-color:#ffd23f}
+main:focus{outline:none}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:14px;border:2px solid transparent;font-weight:700;font-size:1rem;line-height:1.25;text-align:center;text-decoration:none;transition:background-color .2s,border-color .2s}
+.btn:focus-visible{border-radius:14px}
+.btn-primary{background:var(--violet);color:#fff}
+.btn-primary:hover{background:var(--violet-hover)}
+.btn-secondary{border-color:#8f63e0;color:var(--violet);background:#fff}
+.btn-secondary:hover{border-color:var(--violet);background:var(--bg)}
+.btn-light{background:#fff;color:var(--violet)}
+.btn-light:hover{background:var(--lilac)}
+.btn-sm{min-height:44px;padding:8px 18px;font-size:.9375rem}
+
+/* menu */
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.nav-inner{min-height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.3125rem;letter-spacing:-.03em;color:var(--ink)}
+.logo img{width:60px}
+.logo span span{color:var(--magenta)}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links>a:not(.btn){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 11px;font-size:.9375rem;font-weight:500;text-decoration:none;color:var(--ink)}
+.nav-links>a:not(.btn):hover{color:var(--violet);text-decoration:underline;text-underline-offset:6px}
+.nav-links .btn{margin-left:var(--space-2);white-space:nowrap}
+.nav-toggle{display:none;width:48px;height:48px;border-radius:12px;border:1px solid #8f63e0;background:#fff;color:var(--ink);align-items:center;justify-content:center;cursor:pointer}
+
+/* abertura */
+.hero{padding-block:clamp(40px,5vw,72px) clamp(48px,6vw,80px);background:radial-gradient(circle at 82% 30%,#e0ccff 0,transparent 46%),var(--bg);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(32px,4.5vw,64px);align-items:center}
+.hero h1 span{display:block;color:var(--violet)}
+.hero .lead{margin-top:var(--space-5);font-size:1.1875rem;max-width:34em}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:var(--space-5);font-size:.9375rem;font-weight:500;color:var(--ink)}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts .ico{width:18px;height:18px;color:var(--magenta);stroke-width:2.6}
+
+/* telas ilustrativas do painel */
+.stage{position:relative;padding:44px 0 0 36px}
+.stage-logo{position:absolute;left:-14px;top:-14px;width:148px;z-index:2}
+.app{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 30px 60px -24px rgba(59,20,140,.38);overflow:hidden;color:var(--ink);font-size:.8125rem;line-height:1.45}
+.inbox{display:grid;grid-template-columns:52px minmax(0,.82fr) minmax(0,1fr);min-height:420px}
+.rail{background:linear-gradient(#2a1464,#160b30);color:#cbb6ff;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:96px}
+.rail .ico{width:20px;height:20px}
+.rail .on{color:#fff;background:var(--magenta);border-radius:10px;padding:8px;width:36px;height:36px}
+.list{border-right:1px solid var(--line);padding:16px 10px}
+.list>b{display:block;font-family:var(--display);font-size:.9375rem;padding:0 8px 22px 70px}
+.conv{padding:10px 8px;border-radius:10px}
+.conv+.conv{margin-top:2px}
+.conv.on{background:var(--lilac)}
+.conv strong{display:block}
+.conv small{display:block;font-size:.75rem;color:var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{display:inline-block;margin-top:5px;padding:1px 8px;border-radius:6px;font-size:.6875rem;font-weight:700;background:#e9defd;color:#4a1aae}
+.conv.on .tag{background:#fff}
+.tag.m{background:#fde3f7;color:#95087a}
+.chat{display:flex;flex-direction:column;gap:9px;padding:16px;background:#fbf9ff}
+.chat-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding-bottom:10px;border-bottom:1px solid var(--line);font-weight:700}
+.chat-top small{font-weight:500;color:var(--body);font-size:.75rem}
+.msg{max-width:88%;padding:8px 12px;border-radius:12px 12px 12px 3px;background:#fff;border:1px solid var(--line);align-self:flex-start}
+.msg.out{align-self:flex-end;background:var(--violet);border-color:var(--violet);color:#fff;border-radius:12px 12px 3px 12px}
+.msg.bot{align-self:flex-end;background:#f3e9ff;border-color:#d4bdfb;border-radius:12px 12px 3px 12px}
+.msg small{display:block;font-size:.75rem;font-weight:700;margin-bottom:2px;color:var(--magenta)}
+.sys{align-self:center;font-size:.75rem;color:var(--body);background:var(--lilac);border-radius:8px;padding:3px 10px}
+@media(prefers-reduced-motion:no-preference){
+  .hero .chat>.msg,.hero .chat>.sys{animation:chega .45s both}
+  .hero .chat>:nth-child(3){animation-delay:.35s}.hero .chat>:nth-child(4){animation-delay:.7s}
+  .hero .chat>:nth-child(5){animation-delay:1.05s}.hero .chat>:nth-child(6){animation-delay:1.4s}
+  @keyframes chega{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+
+/* canais */
+.channels{background:#fff;border-block:1px solid var(--line);padding-block:var(--space-6)}
+.channels .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-4) var(--space-6)}
+.channels h2{font-size:1.0625rem;letter-spacing:-.01em;font-weight:600}
+.channels ul{display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:700;color:var(--ink)}
+.channels li{display:flex;align-items:center;gap:8px}
+.channels .ico{color:var(--violet);width:22px;height:22px}
+
+/* dores e solução */
+.pains{background:#fff}
+.swap{border-top:1px solid var(--line)}
+.swap>li{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.1fr);gap:var(--space-4) var(--space-5);align-items:center;padding-block:var(--space-5);border-bottom:1px solid var(--line)}
+.swap .ico{color:var(--magenta)}
+.swap .fix{color:var(--ink);font-weight:500}
+.swap h3+p{margin-top:4px}
+
+/* destaques */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.story+.story{margin-top:clamp(56px,8vw,104px)}
+.story.flip>.copy{order:2}
+.story h3{font-size:clamp(1.375rem,2.4vw,1.875rem);line-height:1.22;letter-spacing:-.025em;font-weight:700}
+.story .copy>p{margin-top:var(--space-4)}
+.checks{display:grid;gap:10px;margin-top:var(--space-5);color:var(--ink)}
+.checks li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px}
+.checks .ico{width:20px;height:20px;margin-top:3px;color:var(--magenta);stroke-width:2.4}
+.panel{border-radius:var(--r-lg);padding:clamp(14px,3vw,36px);background:linear-gradient(135deg,#dcc8ff,#f9d3f2)}
+.panel .app{box-shadow:0 18px 40px -22px rgba(59,20,140,.5);border-radius:var(--r-md)}
+.panel .chat{padding:18px;font-size:.9375rem}
+.trigger{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700;font-size:.9375rem}
+.trigger .ico{color:var(--magenta)}
+.trigger small{display:block;font-weight:500;color:var(--body);font-size:.8125rem}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 14px;padding:24px 18px;background:radial-gradient(#d9c8f7 1px,transparent 1px) 0 0/16px 16px,#fff}
+.node{position:relative;background:#fff;border:1.5px solid #a582e8;border-radius:10px;padding:9px 11px;font-weight:700;font-size:.875rem}
+.node small{display:block;font-weight:500;color:var(--body);font-size:.75rem}
+.node.wide{grid-column:1/-1;justify-self:center;width:62%;text-align:center}
+.node.wide.hot{width:84%}
+.node.hot{background:var(--violet);border-color:var(--violet);color:#fff}
+.node.hot small{color:#f0e8ff}
+.node:not(.first)::before{content:'';position:absolute;left:50%;top:-31px;height:29px;border-left:2px solid #a582e8}
+
+/* funil */
+.funnel{background:#fff}
+.kan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:18px}
+.kan>div{background:#f5efff;border-radius:12px;padding:10px;border-top:4px solid #8b5cf6}
+.kan>div:nth-child(2){border-color:#6d28d9}.kan>div:nth-child(3){border-color:#c026d3}.kan>div:nth-child(4){border-color:#15803d}
+.kan b{display:block;font-size:.875rem}
+.deal{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px}
+.deal strong{display:block}
+.deal span{display:block;color:var(--body);font-size:.75rem}
+.deal em{font-style:normal;font-weight:700;color:var(--violet)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6);margin-top:var(--space-7)}
+.three p{margin-top:6px}
+
+/* seções escuras */
+.dark{background:var(--deep);color:var(--on-deep)}
+.dark h2,.dark h3{color:#fff}
+.dark .checks{color:#fff}
+.dark .checks .ico{color:var(--rosa)}
+
+/* IA */
+.ai{background:radial-gradient(circle at 88% 8%,#4b1d9e 0,transparent 42%),var(--deep)}
+.ai-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--grid-gap)}
+.ai-card{grid-column:span 2;background:var(--deep-2);border:1px solid var(--deep-line);border-radius:var(--r-md);padding:var(--card-pad)}
+.ai-card.big{grid-column:span 3}
+.ai-card p{margin-top:8px}
+.ai-card .chat{border-radius:12px;margin-top:20px;color:var(--ink);font-size:.9375rem;line-height:1.45}
+.rewrite{margin-top:20px;display:grid;gap:10px}
+.rewrite div{border-radius:12px;padding:12px 16px;background:#331c69;color:#e7dcff}
+.rewrite .new{background:#fff;color:var(--ink);font-weight:500}
+.rewrite small{display:block;font-weight:700;font-size:.8125rem;color:var(--lav)}
+.rewrite .new small{color:var(--magenta)}
+.fine{margin-top:var(--space-5);font-size:.9375rem}
+
+/* gestão */
+.manage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.manage .head{margin-bottom:0}
+.reports{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--space-6);border-top:1px solid var(--line)}
+.reports li{padding-block:18px;border-bottom:1px solid var(--line)}
+.reports strong{display:block;color:var(--ink);font-family:var(--display);font-weight:600;font-size:1rem}
+.reports span{font-size:.9375rem}
+
+/* lista completa */
+.all{background:#fff}
+.all-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6)}
+.all-grid h3{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:3px solid var(--violet)}
+.all-grid h3 .ico{color:var(--violet)}
+.all-grid li{padding-block:9px;border-bottom:1px solid var(--line);font-size:.9844rem;color:var(--ink)}
+
+/* integrações */
+.integr{border-top:1px solid var(--line)}
+.integr>li{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:var(--space-3) var(--space-6);padding-block:var(--space-5);border-bottom:1px solid var(--line)}
+.integr p{font-size:.9688rem;margin-top:4px}
+.names{display:flex;flex-wrap:wrap;gap:10px;align-content:center}
+.names li{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;font-weight:700;color:var(--ink)}
+.names li.soon{border:1px dashed var(--magenta);background:transparent}
+.soon-tag{display:inline-flex;align-items:center;background:var(--magenta);color:#fff;border-radius:7px;padding:3px 10px;font-family:var(--text);font-size:.8125rem;font-weight:700;line-height:1.4;letter-spacing:0}
+
+/* telefonia */
+.phone{background:radial-gradient(circle at 12% 95%,#6d0c6d 0,transparent 40%),radial-gradient(circle at 92% 10%,#45199a 0,transparent 45%),var(--deep)}
+.phone-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:center}
+.phone h2{margin-top:var(--space-4)}
+.phone .lead{margin-top:var(--space-4);font-size:1.125rem}
+.phone .checks{grid-template-columns:1fr 1fr;gap:14px 24px}
+.call{max-width:360px;margin-inline:auto;width:100%;background:#fff;border-radius:28px;padding:28px 24px;color:var(--ink);text-align:center;box-shadow:0 0 0 10px rgba(255,255,255,.08)}
+.call .who{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6a2ff0,#c4109f);color:#fff;font:700 1.5rem var(--display)}
+.call strong{display:block;font:600 1.1875rem var(--display)}
+.call .time{color:var(--body);font-size:.9375rem}
+.keys{display:flex;justify-content:center;gap:16px;margin:22px 0}
+.keys span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--lilac);color:var(--violet)}
+.keys .end{background:#c81e3a;color:#fff}
+.keys .end .ico{transform:rotate(135deg)}
+.call .note{background:#f5efff;border-radius:12px;padding:12px 14px;text-align:left;font-size:.875rem;line-height:1.5}
+.call .note b{color:var(--magenta)}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);margin-top:var(--space-8);padding-top:var(--space-6);border-top:1px solid var(--deep-line)}
+.next h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.next p{margin-top:8px}
+
+/* vídeos e prova */
+.video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
+.video-card video{width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--deep);border-radius:var(--r-md)}
+.video-card figcaption{margin-top:12px;font-weight:700;color:var(--ink);line-height:1.4}
+.video-card figcaption span{display:block;font-weight:400;font-size:.9375rem;color:var(--body)}
+.more-links{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+.own{margin-top:var(--space-8);display:grid;grid-template-columns:130px minmax(0,1fr);gap:var(--space-6);align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--card-pad)}
+.own p{margin-top:8px;max-width:66ch}
+
+/* custo e planos */
+.plans-sec{background:#fff}
+.cost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--space-5) clamp(28px,5vw,72px);align-items:center;background:var(--bg);border-radius:var(--r-lg);padding:var(--card-pad);margin-bottom:var(--space-8)}
+.cost h3{font-size:clamp(1.25rem,2.2vw,1.625rem)}
+.cost p{margin-top:10px}
+.cost small{display:block;margin-top:10px;font-size:.875rem}
+.bars{display:grid;gap:18px;color:var(--ink);font-weight:500}
+.bars span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+.bars strong{font-family:var(--display);white-space:nowrap}
+.bars i{display:block;height:20px;border-radius:6px;margin-top:6px;background:#b5a3d6}
+.bars .b2 i{width:7.4%;background:var(--violet)}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap);align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 22px 24px;background:#fff}
+.plan.featured{background:var(--deep);border-color:var(--deep)}
+.plan.featured .price,.plan.featured li{color:#fff}
+.pop{position:absolute;top:-15px;left:22px;background:var(--magenta);color:#fff;border-radius:8px;padding:4px 12px;font-size:.875rem;font-weight:700}
+.price{font:700 2rem/1.2 var(--display);letter-spacing:-.04em;color:var(--ink);margin-top:10px;white-space:nowrap}
+.price span{font:500 .9375rem var(--text);letter-spacing:0}
+.price.txt{font-size:1.5rem;line-height:2.4rem}
+.plan .size{margin-top:8px;font-size:.9375rem;min-height:3.2em}
+.plan ul{display:grid;gap:9px;margin-block:20px 24px;align-content:start;flex:1}
+.plan li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:.9688rem;color:var(--ink);line-height:1.45}
+.plan li .ico{width:18px;height:18px;margin-top:2px;color:var(--magenta);stroke-width:2.6}
+.plan.featured li .ico{color:var(--rosa)}
+.plan .setup{font-size:.9375rem;margin-bottom:14px}
+.plan .btn{padding-inline:12px}
+.plans-note{margin-top:var(--space-5);font-size:.9688rem}
+
+/* implantação */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6);counter-reset:p}
+.steps li{counter-increment:p;border-top:3px solid var(--violet);padding-top:18px}
+.steps h3::before{content:counter(p) ". ";color:var(--magenta)}
+.steps p{margin-top:6px}
+
+/* perguntas */
+.faq{background:#fff}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding-block:14px;cursor:pointer;font:600 1.0625rem/1.4 var(--display);letter-spacing:-.015em;color:var(--ink);list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ico{color:var(--violet);transition:transform .2s}
+.faq details[open] summary .ico{transform:rotate(45deg)}
+.faq details p{padding:0 40px 22px 0}
+
+/* chamada final e rodapé */
+.final{background:linear-gradient(120deg,#4a16b4,#8a0f97);color:#fff}
+.final .container{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:var(--space-7);align-items:center}
+.final p{margin:var(--space-4) 0 var(--space-6);font-size:1.125rem;max-width:56ch}
+footer{padding-block:var(--space-7);font-size:.9688rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-5) var(--space-7)}
+.foot strong{color:#fff}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:4px}
+.sticky-cta{display:none;position:fixed;inset:auto 0 0;z-index:40;background:var(--deep);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.sticky-cta .btn{display:flex;max-width:520px;margin-inline:auto}
+
+@media(max-width:1080px){
+  .nav-toggle{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 24px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(59,20,140,.4);max-height:calc(100vh - var(--nav-h));overflow:auto}
+  .nav-links.aberto{display:flex}
+  .nav-links>a:not(.btn){min-height:50px;justify-content:flex-start;padding:0;border-bottom:1px solid var(--line);font-size:1.0625rem}
+  .nav-links .btn{margin:16px 0 0}
+  .plans{grid-template-columns:1fr 1fr;gap:32px var(--grid-gap)}
+  .plan .size{min-height:0}
+  .all-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:940px){
+  .sticky-cta{display:block}
+  body{padding-bottom:72px}
+  .hero-grid,.story,.manage,.phone-grid,.cost,.faq-grid{grid-template-columns:minmax(0,1fr)}
+  .story.flip>.copy{order:0}
+  .stage{max-width:640px}
+  .video-grid,.steps{grid-template-columns:1fr 1fr}
+  .ai-card,.ai-card.big,.ai-card:last-child{grid-column:span 6}
+  .ai-card:nth-child(3),.ai-card:nth-child(4){grid-column:span 3}
+}
+@media(max-width:700px){
+  .kan{grid-template-columns:1fr 1fr}
+  .three,.next,.integr>li{grid-template-columns:minmax(0,1fr)}
+  .three{gap:var(--space-5)}
+  .swap>li{grid-template-columns:24px minmax(0,1fr);gap:10px 12px;align-items:start}
+  .swap>li>:first-child{grid-column:1/-1}
+  .ai-card:nth-child(3),.ai-card:nth-child(4){grid-column:span 6}
+  /* vídeos em carrossel: o próximo aparece cortado, como dica de rolagem */
+  .video-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:12px}
+  .video-card{scroll-snap-align:start}
+  .final .container,.own{grid-template-columns:minmax(0,1fr)}
+  .final img{display:none}
+  .own{gap:var(--space-4)}
+  .own img{width:96px}
+}
+@media(max-width:600px){
+  .inbox{grid-template-columns:minmax(0,1fr);min-height:0;font-size:.9375rem}
+  .rail,.inbox .list,.chat-top small{display:none}
+  .stage{padding:60px 0 0}
+  .stage-logo{width:116px;left:auto;right:-4px;top:-14px}
+  .actions .btn,.more-links .btn{width:100%}
+  .plans,.all-grid,.reports,.steps,.phone .checks{grid-template-columns:minmax(0,1fr)}
+  .plans{gap:28px}
+  .node.wide,.node.wide.hot{width:90%}
+  .flow{gap:30px 8px;padding-inline:10px}
+  .node{padding:8px;font-size:.8125rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.6-4.3A8 8 0 1 1 9 18.6L4 20z"/></symbol>
+  <symbol id="i-seal" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 7.6-7 9.5-4-1.9-7-5.1-7-9.5V6l7-3z"/><path d="M9 12l2.2 2.2L15.200 10"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 14h5"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3.200 2.600 3.500 5.500"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 4L3 11l6.500 2.500L12 20l9-16zM9.500 13.500L21 4"/></symbol>
+  <symbol id="i-cols" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="10" rx="1.5"/><rect x="16" y="4" width="5" height="13" rx="1.5"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.500l2.200 11h10l2-8H6.200"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.500 5-2.300 1.600a12 12 0 0 0 5.200 5.200L15 13.500l5 1.500v4c0 .8-.7 1.500-1.500 1.500C10.500 20.500 3.500 13.500 3.500 5.500 3.500 4.700 4.200 4 5 4z"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+</svg>
+
+<header class="site-nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#top" aria-label="ZapTW, início"><img src="img/zaptw-logo-160.webp" width="160" height="132" alt=""><span>Zap<span>TW</span></span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <nav class="nav-links" id="menu-principal" aria-label="Principal">
+      <a href="#recursos">Recursos</a>
+      <a href="#ia">IA</a>
+      <a href="#integracoes">Integrações</a>
+      <a href="#telefonia">Telefonia</a>
+      <a href="#video">Vídeos</a>
+      <a href="#planos">Planos</a>
+      <a href="/zaptw/manual/">Manual</a>
+      <a href="https://www.twestrategiadigital.com.br/" target="_blank" rel="noopener">Site da TW<span class="sr"> (abre em nova aba)</span></a>
+      <a href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapTW" target="_blank" rel="noopener" class="btn btn-primary btn-sm js-cta" data-loc="nav">Falar no WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+<!-- ABERTURA -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <h1>Sua equipe atende no WhatsApp. <span>Sua empresa controla no ZapTW.</span></h1>
+      <p class="lead">Um número para a empresa inteira, com filas por setor, fluxos automáticos, funil de vendas e inteligência artificial. Cada conversa tem dono, histórico e próximo passo.</p>
+      <div class="actions">
+        <a class="btn btn-primary js-cta" data-loc="hero" href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapTW" target="_blank" rel="noopener">Falar com um consultor</a>
+        <a class="btn btn-secondary" href="#planos">Ver planos e preços</a>
+      </div>
+      <ul class="facts">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>No ar em até 24 horas</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>A partir de R$ 240 por mês</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Suporte em português</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <img class="stage-logo" src="img/zaptw-logo.webp" width="640" height="529" alt="Logo do ZapTW" fetchpriority="high">
+      <div class="app inbox" role="img" aria-label="Tela ilustrativa do ZapTW: conversas de vários setores na mesma caixa de entrada e um pedido de orçamento recebido pelo fluxo automático e assumido por uma atendente.">
+        <div class="rail"><svg class="ico on"><use href="#i-chat"/></svg><svg class="ico"><use href="#i-cols"/></svg><svg class="ico"><use href="#i-bolt"/></svg><svg class="ico"><use href="#i-people"/></svg><svg class="ico"><use href="#i-bars"/></svg></div>
+        <div class="list">
+          <b>Atendendo</b>
+          <div class="conv on"><strong>Mariana Costa</strong><small>Perfeito, pode fechar!</small><span class="tag">Comercial</span></div>
+          <div class="conv"><strong>João Ribeiro</strong><small>Segue o comprovante</small><span class="tag m">Financeiro</span></div>
+          <div class="conv"><strong>Paula Lima</strong><small>Cheguei pelo site</small><span class="tag">Webchat</span></div>
+          <div class="conv"><strong>Carlos Alves</strong><small>O sistema não abre</small><span class="tag m">Suporte</span></div>
+        </div>
+        <div class="chat">
+          <div class="chat-top"><span>Mariana Costa</span><small>com Ana, Comercial</small></div>
+          <div class="msg">Oi! Vi o anúncio e quero saber os valores para 3 unidades.</div>
+          <div class="msg bot"><small>Fluxo automático</small>Olá, Mariana! Já estou chamando o comercial para você.</div>
+          <div class="sys">Ana assumiu o atendimento</div>
+          <div class="msg out">Oi, Mariana! Sou a Ana. Segue o orçamento das 3 unidades, com entrega inclusa.</div>
+          <div class="msg">Perfeito, pode fechar!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="channels" aria-labelledby="t-canais">
+  <div class="container">
+    <h2 id="t-canais">Seus canais na mesma caixa de entrada</h2>
+    <ul>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-seal"/></svg>API Oficial da Meta</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>Webchat no site</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg>Instagram</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-people"/></svg>Facebook</li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>Telegram</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DORES E SOLUÇÃO -->
+<section class="pains" id="problema">
+  <div class="container">
+    <div class="head">
+      <h2>O canal que mais vende é o único sem gestão</h2>
+      <p>Não é falta de esforço da equipe. É falta de estrutura. Veja o que muda quando o WhatsApp sai do celular de cada um e passa a ser da empresa.</p>
+    </div>
+    <ul class="swap">
+      <li><div><h3>Cada vendedor no próprio celular</h3><p>O cliente nunca sabe para onde escrever.</p></div><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><p class="fix">Um número só. Comercial, financeiro e suporte atendem juntos, cada setor com a sua fila.</p></li>
+      <li><div><h3>O funcionário sai e leva a carteira</h3><p>Conversa, orçamento e contato vão embora junto.</p></div><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><p class="fix">O histórico fica na empresa, e a carteira de clientes passa para outro vendedor.</p></li>
+      <li><div><h3>Cliente sem resposta à noite</h3><p>Até amanhã, ele já comprou do concorrente.</p></div><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><p class="fix">O fluxo responde na hora, coleta o pedido e deixa tudo pronto para a equipe.</p></li>
+      <li><div><h3>Gestão no achismo</h3><p>Quantos atendimentos? Quem atendeu mais? Ninguém sabe.</p></div><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><p class="fix">Relatórios por atendente, fila e horário, com a nota que o próprio cliente deu.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DESTAQUES -->
+<section id="recursos">
+  <div class="container">
+    <div class="head">
+      <h2>O que o ZapTW faz enquanto sua equipe cuida de outra coisa</h2>
+      <p>Três trabalhos que hoje tomam o dia de alguém, ou que simplesmente ninguém faz.</p>
+    </div>
+
+    <div class="story">
+      <div class="copy">
+        <h3>Recupera a venda que parou no Pix</h3>
+        <p>O cliente gerou o Pix e sumiu, ou abandonou o carrinho? A Hotmart ou a Kiwify avisa o ZapTW, e a mensagem certa sai sozinha no WhatsApp.</p>
+        <ul class="checks">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pix ou boleto gerado, carrinho abandonado e compra recusada</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Mensagem com nome, produto, valor e link do checkout</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Boas-vindas na compra aprovada e aviso na renovação da assinatura</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="app" role="img" aria-label="Exemplo: depois de um Pix gerado e não pago, o ZapTW envia uma mensagem com o código e a cliente conclui a compra.">
+          <div class="trigger"><svg class="ico"><use href="#i-cart"/></svg><span>Pix gerado, ainda não pago<small>Curso de Confeitaria, R$ 197,00</small></span></div>
+          <div class="chat">
+            <div class="msg bot"><small>Enviado pelo ZapTW</small>Oi, Renata! Seu Pix do Curso de Confeitaria ainda está em aberto. É só copiar o código abaixo e colar no app do banco.</div>
+            <div class="msg">Tinha esquecido! Vou pagar agora</div>
+            <div class="sys">Compra aprovada</div>
+            <div class="msg bot"><small>Enviado pelo ZapTW</small>Pagamento confirmado! Aqui está o seu acesso ao curso.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story flip">
+      <div class="copy">
+        <h3>Envia a 2ª via do boleto sem ocupar ninguém</h3>
+        <p>O cliente pede "boleto" no WhatsApp, informa o CPF ou CNPJ e recebe a cobrança em aberto. Seu financeiro não precisa parar para procurar.</p>
+        <ul class="checks">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Valor, vencimento, linha digitável, link e código Pix</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Consulta direto no Asaas, SGP/TSMX, Atlaz, IXC Soft ou Hubsoft</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Outro sistema? O fluxo também consulta por API</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="app" role="img" aria-label="Exemplo: o cliente pede a segunda via, informa o CPF e recebe valor, vencimento, linha digitável e código Pix.">
+          <div class="chat">
+            <div class="msg">Preciso da 2ª via do boleto</div>
+            <div class="msg bot"><small>Fluxo automático</small>Claro! Me informe o CPF ou CNPJ do cadastro.</div>
+            <div class="msg">000.000.000-00</div>
+            <div class="msg bot"><small>Cobrança encontrada</small>Valor: R$ 149,90<br>Vencimento: 20/12<br>Seguem a linha digitável e o Pix copia e cola.</div>
+            <div class="msg">Pago agora, obrigado!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="copy">
+        <h3>Atende, pergunta e encaminha com um fluxo visual</h3>
+        <p>Monte a jornada ligando blocos, sem programar. O cliente escolhe uma opção do menu ou escreve uma palavra como "orçamento" e cai no caminho certo.</p>
+        <ul class="checks">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Menu, pergunta, condição, etiqueta, fila, intervalo e etapa do funil</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Coleta nome, cidade e interesse antes de chamar o atendente</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Resposta própria para feriado, almoço e fora do expediente</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="app" role="img" aria-label="Exemplo de fluxo: mensagem de boas-vindas, menu com três opções e caminhos para orçamento, segunda via de boleto ou assistente de IA.">
+          <div class="flow">
+            <div class="node wide first">Boas-vindas<small>Olá! Como podemos ajudar?</small></div>
+            <div class="node wide hot">Menu<small>1 Orçamento, 2 Boleto, 3 Dúvidas</small></div>
+            <div class="node">Pergunta<small>Qual produto?</small></div>
+            <div class="node">2ª via<small>Pede o CPF</small></div>
+            <div class="node">IA<small>Tira dúvidas</small></div>
+            <div class="node">Comercial<small>Fila e funil</small></div>
+            <div class="node">Avaliação<small>Nota NPS</small></div>
+            <div class="node">Suporte<small>Se precisar</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNIL -->
+<section class="funnel" id="funil">
+  <div class="container">
+    <div class="head">
+      <h2>Cada conversa vira uma oportunidade no funil</h2>
+      <p>Arraste o card e mude a etapa. Clique nele e abra a conversa inteira, do primeiro "oi" ao pós-venda.</p>
+    </div>
+    <div class="panel">
+      <div class="app kan" role="img" aria-label="Funil ilustrativo com quatro etapas: novo contato, proposta enviada, negociação e ganho, cada uma com clientes e valores.">
+        <div><b>Novo contato</b><div class="deal"><strong>Paula Lima</strong><span>via Webchat, hoje</span></div><div class="deal"><strong>Diego Martins</strong><span>via WhatsApp, hoje</span></div></div>
+        <div><b>Proposta enviada</b><div class="deal"><strong>Fernanda Reis</strong><span>aguarda retorno</span><em>R$ 6.500</em></div><div class="deal"><strong>Lucas Prado</strong><span>plano anual</span><em>R$ 2.880</em></div></div>
+        <div><b>Negociação</b><div class="deal"><strong>Construtora Alfa</strong><span>ajuste de prazo</span><em>R$ 12.900</em></div></div>
+        <div><b>Ganho</b><div class="deal"><strong>Renata Souza</strong><span>fechado</span><em>R$ 3.150</em></div><div class="deal"><strong>João Ribeiro</strong><span>fechado</span><em>R$ 1.740</em></div></div>
+      </div>
+    </div>
+    <div class="three">
+      <div><h3>Carteira por vendedor</h3><p>Cada um vê os próprios clientes. O gestor vê todos e redistribui quando alguém sai.</p></div>
+      <div><h3>Retorno na data certa</h3><p>Agende a mensagem de acompanhamento do orçamento e o sistema envia, uma vez ou com recorrência.</p></div>
+      <div><h3>Campanhas para quem interessa</h3><p>Envie para listas ou etiquetas e acompanhe enviados, falhas e pendentes de cada campanha.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- IA -->
+<section class="dark ai" id="ia">
+  <div class="container">
+    <div class="head">
+      <h2><span class="frase">A IA cuida do texto.</span> <span class="frase">Sua equipe cuida do cliente.</span></h2>
+      <p>Um assistente que conhece a sua empresa, responde a qualquer hora e passa para uma pessoa quando o assunto pede.</p>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-card big">
+        <h3>Assistente com a base de conhecimento da empresa</h3>
+        <p>Cadastre preços, horários, políticas e perguntas frequentes. A IA consulta o trecho relevante a cada mensagem.</p>
+        <div class="chat" role="img" aria-label="Exemplo: às 22h37 um cliente pergunta sobre entrega e a assistente de IA responde com o prazo e o frete.">
+          <div class="sys">22h37, loja fechada</div>
+          <div class="msg">Vocês entregam em Contagem?</div>
+          <div class="msg bot"><small>Assistente IA</small>Entregamos sim! O prazo é de 2 dias úteis, com frete grátis acima de R$ 300. Quer falar com um consultor amanhã cedo?</div>
+        </div>
+      </div>
+      <div class="ai-card big">
+        <h3>Texto melhorado em um clique</h3>
+        <p>O atendente escreve do jeito dele. A IA corrige o português e ajusta o tom antes do envio.</p>
+        <div class="rewrite">
+          <div><small>Antes</small>pode manda os valors pra vc q eu vejo aqui</div>
+          <div class="new"><small>Depois</small>Claro! Já te envio os valores por aqui. Qualquer dúvida, estou à disposição.</div>
+        </div>
+      </div>
+      <div class="ai-card"><h3>Conversa resumida</h3><p>Assuma um atendimento longo sabendo o que já foi combinado, sem reler tudo.</p></div>
+      <div class="ai-card"><h3>Áudio transcrito</h3><p>Leia o áudio do cliente sem fone e sem parar o que está fazendo.</p></div>
+      <div class="ai-card"><h3>O modelo que você preferir</h3><p>OpenAI, Claude, Gemini, DeepSeek ou Groq, com relatório de consumo e custo estimado.</p></div>
+    </div>
+    <p class="fine">A IA usa a chave da sua conta no provedor escolhido, que cobra o consumo. A transcrição e outros recursos dependem do provedor configurado.</p>
+  </div>
+</section>
+
+<!-- GESTÃO -->
+<section id="gestao">
+  <div class="container manage">
+    <div class="head">
+      <h2>O que o dono passa a enxergar na <span class="nb">segunda-feira</span> de manhã</h2>
+      <p>Números do atendimento real, com filtro por período, atendente e fila. Para auditar conversas, agende a exportação e receba tudo no horário que definir.</p>
+    </div>
+    <ul class="reports">
+      <li><strong>Ranking da equipe</strong><span>Atendimentos fechados, tempo médio e nota de cada atendente.</span></li>
+      <li><strong>Satisfação (NPS)</strong><span>Pesquisa automática ao encerrar a conversa.</span></li>
+      <li><strong>Horários de pico</strong><span>Volume por hora e por dia, para montar a escala.</span></li>
+      <li><strong>Desempenho por fila</strong><span>Volume, situação e tempo médio de cada setor.</span></li>
+      <li><strong>Auditoria</strong><span>Quem transferiu, editou ou excluiu, e quando.</span></li>
+      <li><strong>Consumo da API Oficial</strong><span>Mensagens por categoria de cobrança da Meta.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- LISTA COMPLETA -->
+<section class="all" id="lista">
+  <div class="container">
+    <div class="head"><h2>Tudo que sua operação encontra na plataforma</h2></div>
+    <div class="all-grid">
+      <div><h3><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Atendimento</h3>
+        <ul><li>Filas e setores no mesmo número</li><li>Transferência com histórico</li><li>Respostas rápidas</li><li>Grupos do WhatsApp</li><li>Chat interno da equipe</li><li>Acompanhamento em tempo real</li><li>Uso no celular, Android e iPhone</li></ul></div>
+      <div><h3><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>Automação</h3>
+        <ul><li>Construtor visual de fluxos</li><li>Gatilho por palavra-chave</li><li>Expediente e feriados</li><li>Mensagem de boas-vindas</li><li>Mensagem de aniversário</li><li>Agendamento com recorrência</li><li>2ª via de boleto e Pix</li></ul></div>
+      <div><h3><svg class="ico" aria-hidden="true"><use href="#i-cols"/></svg>Vendas</h3>
+        <ul><li>Funil Kanban com valores</li><li>Carteira por vendedor</li><li>Etiquetas e segmentação</li><li>Campanhas por lista ou etiqueta</li><li>Modelos da API Oficial</li><li>Importação por planilha</li><li>União de contatos duplicados</li></ul></div>
+      <div><h3><svg class="ico" aria-hidden="true"><use href="#i-bars"/></svg>Gestão</h3>
+        <ul><li>Painel de indicadores</li><li>Relatórios por atendente e fila</li><li>Exportação agendada</li><li>Permissões por usuário</li><li>Registro de auditoria</li><li>Pesquisa NPS</li><li>Consumo de IA e da API Oficial</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRAÇÕES -->
+<section id="integracoes">
+  <div class="container">
+    <div class="head">
+      <h2>Conversa com os sistemas que sua empresa já usa</h2>
+      <p>Ative as integrações prontas ou conecte o seu sistema pela API e por webhooks.</p>
+    </div>
+    <ul class="integr">
+      <li><div><h3>Vendas online</h3><p>Compra, Pix e carrinho abandonado</p></div><ul class="names"><li>Hotmart</li><li>Kiwify</li></ul></li>
+      <li><div><h3>Cobrança e provedores</h3><p>2ª via dentro da conversa</p></div><ul class="names"><li>Asaas</li><li>SGP / TSMX</li><li>Atlaz</li><li>IXC Soft</li><li>Hubsoft</li></ul></li>
+      <li><div><h3>Contabilidade</h3><p>Tarefas e documentos do cliente ao lado da conversa</p></div><ul class="names"><li>Omie.G-Click</li></ul></li>
+      <li><div><h3>Automação e bots</h3><p>Aproveite o que você já montou</p></div><ul class="names"><li>n8n</li><li>Typebot</li><li>Dialogflow</li><li>Webhooks</li><li>API de mensagens</li></ul></li>
+      <li><div><h3>Inteligência artificial</h3><p>Escolha o provedor</p></div><ul class="names"><li>OpenAI</li><li>Claude</li><li>Google Gemini</li><li>DeepSeek</li><li>Groq</li></ul></li>
+      <li><div><h3>CRM</h3><p>Contatos e funil sincronizados</p></div><ul class="names"><li class="soon">RD Station CRM <span class="soon-tag">Em breve</span></li></ul></li>
+    </ul>
+    <p class="fine">Canais e integrações variam conforme o plano e a configuração. Conte o que você usa e confirmamos antes da contratação.</p>
+  </div>
+</section>
+
+<!-- TELEFONIA E PRÓXIMOS LANÇAMENTOS (ainda não disponíveis: manter "Em breve" até publicar na base oficial) -->
+<section class="dark phone" id="telefonia">
+  <div class="container">
+    <div class="phone-grid">
+      <div>
+        <span class="soon-tag">Em breve</span>
+        <h2>TWPBX: a telefonia da empresa dentro do ZapTW</h2>
+        <p class="lead">O cliente escreveu, mas o assunto pede uma ligação? Você vai ligar dali mesmo, e a chamada vai ficar registrada no atendimento, ao lado das mensagens.</p>
+        <ul class="checks">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ligar com um clique na conversa</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Telefone direto no navegador</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ramais e filas de ligação</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Menu de voz (URA)</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Gravação das chamadas</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Relatórios e painel ao vivo</li>
+        </ul>
+        <div class="actions"><a class="btn btn-light js-cta" data-loc="telefonia" href="https://wa.me/553140428010?text=Quero%20ser%20avisado%20do%20lan%C3%A7amento%20da%20telefonia%20do%20ZapTW%20(TWPBX)" target="_blank" rel="noopener">Quero ser avisado do lançamento</a></div>
+        <p class="fine">Em fase de testes. Recursos e condições serão confirmados no lançamento.</p>
+      </div>
+      <div class="call" role="img" aria-label="Prévia ilustrativa da telefonia: ligação em andamento com Mariana Costa e registro automático no atendimento.">
+        <div class="who">MC</div>
+        <strong>Mariana Costa</strong>
+        <span class="time">Em ligação, 02:14</span>
+        <div class="keys"><span><svg class="ico"><use href="#i-mute"/></svg></span><span><svg class="ico"><use href="#i-swap"/></svg></span><span class="end"><svg class="ico"><use href="#i-phone"/></svg></span></div>
+        <div class="note"><b>Registro no atendimento</b><br>Ligação feita por Ana, ramal 1002, no mesmo histórico das mensagens.</div>
+      </div>
+    </div>
+    <div class="next">
+      <div><h3>RD Station CRM <span class="soon-tag">Em breve</span></h3><p>Contatos, funil e tarefas sincronizados, para o vendedor não digitar tudo duas vezes.</p></div>
+      <div><h3>Perfil supervisor <span class="soon-tag">Em breve</span></h3><p>Acompanha todas as filas e os relatórios, sem acesso às configurações da empresa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VÍDEOS E PROVA -->
+<section id="video">
+  <div class="container">
+    <div class="head">
+      <h2>Veja o ZapTW em menos de 1 minuto</h2>
+      <p>Quatro vídeos curtos, do problema à gestão. Escolha por onde começar.</p>
+    </div>
+    <div class="video-grid" tabindex="0" role="group" aria-label="Vídeos do ZapTW">
+      <figure class="video-card"><video controls muted preload="none" aria-label="Vídeo: um número, a equipe inteira" poster="/zaptw/videos/ZapTW-01-um-numero-para-a-empresa.jpg" playsinline><source src="/zaptw/videos/ZapTW-01-um-numero-para-a-empresa.mp4" type="video/mp4"></video><figcaption>Um número, a equipe inteira<span>Atendimento por setor</span></figcaption></figure>
+      <figure class="video-card"><video controls muted preload="none" aria-label="Vídeo: o custo do improviso" poster="/zaptw/videos/ZapTW-02-o-custo-do-improviso.jpg" playsinline><source src="/zaptw/videos/ZapTW-02-o-custo-do-improviso.mp4" type="video/mp4"></video><figcaption>O custo do improviso<span>As dores do atendimento amador</span></figcaption></figure>
+      <figure class="video-card"><video controls muted preload="none" aria-label="Vídeo: automação e IA" poster="/zaptw/videos/ZapTW-03-automacao-e-ia.jpg" playsinline><source src="/zaptw/videos/ZapTW-03-automacao-e-ia.mp4" type="video/mp4"></video><figcaption>Automação e IA<span>Atendimento 24h e texto profissional</span></figcaption></figure>
+      <figure class="video-card"><video controls muted preload="none" aria-label="Vídeo: gestão e planos" poster="/zaptw/videos/ZapTW-04-gestao-e-planos.jpg" playsinline><source src="/zaptw/videos/ZapTW-04-gestao-e-planos.mp4" type="video/mp4"></video><figcaption>Gestão e planos<span>Relatórios e investimento</span></figcaption></figure>
+    </div>
+    <div class="more-links">
+      <a class="btn btn-secondary" href="/zaptw/videos/zaptw-tour.mp4" target="_blank" rel="noopener">Assistir ao tour da plataforma</a>
+      <a class="btn btn-secondary" href="/zaptw/manual/">Abrir o manual de uso</a>
+    </div>
+    <div class="own">
+      <img src="img/zaptw-logo.webp" width="640" height="529" alt="" loading="lazy">
+      <div><h3>A TW atende os próprios clientes com o ZapTW</h3><p>Quem chama a gente no WhatsApp passa por um menu automático, pelas filas de cada setor e tem até a 2ª via de pagamento na hora. Chame e veja funcionando antes de contratar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="plans-sec" id="planos">
+  <div class="container">
+    <div class="head">
+      <h2>Comece pequeno, cresça sem trocar de plataforma</h2>
+      <p>Escolha pelo número de canais e de usuários. Dá para adicionar mais quando a operação pedir.</p>
+    </div>
+    <div class="cost">
+      <div>
+        <h3>Contratar mais um atendente ou estruturar quem já está aí?</h3>
+        <p>O plano Start custa uma fração de um funcionário e organiza o trabalho da equipe toda.</p>
+        <small>Estimativa com salário mínimo, INSS patronal (20%), FGTS (8%), 13º, férias com 1/3, VA e VT. Valores de referência, que variam conforme convenção e benefícios.</small>
+      </div>
+      <div class="bars">
+        <div><span>1 funcionário, com encargos <strong>R$ 3.228/mês</strong></span><i></i></div>
+        <div class="b2"><span>ZapTW Start, até 5 usuários <strong>R$ 240/mês</strong></span><i></i></div>
+      </div>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Start</h3>
+        <div class="price">R$ 240<span>/mês</span></div>
+        <p class="size">1 canal, até 5 usuários. Para equipes enxutas.</p>
+        <ul><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>CRM + Kanban</li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Inteligência artificial</li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Relatórios</li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>API</li></ul>
+        <p class="setup">Implantação única: R$ 350</p>
+        <a class="btn btn-secondary js-cta" data-loc="plano-start" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Start%20do%20ZapTW" target="_blank" rel="noopener">Escolher Start</a>
+      </div>
+      <div class="plan featured dark">
+        <span class="pop">Mais escolhido</span>
+        <h3>Growth</h3>
+        <div class="price">R$ 390<span>/mês</span></div>
+        <p class="size">2 canais, até 10 usuários. Para quem está crescendo.</p>
+        <ul><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Todos os recursos do Start</li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>WhatsApp + Webchat juntos</li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Suporte prioritário</li></ul>
+        <p class="setup">Implantação única: R$ 500</p>
+        <a class="btn btn-light js-cta" data-loc="plano-growth" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Growth%20do%20ZapTW" target="_blank" rel="noopener">Escolher Growth</a>
+      </div>
+      <div class="plan">
+        <h3>Business</h3>
+        <div class="price">R$ 690<span>/mês</span></div>
+        <p class="size">3 canais, até 20 usuários. Para alta demanda.</p>
+        <ul><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Estrutura comercial completa</li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Alta demanda de atendimento</li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Todos os recursos incluídos</li></ul>
+        <p class="setup">Implantação única: R$ 800</p>
+        <a class="btn btn-secondary js-cta" data-loc="plano-business" href="https://wa.me/553140428010?text=Quero%20o%20plano%20Business%20do%20ZapTW" target="_blank" rel="noopener">Escolher Business</a>
+      </div>
+      <div class="plan">
+        <h3>Enterprise</h3>
+        <div class="price txt">Sob consulta</div>
+        <p class="size">Canais e usuários na medida da sua operação.</p>
+        <ul><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Projetos customizados</li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Fluxos específicos</li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Atendimento dedicado</li></ul>
+        <p class="setup">Implantação conforme o projeto</p>
+        <a class="btn btn-secondary js-cta" data-loc="plano-enterprise" href="https://wa.me/553140428010?text=Quero%20falar%20sobre%20o%20plano%20Enterprise%20do%20ZapTW" target="_blank" rel="noopener">Falar com consultor</a>
+      </div>
+    </div>
+    <p class="plans-note">Usuário adicional: R$ 30 (até 10 usuários) ou R$ 25 (acima de 10). Canal extra: R$ 90 por número. O Webchat conta como um canal.</p>
+  </div>
+</section>
+
+<!-- IMPLANTAÇÃO -->
+<section id="implantacao">
+  <div class="container">
+    <div class="head">
+      <h2>Do fechamento à primeira conversa em até 24 horas</h2>
+      <p>A implantação é assistida, do desenho do fluxo aos ajustes das primeiras semanas.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Desenho do fluxo</h3><p>Setores, horários, boas-vindas e etapas do seu funil.</p></li>
+      <li><h3>Configuração</h3><p>Conexão do WhatsApp, usuários, filas, etiquetas e contatos.</p></li>
+      <li><h3>Treinamento</h3><p>Equipe atendendo no ZapTW e gestor lendo os relatórios.</p></li>
+      <li><h3>Acompanhamento</h3><p>Ajustes nas primeiras semanas, com base no uso real.</p></li>
+    </ol>
+    <p class="fine">Prazo para a operação padrão. Integrações especiais têm prazo combinado na proposta.</p>
+  </div>
+</section>
+
+<!-- PERGUNTAS -->
+<section class="faq" id="duvidas">
+  <div class="container faq-grid">
+    <h2>Perguntas frequentes</h2>
+    <div>
+      <details><summary>Preciso trocar o número da empresa?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Não. Na conexão por QR Code, você usa o número de WhatsApp que já tem. Na API Oficial, avaliamos com você como registrar o número na Meta.</p></details>
+      <details><summary>Qual a diferença entre API Oficial e QR Code?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>A API Oficial é a conexão da própria Meta, com regras e cobrança de mensagens definidas por ela. O QR Code é mais simples de ativar, mas não é uma conexão oficial. Ajudamos a escolher conforme o uso da sua empresa.</p></details>
+      <details><summary>A inteligência artificial tem custo à parte?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>O recurso faz parte da plataforma. O consumo é cobrado pelo provedor de IA que você escolher, na sua própria conta, e aparece no relatório do ZapTW.</p></details>
+      <details><summary>O que acontece quando um vendedor sai?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>As conversas e os contatos ficam com a empresa. O gestor passa a carteira para outro vendedor, que continua o atendimento com todo o histórico.</p></details>
+      <details><summary>Funciona no celular?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sim. Adicione o ZapTW à tela inicial do Android ou do iPhone e use como um aplicativo, com notificações. No iPhone, elas pedem iOS 16.4 ou mais recente.</p></details>
+      <details><summary>Dá para integrar com o meu sistema?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Há integrações prontas, API de mensagens, webhooks e um bloco de consulta por API nos fluxos. Conte qual sistema você usa e avaliamos antes da contratação.</p></details>
+      <details><summary>A telefonia já está disponível?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Ainda não. O TWPBX está em fase de testes. Você pode pedir para ser avisado do lançamento e começar agora pelo atendimento no WhatsApp.</p></details>
+      <details><summary>Existe fidelidade?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>O cancelamento é livre após 90 dias de uso. Você fica pelo resultado, não pelo contrato.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CHAMADA FINAL -->
+<section class="final dark" id="contato">
+  <div class="container">
+    <div>
+      <h2>Quantos clientes chamaram sua empresa hoje e ficaram sem resposta?</h2>
+      <p>Conte como o atendimento funciona aí. Mostramos o ZapTW rodando com o fluxo da sua operação.</p>
+      <a class="btn btn-light js-cta" data-loc="final" href="https://wa.me/553140428010?text=Quero%20profissionalizar%20o%20WhatsApp%20da%20minha%20empresa%20com%20o%20ZapTW" target="_blank" rel="noopener">Falar com um consultor no WhatsApp</a>
+    </div>
+    <img src="img/zaptw-logo.webp" width="640" height="529" alt="" loading="lazy">
+  </div>
+</section>
+</main>
+
+<footer class="dark">
+  <div class="container foot">
+    <div><strong>ZapTW</strong>, um produto da TW Estratégia Digital.<br>(31) 4042-8010 · contato@twestrategiadigital.com.br<br>Telas ilustrativas, com dados fictícios. As marcas citadas pertencem aos seus donos.</div>
+    <nav aria-label="Rodapé">
+      <a href="https://www.twestrategiadigital.com.br/" target="_blank" rel="noopener">Site institucional</a>
+      <a href="/zaptw/manual/">Manual de utilização</a>
+      <a href="https://zapchat.twestrategiadigital.com.br" target="_blank" rel="noopener">Acessar plataforma</a>
+      <a href="http://atendimento.twestrategiadigital.com.br/" target="_blank" rel="noopener">Suporte</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-light js-cta" data-loc="sticky" href="https://wa.me/553140428010?text=Quero%20conhecer%20o%20ZapTW" target="_blank" rel="noopener">Falar no WhatsApp agora</a>
+</div>
+
+<script>
+/* Menu: gaveta abaixo de 1080px, Esc fecha e o foco volta ao botão */
+(function(){
+  var nav=document.querySelector('.site-nav'),toggle=nav.querySelector('.nav-toggle'),menu=document.getElementById('menu-principal');
+  function gaveta(v,foco){
+    toggle.setAttribute('aria-expanded',String(v));toggle.setAttribute('aria-label',v?'Fechar menu':'Abrir menu');
+    menu.classList.toggle('aberto',v);
+    if(!v&&foco)setTimeout(function(){toggle.focus()},0);
+  }
+  toggle.addEventListener('click',function(){gaveta(toggle.getAttribute('aria-expanded')!=='true')});
+  menu.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!menu.classList.contains('aberto'))return;
+    /* link de âncora: o foco segue para a seção; demais links: o foco volta ao botão */
+    gaveta(false,(a.getAttribute('href')||'').charAt(0)!=='#')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('aberto'))gaveta(false,true)});
+  document.addEventListener('click',function(e){if(menu.classList.contains('aberto')&&!nav.contains(e.target))gaveta(false)});
+  window.addEventListener('resize',function(){if(window.innerWidth>1080&&menu.classList.contains('aberto'))gaveta(false)});
+})();
+
+/* Conversões do Google Ads (gtag.js): o Ads detecta pelos eventos "lead_whatsapp" e "view_planos" */
+document.querySelectorAll('.js-cta').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    if(typeof gtag==='function'){gtag('event','lead_whatsapp',{cta_location:btn.dataset.loc||'unknown'});}
+  });
+});
+var planosEl=document.querySelector('#planos .plans');
+if(planosEl&&'IntersectionObserver' in window){
+  var obs=new IntersectionObserver(function(entries){
+    if(entries.some(function(e){return e.isIntersecting})){
+      obs.disconnect();
+      if(typeof gtag==='function'){gtag('event','view_planos',{});}
+    }
+  },{threshold:.2});
+  obs.observe(planosEl);
+}
+</script>
+</body>
+</html>
