@@ -158,6 +158,14 @@ main:focus{outline:none}
 /* destaques */
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
 .story+.story{margin-top:clamp(56px,8vw,104px)}
+.sales{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--space-6) clamp(28px,5vw,72px);align-items:center;margin-top:clamp(40px,5vw,64px);background:#fff;border:1px solid var(--line);scroll-margin-top:100px;border-radius:var(--r-lg);padding:var(--card-pad)}
+.sales+.story{margin-top:clamp(56px,8vw,104px)}
+.sales h3{font-size:clamp(1.25rem,2.2vw,1.625rem)}
+.sales-copy>p{margin:10px 0 22px}
+.sales dl{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--space-6);margin:0}
+.sales dl div{padding-block:14px;border-top:1px solid var(--line)}
+.sales dt{font-weight:700;color:var(--ink)}
+.sales dd{margin:2px 0 0;font-size:.9688rem}
 .story.flip>.copy{order:2}
 .story h3{font-size:clamp(1.375rem,2.4vw,1.875rem);line-height:1.22;letter-spacing:-.025em;font-weight:700}
 .story .copy>p{margin-top:var(--space-4)}
@@ -338,7 +346,7 @@ footer{padding-block:var(--space-7);font-size:.9688rem}
 @media(max-width:940px){
   .sticky-cta{display:block}
   body{padding-bottom:72px}
-  .hero-grid,.story,.manage,.phone-grid,.cost,.faq-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-grid,.story,.sales,.manage,.phone-grid,.cost,.faq-grid{grid-template-columns:minmax(0,1fr)}
   .story.flip>.copy{order:0}
   .stage{max-width:640px}
   .video-grid,.steps{grid-template-columns:1fr 1fr}
@@ -368,6 +376,7 @@ footer{padding-block:var(--space-7);font-size:.9688rem}
   .actions .btn,.more-links .btn{width:100%}
   .plans,.all-grid,.reports,.steps,.phone .checks{grid-template-columns:minmax(0,1fr)}
   .plans{gap:28px}
+  .sales dl{grid-template-columns:minmax(0,1fr)}
   .price.txt{min-height:0;padding-top:0}
   .node.wide,.node.wide.hot{width:90%}
   .flow{gap:30px 8px;padding-inline:10px}
@@ -503,7 +512,7 @@ footer{padding-block:var(--space-7);font-size:.9688rem}
 
     <div class="story">
       <div class="copy">
-        <h3>Recupera a venda que parou no Pix</h3>
+        <h3>Recupera a venda da Hotmart que parou no Pix</h3>
         <p>O cliente gerou o Pix e sumiu, ou abandonou o carrinho? A Hotmart ou a Kiwify avisa o ZapTW, e a mensagem certa sai sozinha no WhatsApp.</p>
         <ul class="checks">
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pix ou boleto gerado, carrinho abandonado e compra recusada</li>
@@ -513,7 +522,7 @@ footer{padding-block:var(--space-7);font-size:.9688rem}
       </div>
       <div class="panel">
         <div class="app" role="img" aria-label="Exemplo: depois de um Pix gerado e não pago, o ZapTW envia uma mensagem com o código e a cliente conclui a compra.">
-          <div class="trigger"><svg class="ico"><use href="#i-cart"/></svg><span>Pix gerado, ainda não pago<small>Curso de Confeitaria, R$ 197,00</small></span></div>
+          <div class="trigger"><svg class="ico"><use href="#i-cart"/></svg><span>Pix gerado, ainda não pago<small>Hotmart: Curso de Confeitaria, R$ 197,00</small></span></div>
           <div class="chat">
             <div class="msg bot"><small>Enviado pelo ZapTW</small>Oi, Renata! Seu Pix do Curso de Confeitaria ainda está em aberto. É só copiar o código abaixo e colar no app do banco.</div>
             <div class="msg">Tinha esquecido! Vou pagar agora</div>
@@ -522,6 +531,22 @@ footer{padding-block:var(--space-7);font-size:.9688rem}
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="sales" id="hotmart">
+      <div class="sales-copy">
+        <h3>Integração com Hotmart e Kiwify</h3>
+        <p>O que acontece na sua plataforma de vendas vira ação no WhatsApp. Para cada evento, você escolhe a mensagem ou o fluxo, a etiqueta, a fila e o tempo de espera.</p>
+        <a class="btn btn-primary js-cta" data-loc="hotmart" href="https://wa.me/553140428010?text=Quero%20integrar%20a%20Hotmart%20ou%20Kiwify%20ao%20ZapTW" target="_blank" rel="noopener">Quero integrar minhas vendas</a>
+      </div>
+      <dl>
+        <div><dt>Pix ou boleto gerado</dt><dd>Lembrete com o código para pagar</dd></div>
+        <div><dt>Carrinho abandonado</dt><dd>Mensagem com o link do checkout</dd></div>
+        <div><dt>Compra recusada</dt><dd>Oferta de outra forma de pagamento</dd></div>
+        <div><dt>Compra aprovada</dt><dd>Boas-vindas e acesso ao produto</dd></div>
+        <div><dt>Assinatura atrasada ou cancelada</dt><dd>Cobrança ou tentativa de retenção</dd></div>
+        <div><dt>Reembolso ou chargeback</dt><dd>Alerta para a equipe agir</dd></div>
+      </dl>
     </div>
 
     <div class="story flip">
@@ -674,7 +699,7 @@ footer{padding-block:var(--space-7);font-size:.9688rem}
       <p>Ative as integrações prontas ou conecte o seu sistema pela API e por webhooks.</p>
     </div>
     <ul class="integr">
-      <li><div><h3>Vendas online</h3><p>Compra, Pix e carrinho abandonado</p></div><ul class="names"><li>Hotmart</li><li>Kiwify</li></ul></li>
+      <li><div><h3>Vendas online</h3><p>Compra, Pix, boleto, carrinho abandonado e assinatura</p></div><ul class="names"><li>Hotmart</li><li>Kiwify</li></ul></li>
       <li><div><h3>Cobrança e provedores</h3><p>2ª via dentro da conversa</p></div><ul class="names"><li>Asaas</li><li>SGP / TSMX</li><li>Atlaz</li><li>IXC Soft</li><li>Hubsoft</li></ul></li>
       <li><div><h3>Contabilidade</h3><p>Tarefas e documentos do cliente ao lado da conversa</p></div><ul class="names"><li>Omie.G-Click</li></ul></li>
       <li><div><h3>Automação e bots</h3><p>Aproveite o que você já montou</p></div><ul class="names"><li>n8n</li><li>Typebot</li><li>Dialogflow</li><li>Webhooks</li><li>API de mensagens</li></ul></li>
