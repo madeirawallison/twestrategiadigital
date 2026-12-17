@@ -173,6 +173,7 @@ footer a{color:#fff}
 <a href="#inicio">Início</a>
 <h2>Comece aqui</h2>
 <a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a>
+<a href="#atendimento">Um atendimento do início ao fim</a>
 <a href="#pwa">Instalar no celular</a>
 <h2>Dia a dia</h2>
 <a href="#agenda">Agenda e compromissos</a>
@@ -196,8 +197,8 @@ footer a{color:#fff}
 <div class="welcome"><h1>O que você quer fazer no ZapTW?</h1><p>Passo a passo com as telas do sistema. Busque um assunto ou comece pelo seu perfil.</p>
 <div class="search" id="busca-inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Buscar no manual" placeholder="Ex.: senha, campanha, lembrete" autocomplete="off"><div aria-live="polite"></div></div></div>
 <div class="roles">
-<div class="role"><h2>Sou atendente</h2><p>Converso com os clientes no dia a dia.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#pwa">Instalar no celular</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#agendamento">Agendamento de mensagens</a></li></ol></div>
-<div class="role"><h2>Sou supervisor</h2><p>Acompanho a equipe e os resultados.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#kanban">CRM / Kanban</a></li><li><a href="#avaliacao">Avaliação de atendimento (NPS)</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
+<div class="role"><h2>Sou atendente</h2><p>Converso com os clientes no dia a dia.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">Instalar no celular</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#agendamento">Agendamento de mensagens</a></li></ol></div>
+<div class="role"><h2>Sou supervisor</h2><p>Acompanho a equipe e os resultados.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#kanban">CRM / Kanban</a></li><li><a href="#avaliacao">Avaliação de atendimento (NPS)</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
 <div class="role"><h2>Sou administrador</h2><p>Configuro o sistema da empresa.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#usuarios">Usuários e permissões</a></li><li><a href="#horario">Horário de atendimento</a></li><li><a href="#boas-vindas">Mensagem de boas-vindas</a></li><li><a href="#grupos">Habilitar grupos</a></li><li><a href="#api-oficial">API Oficial do WhatsApp (Meta)</a></li><li><a href="#atendimento-ia">Atendimento com inteligência artificial</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
 </div>
 </section>
@@ -282,6 +283,104 @@ footer a{color:#fff}
 <details><summary>Não vejo os clientes que estão aguardando</summary><p>Você vê os clientes das filas em que está cadastrado. Confira o botão “Filas”, acima da lista. Se faltar alguma, fale com o administrador.</p></details>
 <details><summary>A tela ficou estranha ou faltou um botão novo</summary><p>Atualize a página com Ctrl + F5. Isso carrega a versão mais recente do sistema.</p></details>
 <details><summary>Posso usar no celular?</summary><p>Sim. Veja como <a href="#pwa">instalar no celular</a>.</p></details>
+<div class="next"><a href="#atendimento"><small>Próximo manual</small>Um atendimento do início ao fim</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-atendimento" hidden><p class="crumb"><a href="#inicio">Manual</a> / Comece aqui</p><h1>Um atendimento do início ao fim</h1><p>Do “bom dia” do cliente até o encerramento: aceitar, responder, finalizar e reabrir. Vamos seguir a Ana, do Comercial, atendendo a Lúcia.</p>
+<h3>O caminho de um atendimento</h3>
+<ol class="steps">
+<li><strong>Aguardando:</strong> o cliente escreveu e ainda não tem atendente.</li>
+<li><strong>Atendendo:</strong> alguém aceitou e está conversando com ele.</li>
+<li><strong>Resolvidos:</strong> o atendimento terminou. A conversa fica guardada e pode ser reaberta.</li>
+</ol>
+<h3>Ver quem está esperando</h3>
+<div class="pair"><div>
+<p>Em <strong>Atendimentos</strong>, abra a aba <strong>Aguardando</strong>. A Lúcia acabou de escrever.</p>
+<ol class="legend">
+<li><strong>Aguardando:</strong> o número em vermelho mostra quantos clientes esperam.</li>
+<li><strong>Espiar conversa:</strong> leia as mensagens sem assumir o atendimento.</li>
+<li><strong>Aceitar:</strong> o atendimento passa a ser seu.</li>
+<li><strong>Transferir:</strong> envie para outra fila ou outro atendente.</li>
+<li><strong>Ignorar:</strong> encerra sem responder e sem despedida. Só aparece para quem tem essa permissão.</li>
+</ol>
+</div><figure class="guide-figure" style="max-width:420px"><a href="img/at-aguardando.webp" target="_blank" rel="noopener" aria-label="Ampliar: Aba Aguardando e os botões de cada cliente"><img src="img/at-aguardando.webp" alt="Aba Aguardando e os botões de cada cliente" width="956" height="1050" loading="lazy"></a><figcaption>Aba Aguardando e os botões de cada cliente</figcaption></figure></div>
+<h3>Espiar antes de aceitar</h3>
+<div class="side"><div>
+<p>Clique no <strong>olho</strong> para saber do que se trata. A conversa continua em “Aguardando” e as mensagens seguem como não lidas.</p>
+<p>É útil para decidir se o assunto é seu ou de outro setor.</p>
+</div><figure class="guide-figure"><a href="img/at-espiar.webp" target="_blank" rel="noopener" aria-label="Ampliar: Espiando a conversa da Lúcia"><img src="img/at-espiar.webp" alt="Espiando a conversa da Lúcia" width="900" height="502" loading="lazy"></a><figcaption>Espiando a conversa da Lúcia</figcaption></figure></div>
+<h3>Aceitar o atendimento</h3>
+<ol class="steps">
+<li>Clique no botão verde <strong>Aceitar</strong>.</li>
+<li>Se o cliente estiver “Sem Fila”, escolha o setor e clique em <strong>iniciar</strong>.</li>
+<li>A conversa vai para a aba <strong>Atendendo</strong> e abre ao lado, com o seu nome em “Atribuído à”.</li>
+</ol>
+<div class="note">Ao aceitar, o robô ou a inteligência artificial para de responder esse atendimento, e você assume a conversa. Se a sua empresa cadastrou uma saudação, ela é enviada nesse momento.</div>
+<h3>Responder o cliente</h3>
+<figure class="guide-figure"><a href="img/at-conversa.webp" target="_blank" rel="noopener" aria-label="Ampliar: Conversa da Lúcia, já aceita pela Ana"><img src="img/at-conversa.webp" alt="Conversa da Lúcia, já aceita pela Ana" width="2000" height="1314" loading="lazy"></a><figcaption>Conversa da Lúcia, já aceita pela Ana</figcaption></figure>
+<ol class="legend two">
+<li><strong>Aviso em amarelo:</strong> mostra quem assumiu. Só a equipe vê.</li>
+<li><strong>Suas mensagens:</strong> ficam em verde, à direita. As do cliente, em branco, à esquerda.</li>
+<li><strong>Campo de mensagem:</strong> escreva a resposta. Digite <strong>/</strong> para usar uma resposta rápida.</li>
+<li><strong>Enviar:</strong> clique na seta ou aperte Enter. Com o campo vazio, o botão vira microfone para gravar áudio.</li>
+</ol>
+<p>Os sinais ao lado do horário mostram o que aconteceu com a mensagem:</p>
+<table class="fields">
+<tr><th>Sinal</th><th>O que significa</th></tr>
+<tr><td>Relógio</td><td>Ainda está sendo enviada.</td></tr>
+<tr><td>Um traço</td><td>Enviada.</td></tr>
+<tr><td>Dois traços cinza</td><td>Entregue no celular do cliente.</td></tr>
+<tr><td>Dois traços azuis</td><td>O cliente leu.</td></tr>
+<tr><td>Exclamação vermelha</td><td>Não foi entregue. Passe o mouse para ver o motivo.</td></tr>
+</table>
+<h3>Botões da conversa</h3>
+<figure class="guide-figure" style="max-width:712px"><a href="img/at-botoes.webp" target="_blank" rel="noopener" aria-label="Ampliar: Botões no topo da conversa"><img src="img/at-botoes.webp" alt="Botões no topo da conversa" width="1424" height="162" loading="lazy"></a><figcaption>Botões no topo da conversa</figcaption></figure>
+<ol class="legend two">
+<li><strong>Resolver:</strong> finaliza o atendimento.</li>
+<li><strong>Devolver a Fila:</strong> volta para “Aguardando”, para outra pessoa aceitar.</li>
+<li><strong>Transferir:</strong> passa para outro atendente ou outra fila.</li>
+<li><strong>Resumir conversa (IA):</strong> cria um resumo que só a equipe vê.</li>
+<li><strong>Disparar fluxo:</strong> inicia um atendimento automático.</li>
+<li><strong>Buscar na conversa:</strong> encontre uma palavra nas mensagens.</li>
+<li><strong>Automação:</strong> liga ou desliga o fluxo e a IA para esse contato.</li>
+<li><strong>Mais opções:</strong> histórico do atendimento (“Logs do Ticket”), exportar para PDF e outras.</li>
+</ol>
+<div class="note">No celular, esses botões ficam dentro dos três pontinhos.</div>
+<h3>Finalizar o atendimento</h3>
+<div class="side"><div>
+<ol class="steps">
+<li>Clique em <strong>Resolver</strong>, no topo da conversa, ou em <strong>Fechar</strong>, no cartão da lista.</li>
+<li>Escolha como encerrar:
+<br><strong>COM Mensagem de Despedida:</strong> o cliente recebe a despedida cadastrada.
+<br><strong>SEM Mensagem de Despedida:</strong> encerra sem avisar o cliente.</li>
+<li>A conversa sai da lista e vai para <strong>Resolvidos</strong>.</li>
+</ol>
+<p>Se não houver despedida cadastrada, essa janela não aparece e o atendimento é finalizado direto.</p>
+</div><figure class="guide-figure"><a href="img/at-finalizar.webp" target="_blank" rel="noopener" aria-label="Ampliar: Escolha da despedida"><img src="img/at-finalizar.webp" alt="Escolha da despedida" width="760" height="680" loading="lazy"></a><figcaption>Escolha da despedida</figcaption></figure></div>
+<div class="note">Se a sua empresa usa a <a href="#avaliacao">avaliação de atendimento</a>, a pergunta da nota só é enviada quando você escolhe <strong>COM Mensagem de Despedida</strong>. Nesse caso, o atendimento pode demorar um pouco para aparecer em “Resolvidos”, enquanto o sistema espera a nota.</div>
+<h3>Reabrir um atendimento</h3>
+<p>O Otávio foi atendido ontem, e a Ana precisa falar com ele de novo.</p>
+<figure class="guide-figure"><a href="img/at-resolvidos.webp" target="_blank" rel="noopener" aria-label="Ampliar: Atendimentos resolvidos"><img src="img/at-resolvidos.webp" alt="Atendimentos resolvidos" width="1900" height="733" loading="lazy"></a><figcaption>Atendimentos resolvidos</figcaption></figure>
+<ol class="legend">
+<li>Clique em <strong>Resolvidos</strong>, acima da lista.</li>
+<li>Encontre o cliente e clique em <strong>Reabrir</strong> no cartão.</li>
+<li>Se a conversa já estiver aberta, use o botão <strong>Reabrir</strong> do topo.</li>
+</ol>
+<p>O atendimento volta para “Atendendo”, no seu nome. Para voltar à lista normal, clique em <strong>Abertos</strong>, o ícone ao lado de “Resolvidos”.</p>
+<h3>Exemplo: a Ana atende a Lúcia</h3>
+<div class="example">
+<ul class="check">
+<li><strong>09:36</strong> A Lúcia pergunta o valor da instalação e aparece em “Aguardando”.</li>
+<li><strong>09:37</strong> A Ana espia, vê que é do Comercial e aceita.</li>
+<li><strong>09:39</strong> Ela entende o pedido e combina o orçamento.</li>
+<li><strong>09:45</strong> Com tudo respondido, clica em “Resolver” e escolhe “COM Mensagem de Despedida”.</li>
+</ul></div>
+<h3>Dúvidas comuns</h3>
+<details><summary>Apareceu “Atendimento Existente” quando tentei aceitar</summary><p>Esse cliente já está em atendimento. A janela mostra com qual atendente e em qual fila. Fale com a pessoa ou peça a transferência.</p></details>
+<details><summary>Não consigo escrever na conversa</summary><p>O campo só é liberado depois que você aceita ou reabre o atendimento.</p></details>
+<details><summary>Apareceu “Você deve atribuir uma tag antes de fechar o ticket”</summary><p>Sua empresa exige uma tag para finalizar. Escolha uma no campo “Tags”, logo abaixo do nome do cliente, e clique em “Resolver” de novo.</p></details>
+<details><summary>Aceitei por engano. E agora?</summary><p>Clique em “Devolver a Fila”. O cliente volta para “Aguardando” e outra pessoa pode aceitar.</p></details>
+<details><summary>O cliente escreveu depois que finalizei</summary><p>Ele volta a aparecer em “Aguardando”. É só aceitar de novo.</p></details>
+<details><summary>Qual a diferença entre “Ignorar” e “Fechar”?</summary><p>“Ignorar” aparece em quem está aguardando e encerra sem enviar nada. “Fechar” aparece em quem está sendo atendido e permite enviar a despedida.</p></details>
 <div class="next"><a href="#pwa"><small>Próximo manual</small>Instalar no celular</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
 <section class="doc" id="d-pwa" hidden><p class="crumb"><a href="#inicio">Manual</a> / Comece aqui</p><h1>Instalar no celular</h1><p>Adicione a plataforma à tela inicial do celular para abrir o ZapTW como um aplicativo.</p><h3>Android</h3><ol><li>No Chrome, acesse <a href="https://zapchat.twestrategiadigital.com.br/" target="_blank" rel="noopener">zapchat.twestrategiadigital.com.br</a>.</li><li>Abra o menu <strong>⋮</strong>, toque em <strong>Adicionar à tela inicial</strong> e confirme.</li></ol><h3>iPhone</h3><ol><li>No Safari, acesse a plataforma.</li><li>Toque em <strong>Compartilhar</strong>, depois em <strong>Adicionar à Tela de Início</strong>, e confirme.</li></ol><h3>Notificações</h3><p>Abra o atalho instalado e permita as notificações pelo ícone de sino. Confira também as permissões nas configurações do aparelho.</p><div class="note">O PWA e as notificações estão disponíveis a partir da versão 15.0.3. No iPhone, notificações web dependem do iOS 16.4 ou posterior.</div><figure class="guide-figure"><a href="img/pwa-notificacoes.png" target="_blank" rel="noopener" aria-label="Ampliar: Sino para ativar as notificações no celular"><img src="img/pwa-notificacoes.png" alt="Sino para ativar as notificações no celular" loading="lazy"></a><figcaption>Sino para ativar as notificações no celular</figcaption></figure><div class="next"><a href="#agenda"><small>Próximo manual</small>Agenda e compromissos</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
