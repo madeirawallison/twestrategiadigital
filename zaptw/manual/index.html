@@ -188,6 +188,7 @@ footer a{color:#fff}
 <a href="#usuarios">Usuários, perfis e permissões</a>
 <a href="#ferias">Férias do colaborador e férias coletivas</a>
 <a href="#filas">Filas e setores</a>
+<a href="#dashboard">Dashboard e Painel em tempo real</a>
 <a href="#kanban">CRM / Kanban</a>
 <a href="#avaliacao">Avaliação de atendimento (NPS)</a>
 <h2>Administração</h2>
@@ -206,7 +207,7 @@ footer a{color:#fff}
 <div class="search" id="busca-inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Buscar no manual" placeholder="Ex.: senha, campanha, lembrete" autocomplete="off"><div aria-live="polite"></div></div></div>
 <div class="roles">
 <div class="role"><h2>Sou atendente</h2><p>Converso com os clientes no dia a dia.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#mensagens">Mensagens: texto, áudio e arquivos</a></li><li><a href="#respostas-rapidas">Respostas rápidas</a></li><li><a href="#transferir">Transferir, devolver e iniciar conversa</a></li><li><a href="#contatos">Contatos e tags</a></li><li><a href="#tarefas">Tarefas</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#agendamento">Agendamento de mensagens</a></li></ol></div>
-<div class="role"><h2>Sou supervisor</h2><p>Acompanho a equipe e os resultados.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#mensagens">Mensagens: texto, áudio e arquivos</a></li><li><a href="#respostas-rapidas">Respostas rápidas</a></li><li><a href="#transferir">Transferir, devolver e iniciar conversa</a></li><li><a href="#contatos">Contatos e tags</a></li><li><a href="#tarefas">Tarefas</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#kanban">CRM / Kanban</a></li><li><a href="#avaliacao">Avaliação de atendimento (NPS)</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
+<div class="role"><h2>Sou supervisor</h2><p>Acompanho a equipe e os resultados.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#mensagens">Mensagens: texto, áudio e arquivos</a></li><li><a href="#respostas-rapidas">Respostas rápidas</a></li><li><a href="#transferir">Transferir, devolver e iniciar conversa</a></li><li><a href="#contatos">Contatos e tags</a></li><li><a href="#tarefas">Tarefas</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#dashboard">Dashboard e Painel em tempo real</a></li><li><a href="#kanban">CRM / Kanban</a></li><li><a href="#avaliacao">Avaliação de atendimento (NPS)</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
 <div class="role"><h2>Sou administrador</h2><p>Configuro o sistema da empresa.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#usuarios">Usuários, perfis e permissões</a></li><li><a href="#ferias">Férias do colaborador e férias coletivas</a></li><li><a href="#filas">Filas e setores</a></li><li><a href="#horario">Horário de atendimento</a></li><li><a href="#boas-vindas">Mensagem de boas-vindas</a></li><li><a href="#grupos">Habilitar grupos</a></li><li><a href="#api-oficial">API Oficial do WhatsApp (Meta)</a></li><li><a href="#atendimento-ia">Atendimento com inteligência artificial</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
 </div>
 </section>
@@ -1103,6 +1104,68 @@ footer a{color:#fff}
 <details><summary>Um atendente não vê as conversas de uma fila</summary><p>Ele não está vinculado a ela. Inclua o nome dele em Usuários vinculados à fila, ou marque a fila no cadastro dele, e peça para atualizar a página.</p></details>
 <details><summary>O rodízio não está distribuindo</summary><p>Confira se Rodízio está ligado, se escolheu um tempo e se há atendentes da fila conectados. Administradores não entram no rodízio.</p></details>
 <details><summary>Posso mudar a ordem do menu?</summary><p>Sim. Troque o número em Ordem da fila de cada uma e salve.</p></details>
+<div class="next"><a href="#dashboard"><small>Próximo manual</small>Dashboard e Painel em tempo real</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-dashboard" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>Dashboard e Painel em tempo real</h1><p>O <strong>Dashboard</strong> mostra os números do atendimento: quantas conversas entraram, quanto tempo o cliente esperou e como a equipe está avaliada. O <strong>Painel</strong> mostra o que está acontecendo agora, conversa por conversa, com alerta das que estão demorando. Os dois ficam no menu <strong>Gerência</strong>.</p>
+<table class="fields">
+<tr><th>Quem vê</th><th>Dashboard</th><th>Painel</th></tr>
+<tr><td>Administrador e supervisor</td><td>Sim</td><td>Sim, de todas as filas</td></tr>
+<tr><td>Atendente com a permissão <strong>Ver Dashboard</strong></td><td>Sim</td><td>Não</td></tr>
+<tr><td>Atendente com a permissão <strong>Ver Painel de Atendimentos</strong></td><td>Não</td><td>Sim, só das filas dele</td></tr>
+</table>
+<p>As permissões ficam no cadastro do usuário, na aba Permissões. Veja <a href="#usuarios">Usuários</a>.</p>
+<h3>Dashboard: visão geral</h3>
+<p>No alto, escolha o período: <strong>Hoje</strong>, <strong>Últimos 7 dias</strong>, <strong>Últimos 30 dias</strong> ou <strong>Personalizado</strong>, com data inicial e final. O botão redondo ao lado atualiza os números.</p>
+<figure class="guide-figure" style="max-width:760px"><a href="img/ds-geral.webp" target="_blank" rel="noopener" aria-label="Ampliar: Visão geral da Empresa Exemplo nos últimos 7 dias"><img src="img/ds-geral.webp" alt="Visão geral da Empresa Exemplo nos últimos 7 dias" width="1200" height="1469" loading="lazy"></a><figcaption>Visão geral da Empresa Exemplo nos últimos 7 dias</figcaption></figure>
+<table class="fields">
+<tr><th>Cartão</th><th>O que mostra</th></tr>
+<tr><td>Em atendimento</td><td>Conversas abertas com algum atendente agora.</td></tr>
+<tr><td>Aguardando</td><td>Conversas na fila que ninguém aceitou ainda.</td></tr>
+<tr><td>Finalizados</td><td>Conversas encerradas no período.</td></tr>
+<tr><td>Satisfação</td><td>A nota NPS do período (veja a aba NPS).</td></tr>
+<tr><td>Espera média</td><td>Quanto tempo, em média, o cliente esperou até ser atendido.</td></tr>
+<tr><td>Resolução</td><td>Quantos por cento das conversas do período foram finalizadas.</td></tr>
+<tr><td>Tickets ativos</td><td>Conversas abertas ou aguardando neste momento.</td></tr>
+<tr><td>Atendentes</td><td>Total da equipe e quantos estão conectados.</td></tr>
+</table>
+<p>O gráfico <strong>Volume de atendimentos</strong> mostra quantas conversas entraram, por hora (<strong>Diário</strong>), por dia da semana (<strong>Semanal</strong>) ou por dia do mês (<strong>Mensal</strong>). Use para saber os horários e dias de mais movimento e montar a escala.</p>
+<p>Em <strong>Atividades recentes</strong> aparecem as últimas conversas. <strong>Ver</strong> abre a conversa e <strong>Transferir</strong> passa para outro atendente ou fila.</p>
+<h3>Aba NPS</h3>
+<div class="side"><div>
+<p>A nota NPS vem das avaliações que os clientes respondem no fim do atendimento, de 0 a 10.</p>
+<ul class="check">
+<li><strong>Promotores</strong>: deram 9 ou 10.</li>
+<li><strong>Neutros</strong>: deram 7 ou 8.</li>
+<li><strong>Detratores</strong>: deram de 0 a 6.</li>
+</ul>
+<p>A nota é a porcentagem de promotores menos a de detratores. Vai de -100 a 100: acima de 50 é muito boa. O gráfico de baixo mostra a evolução nos últimos 6 meses, e <strong>Exportar</strong> baixa os números.</p>
+<p>Para ligar a avaliação, veja <a href="#avaliacao">Avaliação de atendimento</a>.</p>
+</div><figure class="guide-figure" style="max-width:420px"><a href="img/ds-nps.webp" target="_blank" rel="noopener" aria-label="Ampliar: Aba NPS: nota 72 e evolução em 6 meses"><img src="img/ds-nps.webp" alt="Aba NPS: nota 72 e evolução em 6 meses" width="1200" height="976" loading="lazy"></a><figcaption>Aba NPS: nota 72 e evolução em 6 meses</figcaption></figure></div>
+<h3>Aba Atendentes</h3>
+<figure class="guide-figure" style="max-width:760px"><a href="img/ds-atendentes.webp" target="_blank" rel="noopener" aria-label="Ampliar: Aba Atendentes: conversas, tempo e nota de cada pessoa"><img src="img/ds-atendentes.webp" alt="Aba Atendentes: conversas, tempo e nota de cada pessoa" width="1200" height="1203" loading="lazy"></a><figcaption>Aba Atendentes: conversas, tempo e nota de cada pessoa</figcaption></figure>
+<p>Mostra quantas conversas cada pessoa atendeu no período, o tempo médio de atendimento e a nota média das avaliações. O gráfico de pizza mostra se o trabalho está bem dividido. Na tabela, <strong>Ver</strong> lista as conversas abertas da pessoa e <strong>Editar</strong> abre o cadastro dela. <strong>Exportar</strong> baixa a tabela em planilha Excel.</p>
+<h3>Painel em tempo real</h3>
+<figure class="guide-figure"><a href="img/ds-painel.webp" target="_blank" rel="noopener" aria-label="Ampliar: Painel: aguardando à esquerda e uma coluna por atendente"><img src="img/ds-painel.webp" alt="Painel: aguardando à esquerda e uma coluna por atendente" width="1400" height="876" loading="lazy"></a><figcaption>Painel: aguardando à esquerda e uma coluna por atendente</figcaption></figure>
+<p>Cada cartão é uma conversa aberta ou aguardando. A primeira coluna, <strong>Pendentes</strong>, tem as conversas que ninguém aceitou. Depois vem uma coluna por atendente, com a bolinha verde se ele está online. As conversas mais antigas sem resposta ficam no alto.</p>
+<table class="fields">
+<tr><th>Etiqueta</th><th>Quando aparece</th></tr>
+<tr><td>Dentro do prazo (verde)</td><td>Menos de 15 minutos desde a última mensagem.</td></tr>
+<tr><td>Risco de atraso (laranja)</td><td>De 15 a 39 minutos.</td></tr>
+<tr><td>Fora do prazo (vermelho)</td><td>40 minutos ou mais.</td></tr>
+</table>
+<p>A faixa do alto soma tudo: total, pendentes e quantas estão em cada prazo. O olho de cada cartão abre a conversa. O painel se atualiza sozinho a cada 2 minutos e quando chegam mensagens.</p>
+<div class="note"><strong>Modo TV:</strong> o botão da televisão, no canto de cima, coloca o painel em tela cheia e atualiza a cada 45 segundos. Bom para deixar numa TV da sala da equipe. Para sair, aperte Esc.</div>
+<div class="example"><strong>Exemplo:</strong> às 9h40, a Carla, supervisora, olha o painel.
+<ul class="check">
+<li>A Helena está nos Pendentes há 42 minutos, em vermelho. Ninguém aceitou a pergunta sobre o sábado.</li>
+<li>O Rafael está com o Diego, que está offline, também em vermelho.</li>
+<li>Ela abre as duas pelo olho, responde a Helena e transfere o Rafael para ela mesma, que é do Suporte.</li>
+</ul></div>
+<h3>Dúvidas comuns</h3>
+<details><summary>Não vejo o Dashboard no menu</summary><p>Peça ao administrador para marcar Ver Dashboard no seu cadastro, na aba Permissões. Depois saia e entre de novo.</p></details>
+<details><summary>O atendente vê o painel de todo mundo?</summary><p>Não. Com Ver Painel de Atendimentos, ele vê só as conversas das filas dele. Administrador e supervisor veem todas.</p></details>
+<details><summary>Os números não batem com o que vejo em Atendimentos</summary><p>Confira o período escolhido no alto do Dashboard: os números valem só para ele. Em Atendimentos você vê a lista de agora, sem filtro de data.</p></details>
+<details><summary>A nota NPS está zerada</summary><p>Nenhum cliente respondeu a avaliação no período, ou a avaliação não está ligada na conexão.</p></details>
 <div class="next"><a href="#kanban"><small>Próximo manual</small>CRM / Kanban</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
 <section class="doc" id="d-kanban" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>CRM / Kanban</h1><p>Organize atendimentos e negociações em etapas visuais.</p><ol><li>Abra <strong>Kanban → + Adicionar colunas → Lanes</strong>.</li><li>Clique em <strong>+ Nova Lane</strong>, informe nome e cor e salve. Você pode configurar tempo na etapa, próxima etapa e mensagem automática.</li><li>Arraste cada card para a coluna correspondente ao andamento do atendimento.</li></ol><div class="note">A coluna padrão “Em aberto” reúne tickets ainda sem etapa definida e não pode ser editada.</div><div class="next"><a href="#avaliacao"><small>Próximo manual</small>Avaliação de atendimento (NPS)</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
