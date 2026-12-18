@@ -1226,7 +1226,55 @@ footer a{color:#fff}
 <details><summary>Onde pego os arquivos dos relatórios agendados?</summary><p>No botão de histórico do agendamento, que baixa um .zip de cada execução. Se a sua empresa tiver acesso SFTP, eles também ficam na pasta mostrada no alto da página.</p></details>
 <div class="next"><a href="#kanban"><small>Próximo manual</small>CRM / Kanban</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
-<section class="doc" id="d-kanban" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>CRM / Kanban</h1><p>Organize atendimentos e negociações em etapas visuais.</p><ol><li>Abra <strong>Kanban → + Adicionar colunas → Lanes</strong>.</li><li>Clique em <strong>+ Nova Lane</strong>, informe nome e cor e salve. Você pode configurar tempo na etapa, próxima etapa e mensagem automática.</li><li>Arraste cada card para a coluna correspondente ao andamento do atendimento.</li></ol><div class="note">A coluna padrão “Em aberto” reúne tickets ainda sem etapa definida e não pode ser editada.</div><div class="next"><a href="#avaliacao"><small>Próximo manual</small>Avaliação de atendimento (NPS)</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+<section class="doc" id="d-kanban" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>CRM / Kanban</h1><p>O CRM / Kanban mostra os atendimentos como cartões em colunas, uma para cada etapa da venda ou do processo. Arrastando o cartão, a equipe vê quem está em cada etapa e quanto dinheiro está em jogo. Aqui, a Ana organiza as vendas da Empresa Exemplo.</p>
+<h3>O quadro</h3>
+<p>Abra <strong>CRM / Kanban</strong> no menu. Cada cartão é um atendimento aberto ou aguardando, das filas da pessoa.</p>
+<figure class="guide-figure"><a href="img/kb-quadro.webp" target="_blank" rel="noopener" aria-label="Ampliar: Quadro de vendas da Empresa Exemplo"><img src="img/kb-quadro.webp" alt="Quadro de vendas da Empresa Exemplo" width="1400" height="368" loading="lazy"></a><figcaption>Quadro de vendas da Empresa Exemplo</figcaption></figure>
+<ul class="check">
+<li><strong>Em aberto</strong> reúne os atendimentos que ainda não estão em nenhuma coluna. Ela é fixa e não pode ser editada.</li>
+<li>No topo de cada coluna aparecem quantos cartões ela tem e a soma dos valores.</li>
+<li>O cartão mostra o contato, o número do atendimento, a última mensagem e o valor.</li>
+<li>Clique no nome do contato para abrir a conversa.</li>
+<li>Para ver só atendimentos criados num período, preencha <strong>Data de início</strong> e <strong>Data de fim</strong> e clique em <strong>Buscar</strong>. O filtro só vale com as duas datas.</li>
+</ul>
+<h3>Mover cartões e anotar valores</h3>
+<ol class="steps">
+<li>Arraste o cartão para a coluna da nova etapa. O sistema confirma com "Ticket movido com sucesso!".</li>
+<li>Para anotar o valor do negócio, clique no botão <strong>R$</strong> do cartão, digite o valor e clique em <strong>Salvar valor</strong>.</li>
+<li>Para tirar o valor, abra o mesmo botão e use <strong>Limpar valor</strong>.</li>
+</ol>
+<div class="note">Ao finalizar o atendimento, o cartão sai do quadro. Se o cliente voltar a falar, o novo atendimento começa em Em aberto.</div>
+<h3>Criar as colunas</h3>
+<p>As colunas se chamam <strong>lanes</strong>. O botão para criar aparece só para o administrador.</p>
+<ol class="steps">
+<li>No quadro, clique em <strong>+ Adicionar colunas</strong>. Abre a lista de lanes.</li>
+<li>Clique em <strong>Nova Lane</strong>, dê um nome e escolha a cor.</li>
+<li>Se quiser, preencha as automações descritas abaixo e clique em <strong>Salvar</strong>.</li>
+<li>Para mudar uma coluna, clique no lápis ao lado do nome dela, no quadro ou na lista.</li>
+</ol>
+<figure class="guide-figure" style="max-width:560px"><a href="img/kb-lane.webp" target="_blank" rel="noopener" aria-label="Ampliar: A lane Orçamento enviado, com tempo e mensagem ao cliente"><img src="img/kb-lane.webp" alt="A lane Orçamento enviado, com tempo e mensagem ao cliente" width="900" height="729" loading="lazy"></a><figcaption>A lane Orçamento enviado, com tempo e mensagem ao cliente</figcaption></figure>
+<table class="fields">
+<tr><th>Campo</th><th>O que faz</th></tr>
+<tr><td>Tempo para redirecionar e Lane</td><td>Se o atendimento ficar esse tempo sem nenhuma movimentação, o cartão passa sozinho para a lane escolhida. Vale para atendimentos em andamento.</td></tr>
+<tr><td>Mensagem de saudação da lane</td><td>Enviada ao cliente quando um cartão <strong>chega sozinho</strong> nesta coluna, pelo tempo de outra lane. Use {{firstName}} para o primeiro nome.</td></tr>
+<tr><td>Voltar para Lane após retomar atendimento</td><td>Quando o cliente manda mensagem, o cartão volta para a lane escolhida.</td></tr>
+<tr><td>Transferir para a fila</td><td>Quando alguém <strong>arrasta</strong> um cartão para esta coluna, o atendimento vai para essa fila.</td></tr>
+<tr><td>Mensagem ao cliente</td><td>Enviada quando alguém <strong>arrasta</strong> um cartão para esta coluna. Use {nome} para o primeiro nome. Em branco, não envia nada.</td></tr>
+</table>
+<div class="warn">As mensagens automáticas vão para o cliente de verdade. Teste com um número da equipe antes de deixar a coluna em uso.</div>
+<div class="example"><strong>Exemplo:</strong> o funil de vendas da Ana tem cinco colunas:
+<ul class="check">
+<li><strong>Orçamento enviado</strong>: ao arrastar um cartão para ela, o cliente recebe "seu orçamento já está com você". Depois de 48 horas sem movimento, o cartão vai sozinho para Sem resposta.</li>
+<li><strong>Sem resposta</strong>: tem a saudação "Conseguiu ver o orçamento?", enviada quando o cartão chega. Se o cliente responder, o cartão volta para Negociação.</li>
+<li><strong>Negociação</strong> e <strong>Fechado</strong>: a equipe arrasta conforme a conversa avança.</li>
+<li>No topo, a Ana vê R$ 9.900,00 em negociação e R$ 6.200,00 fechados.</li>
+</ul></div>
+<h3>Dúvidas comuns</h3>
+<details><summary>Não vejo o CRM / Kanban no menu</summary><p>O recurso depende do plano contratado. Fale com o suporte para liberar.</p></details>
+<details><summary>Não vejo o botão Adicionar colunas</summary><p>Ele aparece só para o administrador. Peça a ele para criar a coluna.</p></details>
+<details><summary>Um atendimento não aparece no quadro</summary><p>O quadro mostra atendimentos abertos ou aguardando das filas que você atende. Confira também se não há datas preenchidas no filtro.</p></details>
+<details><summary>Apaguei uma coluna. O que acontece com os cartões?</summary><p>Eles voltam para Em aberto. A exclusão não pode ser desfeita.</p></details>
+<div class="next"><a href="#avaliacao"><small>Próximo manual</small>Avaliação de atendimento (NPS)</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
 <section class="doc" id="d-avaliacao" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>Avaliação de atendimento (NPS)</h1><p>Ao finalizar o atendimento, o ZapTW pode perguntar ao cliente que nota, de 0 a 10, ele dá para o atendimento. As notas viram o NPS da empresa, por fila e por atendente. Aqui, a Ana, administradora da Empresa Exemplo, liga a pesquisa e acompanha o resultado.</p>
 <h3>Como funciona</h3>
