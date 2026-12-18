@@ -189,6 +189,7 @@ footer a{color:#fff}
 <a href="#ferias">Férias do colaborador e férias coletivas</a>
 <a href="#filas">Filas e setores</a>
 <a href="#dashboard">Dashboard e Painel em tempo real</a>
+<a href="#relatorios">Relatórios e relatórios agendados</a>
 <a href="#kanban">CRM / Kanban</a>
 <a href="#avaliacao">Avaliação de atendimento (NPS)</a>
 <h2>Administração</h2>
@@ -207,7 +208,7 @@ footer a{color:#fff}
 <div class="search" id="busca-inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Buscar no manual" placeholder="Ex.: senha, campanha, lembrete" autocomplete="off"><div aria-live="polite"></div></div></div>
 <div class="roles">
 <div class="role"><h2>Sou atendente</h2><p>Converso com os clientes no dia a dia.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#mensagens">Mensagens: texto, áudio e arquivos</a></li><li><a href="#respostas-rapidas">Respostas rápidas</a></li><li><a href="#transferir">Transferir, devolver e iniciar conversa</a></li><li><a href="#contatos">Contatos e tags</a></li><li><a href="#tarefas">Tarefas</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#agendamento">Agendamento de mensagens</a></li></ol></div>
-<div class="role"><h2>Sou supervisor</h2><p>Acompanho a equipe e os resultados.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#mensagens">Mensagens: texto, áudio e arquivos</a></li><li><a href="#respostas-rapidas">Respostas rápidas</a></li><li><a href="#transferir">Transferir, devolver e iniciar conversa</a></li><li><a href="#contatos">Contatos e tags</a></li><li><a href="#tarefas">Tarefas</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#dashboard">Dashboard e Painel em tempo real</a></li><li><a href="#kanban">CRM / Kanban</a></li><li><a href="#avaliacao">Avaliação de atendimento (NPS)</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
+<div class="role"><h2>Sou supervisor</h2><p>Acompanho a equipe e os resultados.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#mensagens">Mensagens: texto, áudio e arquivos</a></li><li><a href="#respostas-rapidas">Respostas rápidas</a></li><li><a href="#transferir">Transferir, devolver e iniciar conversa</a></li><li><a href="#contatos">Contatos e tags</a></li><li><a href="#tarefas">Tarefas</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#dashboard">Dashboard e Painel em tempo real</a></li><li><a href="#relatorios">Relatórios e relatórios agendados</a></li><li><a href="#kanban">CRM / Kanban</a></li><li><a href="#avaliacao">Avaliação de atendimento (NPS)</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
 <div class="role"><h2>Sou administrador</h2><p>Configuro o sistema da empresa.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#usuarios">Usuários, perfis e permissões</a></li><li><a href="#ferias">Férias do colaborador e férias coletivas</a></li><li><a href="#filas">Filas e setores</a></li><li><a href="#horario">Horário de atendimento</a></li><li><a href="#boas-vindas">Mensagem de boas-vindas</a></li><li><a href="#grupos">Habilitar grupos</a></li><li><a href="#api-oficial">API Oficial do WhatsApp (Meta)</a></li><li><a href="#atendimento-ia">Atendimento com inteligência artificial</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
 </div>
 </section>
@@ -1166,6 +1167,63 @@ footer a{color:#fff}
 <details><summary>O atendente vê o painel de todo mundo?</summary><p>Não. Com Ver Painel de Atendimentos, ele vê só as conversas das filas dele. Administrador e supervisor veem todas.</p></details>
 <details><summary>Os números não batem com o que vejo em Atendimentos</summary><p>Confira o período escolhido no alto do Dashboard: os números valem só para ele. Em Atendimentos você vê a lista de agora, sem filtro de data.</p></details>
 <details><summary>A nota NPS está zerada</summary><p>Nenhum cliente respondeu a avaliação no período, ou a avaliação não está ligada na conexão.</p></details>
+<div class="next"><a href="#relatorios"><small>Próximo manual</small>Relatórios e relatórios agendados</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-relatorios" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>Relatórios e relatórios agendados</h1><p>Os relatórios respondem perguntas como "quantos atendimentos o Comercial fez em janeiro?" ou "quem da equipe está mais rápido?". Dá para ver na tela, imprimir ou baixar em planilha Excel. Os <strong>relatórios agendados</strong> exportam sozinhos as conversas todos os dias, para conferência.</p>
+<div class="note">Ficam no menu <strong>Gerência &gt; Relatórios</strong>. Administrador e supervisor têm acesso; o atendente só com a permissão <strong>Ver Dashboard</strong>. Auditoria, Consumo de IA, Consumo API Oficial e Relatórios agendados são só do administrador.</div>
+<h3>Escolher o relatório</h3>
+<figure class="guide-figure"><a href="img/rp-lista.webp" target="_blank" rel="noopener" aria-label="Ampliar: Os relatórios disponíveis para o administrador"><img src="img/rp-lista.webp" alt="Os relatórios disponíveis para o administrador" width="1200" height="779" loading="lazy"></a><figcaption>Os relatórios disponíveis para o administrador</figcaption></figure>
+<table class="fields">
+<tr><th>Relatório</th><th>Para que serve</th></tr>
+<tr><td>Atendimentos</td><td>A lista de conversas, com cliente, atendente, fila, situação, datas e tempo de atendimento.</td></tr>
+<tr><td>Desempenho por atendente</td><td>Ranking da equipe: conversas fechadas, tempo médio e nota.</td></tr>
+<tr><td>Atendimentos por fila</td><td>Volume e tempo médio de cada setor.</td></tr>
+<tr><td>Atendimentos por período</td><td>Volume por dia, semana, mês, hora do dia ou dia da semana, para achar os horários de pico.</td></tr>
+<tr><td>Campanhas</td><td>Enviados, falhas e pendentes de cada campanha.</td></tr>
+<tr><td>Contatos e Aniversariantes</td><td>Contatos cadastrados no período e quem faz aniversário no mês.</td></tr>
+<tr><td>Satisfação (NPS)</td><td>As avaliações dos clientes, nota por nota.</td></tr>
+<tr><td>Auditoria</td><td>Quem transferiu ou excluiu atendimentos e quem editou ou excluiu contatos.</td></tr>
+<tr><td>Consumo de IA e Consumo API Oficial</td><td>O que foi gasto com inteligência artificial e com mensagens pagas da Meta.</td></tr>
+</table>
+<h3>Gerar um relatório</h3>
+<ol class="steps">
+<li>Clique em <strong>Abrir</strong> no relatório desejado.</li>
+<li>Escolha a <strong>Data inicial</strong> e a <strong>Data final</strong>.</li>
+<li>Se quiser, filtre por atendente, fila, conexão, situação ou tag. Em branco, entra tudo.</li>
+<li>Clique em <strong>Gerar</strong>.</li>
+<li>Depois de gerado, use <strong>Imprimir</strong> (também salva em PDF) ou <strong>Excel</strong> para baixar a planilha.</li>
+</ol>
+<figure class="guide-figure"><a href="img/rp-atendimentos.webp" target="_blank" rel="noopener" aria-label="Ampliar: Relatório de atendimentos de 1º a 13 de janeiro"><img src="img/rp-atendimentos.webp" alt="Relatório de atendimentos de 1º a 13 de janeiro" width="1400" height="916" loading="lazy"></a><figcaption>Relatório de atendimentos de 1º a 13 de janeiro</figcaption></figure>
+<p>No relatório de Atendimentos, <strong>Apenas avaliados</strong> mostra só as conversas que o cliente avaliou, e <strong>Incluir grupos</strong> traz também as conversas de grupos. No fim de cada linha há botões para abrir a conversa e ver o histórico dela (quem aceitou, transferiu e fechou).</p>
+<h3>Desempenho por atendente</h3>
+<figure class="guide-figure"><a href="img/rp-atendentes.webp" target="_blank" rel="noopener" aria-label="Ampliar: Ranking da equipe com tempo médio e nota"><img src="img/rp-atendentes.webp" alt="Ranking da equipe com tempo médio e nota" width="1200" height="589" loading="lazy"></a><figcaption>Ranking da equipe com tempo médio e nota</figcaption></figure>
+<p>Os cartões do alto somam a equipe: total, fechados, tempo médio e nota média. A tabela mostra cada pessoa, da que mais fechou para a que menos fechou. Os relatórios por fila e por período funcionam do mesmo jeito.</p>
+<div class="example"><strong>Exemplo:</strong> no fechamento do mês, a Ana gera o Desempenho por atendente de 1º a 31 e baixa em Excel.
+<ul class="check">
+<li>A Eduarda tem o menor tempo médio (12 min) e a melhor nota (4,9).</li>
+<li>O Diego tem o maior tempo (24 min). A Ana abre o relatório de Atendimentos filtrado por ele para ver quais conversas demoraram.</li>
+</ul></div>
+<h3>Relatórios agendados</h3>
+<p>Exportam as conversas do dia num horário fixo, um arquivo por atendente, para quem precisa guardar ou conferir tudo o que foi conversado.</p>
+<figure class="guide-figure"><a href="img/rp-agendados.webp" target="_blank" rel="noopener" aria-label="Ampliar: Um agendamento ativo e um desligado"><img src="img/rp-agendados.webp" alt="Um agendamento ativo e um desligado" width="1400" height="368" loading="lazy"></a><figcaption>Um agendamento ativo e um desligado</figcaption></figure>
+<div class="side"><div>
+<ol class="steps">
+<li>Em Relatórios, abra <strong>Relatórios agendados</strong> e clique em <strong>Novo agendamento</strong>.</li>
+<li>Dê um nome, escolha o <strong>Horário</strong> e marque os dias da semana.</li>
+<li>Em <strong>Período das conversas</strong>, escolha: desde a última execução, o dia atual ou o dia anterior completo.</li>
+<li>Se quiser, limite por atendentes, filas ou conexões e decida se entram notas internas, conversas só com o robô e grupos.</li>
+<li>Escolha o formato: <strong>JSON + TXT</strong> (o TXT é o texto corrido, fácil de ler) ou só JSON.</li>
+<li>Em <strong>Apagar os arquivos após</strong>, diga em quantas horas os arquivos somem. 0 guarda para sempre.</li>
+<li>Clique em <strong>Salvar</strong>.</li>
+</ol>
+</div><figure class="guide-figure" style="max-width:330px"><a href="img/rp-agendar.webp" target="_blank" rel="noopener" aria-label="Ampliar: Agendamento diário às 19h, de segunda a sábado"><img src="img/rp-agendar.webp" alt="Agendamento diário às 19h, de segunda a sábado" width="840" height="1509" loading="lazy"></a><figcaption>Agendamento diário às 19h, de segunda a sábado</figcaption></figure></div>
+<p>Na lista, os botões de cada agendamento servem para <strong>executar agora</strong>, ver o <strong>histórico</strong> (e baixar os arquivos em .zip), editar e excluir. A chave <strong>Ativo</strong> pausa sem apagar.</p>
+<div class="warn">Conversas ainda abertas entram como "em andamento". Excluir um agendamento apaga também o histórico e os arquivos gerados. O aviso por e-mail ainda não está disponível.</div>
+<h3>Dúvidas comuns</h3>
+<details><summary>Não aparece o menu Relatórios</summary><p>Peça ao administrador para marcar Ver Dashboard no seu cadastro, na aba Permissões.</p></details>
+<details><summary>Os botões Imprimir e Excel estão apagados</summary><p>Eles só funcionam depois de clicar em Gerar.</p></details>
+<details><summary>O relatório veio vazio</summary><p>Confira as datas e limpe os filtros com Limpar filtros. Um filtro esquecido, como uma tag, pode esconder tudo.</p></details>
+<details><summary>Onde pego os arquivos dos relatórios agendados?</summary><p>No botão de histórico do agendamento, que baixa um .zip de cada execução. Se a sua empresa tiver acesso SFTP, eles também ficam na pasta mostrada no alto da página.</p></details>
 <div class="next"><a href="#kanban"><small>Próximo manual</small>CRM / Kanban</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
 <section class="doc" id="d-kanban" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>CRM / Kanban</h1><p>Organize atendimentos e negociações em etapas visuais.</p><ol><li>Abra <strong>Kanban → + Adicionar colunas → Lanes</strong>.</li><li>Clique em <strong>+ Nova Lane</strong>, informe nome e cor e salve. Você pode configurar tempo na etapa, próxima etapa e mensagem automática.</li><li>Arraste cada card para a coluna correspondente ao andamento do atendimento.</li></ol><div class="note">A coluna padrão “Em aberto” reúne tickets ainda sem etapa definida e não pode ser editada.</div><div class="next"><a href="#avaliacao"><small>Próximo manual</small>Avaliação de atendimento (NPS)</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
