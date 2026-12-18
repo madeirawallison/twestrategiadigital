@@ -187,6 +187,7 @@ footer a{color:#fff}
 <h2>Gestão da equipe</h2>
 <a href="#usuarios">Usuários, perfis e permissões</a>
 <a href="#ferias">Férias do colaborador e férias coletivas</a>
+<a href="#filas">Filas e setores</a>
 <a href="#kanban">CRM / Kanban</a>
 <a href="#avaliacao">Avaliação de atendimento (NPS)</a>
 <h2>Administração</h2>
@@ -206,7 +207,7 @@ footer a{color:#fff}
 <div class="roles">
 <div class="role"><h2>Sou atendente</h2><p>Converso com os clientes no dia a dia.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#mensagens">Mensagens: texto, áudio e arquivos</a></li><li><a href="#respostas-rapidas">Respostas rápidas</a></li><li><a href="#transferir">Transferir, devolver e iniciar conversa</a></li><li><a href="#contatos">Contatos e tags</a></li><li><a href="#tarefas">Tarefas</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#agendamento">Agendamento de mensagens</a></li></ol></div>
 <div class="role"><h2>Sou supervisor</h2><p>Acompanho a equipe e os resultados.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#mensagens">Mensagens: texto, áudio e arquivos</a></li><li><a href="#respostas-rapidas">Respostas rápidas</a></li><li><a href="#transferir">Transferir, devolver e iniciar conversa</a></li><li><a href="#contatos">Contatos e tags</a></li><li><a href="#tarefas">Tarefas</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#kanban">CRM / Kanban</a></li><li><a href="#avaliacao">Avaliação de atendimento (NPS)</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
-<div class="role"><h2>Sou administrador</h2><p>Configuro o sistema da empresa.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#usuarios">Usuários, perfis e permissões</a></li><li><a href="#ferias">Férias do colaborador e férias coletivas</a></li><li><a href="#horario">Horário de atendimento</a></li><li><a href="#boas-vindas">Mensagem de boas-vindas</a></li><li><a href="#grupos">Habilitar grupos</a></li><li><a href="#api-oficial">API Oficial do WhatsApp (Meta)</a></li><li><a href="#atendimento-ia">Atendimento com inteligência artificial</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
+<div class="role"><h2>Sou administrador</h2><p>Configuro o sistema da empresa.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#usuarios">Usuários, perfis e permissões</a></li><li><a href="#ferias">Férias do colaborador e férias coletivas</a></li><li><a href="#filas">Filas e setores</a></li><li><a href="#horario">Horário de atendimento</a></li><li><a href="#boas-vindas">Mensagem de boas-vindas</a></li><li><a href="#grupos">Habilitar grupos</a></li><li><a href="#api-oficial">API Oficial do WhatsApp (Meta)</a></li><li><a href="#atendimento-ia">Atendimento com inteligência artificial</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
 </div>
 </section>
 
@@ -1051,6 +1052,57 @@ footer a{color:#fff}
 <details><summary>Posso responder um cliente retido antes de liberar?</summary><p>Sim. Abra a conversa e atenda normalmente. Ela sai da lista de retidos e não recebe o robô depois.</p></details>
 <details><summary>Configurei e nenhum aviso foi enviado</summary><p>Confira se a mensagem está preenchida, se hoje está entre as datas e se a conexão é de WhatsApp por QR Code. Na API Oficial, as férias ainda não funcionam.</p></details>
 <details><summary>Como encerro as férias antes da data?</summary><p>Mude a data final para ontem, ou apague a mensagem de férias, e salve.</p></details>
+<div class="next"><a href="#filas"><small>Próximo manual</small>Filas e setores</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-filas" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>Filas e setores</h1><p>Filas são os setores da empresa, como Comercial, Suporte e Financeiro. Cada conversa entra numa fila, e cada atendente só recebe as conversas das filas dele. Aqui, a Ana, administradora da Empresa Exemplo, organiza os três setores.</p>
+<div class="note">Só o administrador cria e altera filas, no menu <strong>Filas / Setores</strong>, em <strong>Administração</strong>.</div>
+<h3>Como a fila funciona</h3>
+<ol class="steps">
+<li>O cliente escreve para o número da empresa.</li>
+<li>Se a conexão tem mais de uma fila, o robô manda um menu com as filas, na ordem que você escolheu. O cliente responde com o número do setor.</li>
+<li>O cliente recebe a <strong>mensagem de saudação</strong> da fila e a conversa vai para <strong>Aguardando</strong>, só para quem é dessa fila.</li>
+<li>Um atendente da fila clica em <strong>Aceitar</strong> e começa o atendimento.</li>
+</ol>
+<p>Se a conexão tem uma fila só, o cliente vai direto para ela, sem menu. As filas de cada número são escolhidas na edição da conexão.</p>
+<h3>A lista de filas</h3>
+<figure class="guide-figure"><a href="img/fi-lista.webp" target="_blank" rel="noopener" aria-label="Ampliar: As três filas da Empresa Exemplo"><img src="img/fi-lista.webp" alt="As três filas da Empresa Exemplo" width="1600" height="396" loading="lazy"></a><figcaption>As três filas da Empresa Exemplo</figcaption></figure>
+<p>A lista mostra a cor, a ordem no menu, quem atende cada fila e o começo da mensagem de saudação. Use o lápis para editar e a lixeira para excluir.</p>
+<h3>Criar ou editar uma fila</h3>
+<div class="side"><div>
+<ol class="steps">
+<li>Clique em <strong>Adicionar fila</strong>, ou no lápis de uma fila.</li>
+<li>Dê um <strong>Nome</strong> e escolha a <strong>Cor</strong>. A cor aparece na etiqueta das conversas.</li>
+<li>Em <strong>Ordem da fila</strong>, coloque a posição dela no menu do robô: 1 aparece primeiro.</li>
+<li>Em <strong>Usuários vinculados à fila</strong>, escolha quem atende esse setor.</li>
+<li>Escreva a <strong>Mensagem de saudação</strong>, que o cliente recebe ao entrar na fila.</li>
+<li>Clique em <strong>Salvar</strong>.</li>
+</ol>
+</div><figure class="guide-figure" style="max-width:340px"><a href="img/fi-editar.webp" target="_blank" rel="noopener" aria-label="Ampliar: Edição da fila Comercial"><img src="img/fi-editar.webp" alt="Edição da fila Comercial" width="1000" height="944" loading="lazy"></a><figcaption>Edição da fila Comercial</figcaption></figure></div>
+<table class="fields">
+<tr><th>Campo</th><th>Para que serve</th></tr>
+<tr><td>Fechar ticket</td><td>Ligado, a conversa é finalizada logo depois da mensagem de saudação. Serve para filas só de informação, como "Endereço e horário".</td></tr>
+<tr><td>Rodízio</td><td>Distribui sozinho as conversas que estão aguardando: escolhe ao acaso um atendente da fila que esteja conectado.</td></tr>
+<tr><td>Tempo de rodízio</td><td>Se o atendente escolhido não aceitar nesse tempo, a conversa passa para outro da fila.</td></tr>
+<tr><td>Integração</td><td>Liga a fila a um robô ou sistema externo, configurado em Integrações.</td></tr>
+<tr><td>Lista de arquivos</td><td>Arquivos que o robô pode mandar nessa fila.</td></tr>
+<tr><td>Opções</td><td>Monta um menu simples dentro da fila, com respostas prontas ou encaminhamento. Para fluxos maiores, use o Flowbuilder.</td></tr>
+</table>
+<div class="warn">O rodízio só escolhe quem está conectado, e nunca o administrador. Se ninguém da fila estiver online, a conversa continua em Aguardando para quem for aceitar.</div>
+<p>Também dá para ligar uma pessoa às filas pelo cadastro dela, em <a href="#usuarios">Usuários</a>. Os dois caminhos mudam a mesma coisa.</p>
+<div class="example"><strong>Exemplo:</strong> a Empresa Exemplo tem três setores.
+<ul class="check">
+<li><strong>Comercial</strong> (1º no menu): Ana, Bruno e Carla, com rodízio de 5 minutos para nenhum orçamento ficar esperando.</li>
+<li><strong>Suporte</strong> (2º): Carla e Diego. A saudação já pede foto ou vídeo do problema.</li>
+<li><strong>Financeiro</strong> (3º): a Eduarda. A saudação pede o CPF ou CNPJ para achar os boletos.</li>
+<li>O Marcos escreve, recebe o menu, responde "1" e cai no Comercial. O rodízio passa a conversa para o Bruno.</li>
+</ul></div>
+<h3>Excluir uma fila</h3>
+<p>Clique na lixeira e confirme. As conversas da fila continuam existindo, mas ficam sem fila. Para que elas apareçam para alguém, essa pessoa precisa da permissão <strong>Tickets sem fila</strong>.</p>
+<h3>Dúvidas comuns</h3>
+<details><summary>O cliente não recebe o menu de filas</summary><p>A conexão tem uma fila só, ou nenhuma. Edite a conexão e marque as filas que o número atende.</p></details>
+<details><summary>Um atendente não vê as conversas de uma fila</summary><p>Ele não está vinculado a ela. Inclua o nome dele em Usuários vinculados à fila, ou marque a fila no cadastro dele, e peça para atualizar a página.</p></details>
+<details><summary>O rodízio não está distribuindo</summary><p>Confira se Rodízio está ligado, se escolheu um tempo e se há atendentes da fila conectados. Administradores não entram no rodízio.</p></details>
+<details><summary>Posso mudar a ordem do menu?</summary><p>Sim. Troque o número em Ordem da fila de cada uma e salve.</p></details>
 <div class="next"><a href="#kanban"><small>Próximo manual</small>CRM / Kanban</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
 <section class="doc" id="d-kanban" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>CRM / Kanban</h1><p>Organize atendimentos e negociações em etapas visuais.</p><ol><li>Abra <strong>Kanban → + Adicionar colunas → Lanes</strong>.</li><li>Clique em <strong>+ Nova Lane</strong>, informe nome e cor e salve. Você pode configurar tempo na etapa, próxima etapa e mensagem automática.</li><li>Arraste cada card para a coluna correspondente ao andamento do atendimento.</li></ol><div class="note">A coluna padrão “Em aberto” reúne tickets ainda sem etapa definida e não pode ser editada.</div><div class="next"><a href="#avaliacao"><small>Próximo manual</small>Avaliação de atendimento (NPS)</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
