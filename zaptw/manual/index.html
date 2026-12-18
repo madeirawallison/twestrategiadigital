@@ -1228,8 +1228,55 @@ footer a{color:#fff}
 
 <section class="doc" id="d-kanban" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>CRM / Kanban</h1><p>Organize atendimentos e negociações em etapas visuais.</p><ol><li>Abra <strong>Kanban → + Adicionar colunas → Lanes</strong>.</li><li>Clique em <strong>+ Nova Lane</strong>, informe nome e cor e salve. Você pode configurar tempo na etapa, próxima etapa e mensagem automática.</li><li>Arraste cada card para a coluna correspondente ao andamento do atendimento.</li></ol><div class="note">A coluna padrão “Em aberto” reúne tickets ainda sem etapa definida e não pode ser editada.</div><div class="next"><a href="#avaliacao"><small>Próximo manual</small>Avaliação de atendimento (NPS)</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
-<section class="doc" id="d-avaliacao" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>Avaliação de atendimento (NPS)</h1><p>Envie uma pesquisa ao encerrar o atendimento e acompanhe as notas recebidas.</p><h3>Preparar a pesquisa</h3><ol><li>Com um perfil administrativo, abra <strong>Configurações</strong> e habilite a opção <strong>Avaliações</strong>.</li><li>Abra <strong>Conexões</strong>, edite a conexão e vá à aba <strong>Avaliação (NPS)</strong>.</li><li>Escreva a mensagem que pede a nota, de 0 a 10, e a mensagem de agradecimento. Salve.</li></ol><h3>Conferir o resultado</h3><ol><li>Faça um atendimento de teste com um número da equipe e finalize.</li><li>Responda à pesquisa e confira a nota em <strong>Relatório NPS</strong>.</li></ol><div class="note">Antes de habilitar para todos, confira se a mensagem e o momento do envio fazem sentido para a sua operação.</div>
-<figure class="guide-figure"><a href="img/avaliacao-nps.png" target="_blank" rel="noopener" aria-label="Ampliar: Aba Avaliação (NPS) na edição da conexão"><img src="img/avaliacao-nps.png" alt="Aba Avaliação (NPS) na edição da conexão" loading="lazy"></a><figcaption>Aba Avaliação (NPS) na edição da conexão</figcaption></figure><div class="next"><a href="#horario"><small>Próximo manual</small>Horário de atendimento</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+<section class="doc" id="d-avaliacao" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>Avaliação de atendimento (NPS)</h1><p>Ao finalizar o atendimento, o ZapTW pode perguntar ao cliente que nota, de 0 a 10, ele dá para o atendimento. As notas viram o NPS da empresa, por fila e por atendente. Aqui, a Ana, administradora da Empresa Exemplo, liga a pesquisa e acompanha o resultado.</p>
+<h3>Como funciona</h3>
+<ol class="steps">
+<li>O atendente finaliza a conversa escolhendo enviar a despedida.</li>
+<li>O cliente recebe a pergunta da avaliação. A conversa sai da lista de atendimentos e fica aguardando a nota.</li>
+<li>O cliente responde com um número de 0 a 10. Vale o primeiro número desse intervalo na resposta: "nota 9" conta como 9.</li>
+<li>O ZapTW guarda a nota, finaliza a conversa e envia a despedida e a mensagem de agradecimento.</li>
+</ol>
+<figure class="guide-figure" style="max-width:520px"><a href="img/av-conversa.webp" target="_blank" rel="noopener" aria-label="Ampliar: O Otávio responde 10 e recebe a despedida e o agradecimento"><img src="img/av-conversa.webp" alt="O Otávio responde 10 e recebe a despedida e o agradecimento" width="900" height="859" loading="lazy"></a><figcaption>O Otávio responde 10 e recebe a despedida e o agradecimento</figcaption></figure>
+<div class="note">A pesquisa só vai quando o atendente finaliza <strong>com</strong> mensagem de despedida. Finalizar sem despedida, ou encerrar uma conversa de grupo, não envia a avaliação.</div>
+<h3>Ligar a avaliação</h3>
+<ol class="steps">
+<li>Com o perfil de administrador, abra <strong>Configurações</strong>, aba Opções, e deixe <strong>Avaliações</strong> como <strong>Habilitado</strong>.</li>
+<li>Abra <strong>Conexões</strong>, clique no lápis do número e vá à aba <strong>Avaliação (NPS)</strong>.</li>
+<li>Escreva a <strong>Mensagem de avaliação</strong>, pedindo uma nota de 0 a 10.</li>
+<li>Escreva a <strong>Mensagem de agradecimento</strong>. Use {{firstName}} para chamar o cliente pelo primeiro nome.</li>
+<li>Em <strong>Encerrar chats aguardando avaliação após x minutos</strong>, diga quanto tempo esperar pela nota.</li>
+<li>Clique em <strong>Salvar</strong>. Repita em cada número que deve enviar a pesquisa.</li>
+</ol>
+<figure class="guide-figure"><a href="img/av-conexao.webp" target="_blank" rel="noopener" aria-label="Ampliar: Aba Avaliação (NPS) na edição da conexão"><img src="img/av-conexao.webp" alt="Aba Avaliação (NPS) na edição da conexão" width="1400" height="560" loading="lazy"></a><figcaption>Aba Avaliação (NPS) na edição da conexão</figcaption></figure>
+<table class="fields">
+<tr><th>Campo</th><th>Para que serve</th></tr>
+<tr><td>Mensagem de avaliação</td><td>A pergunta que o cliente recebe. Em branco, esse número não envia pesquisa.</td></tr>
+<tr><td>Mensagem de agradecimento</td><td>Vai depois que o cliente dá a nota. Em branco, vai "Obrigado pela sua avaliação!".</td></tr>
+<tr><td>Quantidade máxima de vezes</td><td>Quantas vezes a pergunta é repetida se o cliente não responder com nota. Hoje só vale para Facebook e Instagram.</td></tr>
+<tr><td>Encerrar após x minutos</td><td>Se o cliente não der nota nesse tempo, a conversa é finalizada sem nota. Ao salvar com a pergunta preenchida e o tempo em 0, o sistema coloca 30 minutos.</td></tr>
+</table>
+<div class="warn">Escreva na pergunta para o cliente responder <strong>só com o número</strong>. Uma resposta sem número de 0 a 10 não conta como nota.</div>
+<h3>Acompanhar as notas</h3>
+<p>Em <strong>Gerência &gt; Relatórios &gt; Satisfação (NPS)</strong>, escolha o período e, se quiser, uma fila ou um atendente, e clique em <strong>Filtrar</strong>.</p>
+<figure class="guide-figure"><a href="img/av-relatorio.webp" target="_blank" rel="noopener" aria-label="Ampliar: Relatório NPS de 1º a 13 de janeiro"><img src="img/av-relatorio.webp" alt="Relatório NPS de 1º a 13 de janeiro" width="1400" height="924" loading="lazy"></a><figcaption>Relatório NPS de 1º a 13 de janeiro</figcaption></figure>
+<ul class="check">
+<li><strong>Promotores</strong>: deram 9 ou 10. <strong>Neutros</strong>: 7 ou 8. <strong>Detratores</strong>: de 0 a 6.</li>
+<li><strong>NPS Score</strong>: porcentagem de promotores menos a de detratores. Vai de -100 a 100; acima de 50 é muito bom.</li>
+<li>As tabelas mostram a nota de cada fila e de cada atendente.</li>
+</ul>
+<p>A nota geral também aparece no <a href="#dashboard">Dashboard</a>, na aba NPS.</p>
+<div class="example"><strong>Exemplo:</strong> no relatório de janeiro da Empresa Exemplo:
+<ul class="check">
+<li>O NPS geral é 71, com 107 avaliações.</li>
+<li>O Suporte tem 59, o mais baixo. Dos 7 detratores da empresa, 3 foram atendidos pelo Diego.</li>
+<li>A Ana abre o relatório de Atendimentos filtrado pelo Diego para ler essas conversas e combinar melhorias com ele.</li>
+</ul></div>
+<h3>Dúvidas comuns</h3>
+<details><summary>Os campos da aba Avaliação (NPS) não funcionam</summary><p>Confira se Avaliações está Habilitado em Configurações, aba Opções. Só o administrador altera conexões.</p></details>
+<details><summary>Finalizei e o cliente não recebeu a pesquisa</summary><p>Veja se você finalizou com despedida, se a conversa não é de grupo e se a conexão tem a mensagem de avaliação preenchida.</p></details>
+<details><summary>Finalizei e a conversa sumiu da lista</summary><p>É normal: enquanto aguarda a nota, a conversa fica fora da lista. Depois da nota, ou passado o tempo de espera, ela aparece em Resolvidos.</p></details>
+<details><summary>O relatório está vazio</summary><p>Ninguém avaliou no período escolhido. Amplie as datas ou confira se a avaliação está ligada.</p></details>
+<div class="next"><a href="#horario"><small>Próximo manual</small>Horário de atendimento</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
 <section class="doc" id="d-horario" hidden><p class="crumb"><a href="#inicio">Manual</a> / Administração</p><h1>Horário de atendimento</h1><p>Configure o expediente e a resposta que o cliente receberá quando escrever fora dele.</p><ol><li>Entre com um perfil administrativo e abra <strong>Horário de Atendimento</strong>, no grupo <strong>Administração</strong> do menu.</li><li>Na aba <strong>Horários</strong>, ligue o <strong>Controle de horário</strong> e escolha se ele vale <strong>por empresa</strong>, <strong>por conexão</strong> ou <strong>por fila</strong>.</li><li>Para cada dia, marque <strong>Aberto</strong> (24 horas), <strong>Fechado</strong> ou <strong>Horário</strong>. Em <strong>Horário</strong>, use os intervalos A e B para separar manhã e tarde.</li><li>Escreva a <strong>Mensagem de ausência</strong>, com a previsão de retorno, e salve.</li><li>Na aba <strong>Feriados</strong>, cadastre as datas em que a empresa fecha ou atende em horário reduzido.</li><li>Teste com um número da equipe dentro e fora do expediente.</li></ol>
 <figure class="guide-figure"><a href="img/horario-semana.png" target="_blank" rel="noopener" aria-label="Ampliar: Horários por dia da semana"><img src="img/horario-semana.png" alt="Horários por dia da semana" loading="lazy"></a><figcaption>Horários por dia da semana</figcaption></figure><figure class="guide-figure"><a href="img/horario-feriados.png" target="_blank" rel="noopener" aria-label="Ampliar: Cadastro de feriado e mensagem de ausência"><img src="img/horario-feriados.png" alt="Cadastro de feriado e mensagem de ausência" loading="lazy"></a><figcaption>Cadastro de feriado e mensagem de ausência</figcaption></figure><div class="next"><a href="#boas-vindas"><small>Próximo manual</small>Mensagem de boas-vindas</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
