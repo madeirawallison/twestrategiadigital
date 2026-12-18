@@ -186,6 +186,7 @@ footer a{color:#fff}
 <a href="#agendamento">Agendamento de mensagens</a>
 <h2>Gestão da equipe</h2>
 <a href="#usuarios">Usuários, perfis e permissões</a>
+<a href="#ferias">Férias do colaborador e férias coletivas</a>
 <a href="#kanban">CRM / Kanban</a>
 <a href="#avaliacao">Avaliação de atendimento (NPS)</a>
 <h2>Administração</h2>
@@ -205,7 +206,7 @@ footer a{color:#fff}
 <div class="roles">
 <div class="role"><h2>Sou atendente</h2><p>Converso com os clientes no dia a dia.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#mensagens">Mensagens: texto, áudio e arquivos</a></li><li><a href="#respostas-rapidas">Respostas rápidas</a></li><li><a href="#transferir">Transferir, devolver e iniciar conversa</a></li><li><a href="#contatos">Contatos e tags</a></li><li><a href="#tarefas">Tarefas</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#agendamento">Agendamento de mensagens</a></li></ol></div>
 <div class="role"><h2>Sou supervisor</h2><p>Acompanho a equipe e os resultados.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#mensagens">Mensagens: texto, áudio e arquivos</a></li><li><a href="#respostas-rapidas">Respostas rápidas</a></li><li><a href="#transferir">Transferir, devolver e iniciar conversa</a></li><li><a href="#contatos">Contatos e tags</a></li><li><a href="#tarefas">Tarefas</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#kanban">CRM / Kanban</a></li><li><a href="#avaliacao">Avaliação de atendimento (NPS)</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
-<div class="role"><h2>Sou administrador</h2><p>Configuro o sistema da empresa.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#usuarios">Usuários, perfis e permissões</a></li><li><a href="#horario">Horário de atendimento</a></li><li><a href="#boas-vindas">Mensagem de boas-vindas</a></li><li><a href="#grupos">Habilitar grupos</a></li><li><a href="#api-oficial">API Oficial do WhatsApp (Meta)</a></li><li><a href="#atendimento-ia">Atendimento com inteligência artificial</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
+<div class="role"><h2>Sou administrador</h2><p>Configuro o sistema da empresa.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#usuarios">Usuários, perfis e permissões</a></li><li><a href="#ferias">Férias do colaborador e férias coletivas</a></li><li><a href="#horario">Horário de atendimento</a></li><li><a href="#boas-vindas">Mensagem de boas-vindas</a></li><li><a href="#grupos">Habilitar grupos</a></li><li><a href="#api-oficial">API Oficial do WhatsApp (Meta)</a></li><li><a href="#atendimento-ia">Atendimento com inteligência artificial</a></li><li><a href="#campanhas">Campanhas</a></li></ol></div>
 </div>
 </section>
 
@@ -986,6 +987,70 @@ footer a{color:#fff}
 <details><summary>O link de criar senha não funciona</summary><p>Ele vale 72 horas e só uma vez. Gere outro pelo botão de copiar link ou de enviar boas-vindas.</p></details>
 <details><summary>O atendente não vê uma conversa que deveria ver</summary><p>Confira se a fila da conversa está marcada em <strong>Filas</strong> no cadastro dele. Para conversas sem fila, ligue <strong>Tickets sem fila</strong>.</p></details>
 <details><summary>Excluí um usuário. O que acontece com as conversas dele?</summary><p>Os atendimentos abertos voltam para a fila, para outra pessoa aceitar. Se a pessoa só vai ficar um tempo fora, use as férias em vez de excluir.</p></details>
+<div class="next"><a href="#ferias"><small>Próximo manual</small>Férias do colaborador e férias coletivas</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-ferias" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>Férias do colaborador e férias coletivas</h1><p>O ZapTW avisa o cliente quando alguém da equipe está de férias e segura as conversas quando a empresa inteira para. Assim ninguém fica sem resposta e nada se perde. Aqui, a Ana, administradora da Empresa Exemplo, configura as férias do Diego e as férias coletivas de fim de ano.</p>
+<div class="note">Só o administrador configura férias. Elas funcionam nas conexões de WhatsApp por QR Code. Nas conexões da API Oficial, as férias ainda não funcionam.</div>
+<h3>Férias de uma pessoa</h3>
+<p>Quando o cliente escreve numa conversa que está em atendimento com alguém de férias, ele recebe um aviso automático. A conversa continua com essa pessoa.</p>
+<ol class="steps">
+<li>Em <strong>Usuários</strong>, clique em editar na pessoa.</li>
+<li>Na aba <strong>Geral</strong>, em <strong>Férias</strong>, preencha o início e o fim.</li>
+<li>Escreva a <strong>mensagem de férias para o cliente</strong>.</li>
+<li>Clique em <strong>Salvar</strong>.</li>
+</ol>
+<figure class="guide-figure" style="max-width:620px"><a href="img/fe-usuario.webp" target="_blank" rel="noopener" aria-label="Ampliar: Férias do Diego, de 11 a 22 de janeiro"><img src="img/fe-usuario.webp" alt="Férias do Diego, de 11 a 22 de janeiro" width="1000" height="320" loading="lazy"></a><figcaption>Férias do Diego, de 11 a 22 de janeiro</figcaption></figure>
+<table class="fields">
+<tr><th>Escreva</th><th>O cliente vê</th></tr>
+<tr><td>{nome}</td><td>O primeiro nome do cliente.</td></tr>
+<tr><td>{atendente}</td><td>O primeiro nome de quem está de férias.</td></tr>
+<tr><td>{retorno}</td><td>O dia seguinte ao fim das férias, quando a pessoa volta.</td></tr>
+</table>
+<ul class="check">
+<li>O aviso vai <strong>uma vez por conversa</strong> durante as férias, não a cada mensagem.</li>
+<li>Vale só para as conversas que estão <strong>em atendimento com essa pessoa</strong>. Clientes novos seguem para a fila como sempre.</li>
+<li>A conversa não muda de dono. Se o assunto não pode esperar, transfira para um colega.</li>
+</ul>
+<p>Para vários de uma vez, marque as pessoas na lista de Usuários e use <strong>Editar selecionados &gt; Alterar férias</strong>.</p>
+<h3>Férias coletivas</h3>
+<p>Nas férias coletivas, a conexão inteira para. Quem escreve recebe um aviso e a conversa fica guardada, sem robô e sem ser encerrada, até a empresa voltar.</p>
+<ol class="steps">
+<li>Em <strong>Conexões</strong>, clique em editar no número.</li>
+<li>Abra a aba <strong>Mensagens</strong>.</li>
+<li>Escreva a <strong>Mensagem de férias coletivas</strong> e preencha a <strong>Data inicial</strong> e a <strong>Data final</strong>.</li>
+<li>Clique em <strong>Salvar</strong>.</li>
+</ol>
+<figure class="guide-figure"><a href="img/fe-conexao.webp" target="_blank" rel="noopener" aria-label="Ampliar: Férias coletivas da Empresa Exemplo, de 24/12 a 03/01"><img src="img/fe-conexao.webp" alt="Férias coletivas da Empresa Exemplo, de 24/12 a 03/01" width="1400" height="685" loading="lazy"></a><figcaption>Férias coletivas da Empresa Exemplo, de 24/12 a 03/01</figcaption></figure>
+<p>Na mensagem, use <strong>{nome}</strong> para o nome do cliente e <strong>{retorno}</strong> para o dia da volta.</p>
+<table class="fields">
+<tr><th>Durante as férias coletivas</th><th>O que acontece</th></tr>
+<tr><td>Cliente novo ou conversa parada</td><td>Recebe o aviso e a conversa fica <strong>retida</strong>: o robô não responde e ninguém precisa encerrar.</td></tr>
+<tr><td>Conversa em atendimento com alguém</td><td>Recebe o aviso e continua com essa pessoa, que pode responder se estiver trabalhando.</td></tr>
+<tr><td>Cliente que escreve várias vezes</td><td>Recebe o aviso uma vez só no período.</td></tr>
+</table>
+<h3>Na volta: liberar as conversas retidas</h3>
+<div class="side"><div>
+<p>Depois da data final, as conversas retidas esperam a empresa liberar. Na lista de <strong>Conexões</strong>, clique no ícone de guarda-sol do número.</p>
+<ul class="check">
+<li>A lista mostra os retidos por ordem de chegada, com a última mensagem de cada cliente.</li>
+<li><strong>Liberar próximos</strong> manda os mais antigos para o atendimento normal. O robô responde cada cliente como se ele tivesse acabado de escrever, com alguns segundos entre um e outro.</li>
+<li>O <strong>limite por dia</strong> evita uma enxurrada na volta. O padrão é 20, e você pode usar de 1 a 200.</li>
+<li>Quem já foi atendido ou escreveu de novo depois das férias sai da lista sozinho.</li>
+</ul>
+</div><figure class="guide-figure" style="max-width:320px"><a href="img/fe-retidos.webp" target="_blank" rel="noopener" aria-label="Ampliar: Seis conversas retidas nas férias coletivas"><img src="img/fe-retidos.webp" alt="Seis conversas retidas nas férias coletivas" width="900" height="923" loading="lazy"></a><figcaption>Seis conversas retidas nas férias coletivas</figcaption></figure></div>
+<div class="example"><strong>Exemplo:</strong> a Empresa Exemplo fecha de 24/12 a 03/01.
+<ul class="check">
+<li>A Ana preenche a mensagem e as datas na conexão <em>Atendimento</em>.</li>
+<li>A Larissa escreve no dia 26 e recebe: "Olá, Larissa! A Empresa Exemplo está em férias coletivas e volta em 04/01/2027…".</li>
+<li>No dia 4, a Ana abre o guarda-sol, vê 6 retidos e clica em <strong>Liberar próximos 6</strong>. O robô começa pela Larissa.</li>
+<li>O Diego sai de férias de 11 a 22/01. O cliente que estava com ele recebe o aviso, e a Carla transfere o que é urgente.</li>
+</ul></div>
+<h3>Dúvidas comuns</h3>
+<details><summary>O cliente recebeu o aviso, mas a conversa continua parada</summary><p>Nas férias coletivas é assim mesmo: a conversa fica retida até alguém liberar no guarda-sol. Nas férias de uma pessoa, a conversa continua com ela. Transfira se precisar.</p></details>
+<details><summary>O botão de liberar diz "Limite de hoje atingido"</summary><p>Já foram liberadas as conversas do dia. Aumente o limite por dia e clique em Salvar limite, ou libere o resto amanhã.</p></details>
+<details><summary>Posso responder um cliente retido antes de liberar?</summary><p>Sim. Abra a conversa e atenda normalmente. Ela sai da lista de retidos e não recebe o robô depois.</p></details>
+<details><summary>Configurei e nenhum aviso foi enviado</summary><p>Confira se a mensagem está preenchida, se hoje está entre as datas e se a conexão é de WhatsApp por QR Code. Na API Oficial, as férias ainda não funcionam.</p></details>
+<details><summary>Como encerro as férias antes da data?</summary><p>Mude a data final para ontem, ou apague a mensagem de férias, e salve.</p></details>
 <div class="next"><a href="#kanban"><small>Próximo manual</small>CRM / Kanban</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
 <section class="doc" id="d-kanban" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>CRM / Kanban</h1><p>Organize atendimentos e negociações em etapas visuais.</p><ol><li>Abra <strong>Kanban → + Adicionar colunas → Lanes</strong>.</li><li>Clique em <strong>+ Nova Lane</strong>, informe nome e cor e salve. Você pode configurar tempo na etapa, próxima etapa e mensagem automática.</li><li>Arraste cada card para a coluna correspondente ao andamento do atendimento.</li></ol><div class="note">A coluna padrão “Em aberto” reúne tickets ainda sem etapa definida e não pode ser editada.</div><div class="next"><a href="#avaliacao"><small>Próximo manual</small>Avaliação de atendimento (NPS)</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
