@@ -1905,7 +1905,75 @@ footer a{color:#fff}
 <details><summary>Ele entende áudio e imagem?</summary><p>A leitura de imagens enviadas pelo cliente funciona com OpenAI e Gemini. Para responder em áudio, escolha uma voz no modo avançado; isso só funciona com o modelo GPT-4.1 mini.</p></details>
 <div class="next"><a href="#campanhas"><small>Próximo manual</small>Campanhas</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
-<section class="doc" id="d-campanhas" hidden><p class="crumb"><a href="#inicio">Manual</a> / Automação e marketing</p><h1>Campanhas</h1><p>Organize envios para uma lista de contatos ou para contatos identificados por uma tag.</p><h3>Preparar os destinatários</h3><ol><li>Abra <strong>Campanhas → Lista de contatos</strong> e crie uma lista.</li><li>Importe contatos por planilha ou selecione contatos já cadastrados. Você também pode usar uma tag como público.</li></ol><h3>Programar o envio</h3><ol><li>Em <strong>Campanhas → Configurações</strong>, defina os intervalos entre mensagens e salve.</li><li>Abra <strong>Campanhas → Listagem → Nova Campanha</strong>.</li><li>Defina nome, lista ou tag, conexão WhatsApp e data de início. Ajuste usuário, fila e status do atendimento conforme sua operação.</li><li>Escreva a mensagem e revise os destinatários antes de salvar.</li></ol><div class="note">As campanhas dependem de uma conexão WhatsApp ativa. Confira o público e o conteúdo antes de programar o envio.</div><figure class="guide-figure"><a href="img/campanhas-lista.png" target="_blank" rel="noopener" aria-label="Ampliar: Lista de contatos e ações de importação"><img src="img/campanhas-lista.png" alt="Lista de contatos e ações de importação" loading="lazy"></a><figcaption>Lista de contatos e ações de importação</figcaption></figure><figure class="guide-figure"><a href="img/campanhas-intervalos.png" target="_blank" rel="noopener" aria-label="Ampliar: Configuração de intervalos de campanha"><img src="img/campanhas-intervalos.png" alt="Configuração de intervalos de campanha" loading="lazy"></a><figcaption>Configuração de intervalos de campanha</figcaption></figure><figure class="guide-figure"><a href="img/campanhas-formulario.png" target="_blank" rel="noopener" aria-label="Ampliar: Formulário de criação da campanha"><img src="img/campanhas-formulario.png" alt="Formulário de criação da campanha" loading="lazy"></a><figcaption>Formulário de criação da campanha</figcaption></figure><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+<section class="doc" id="d-campanhas" hidden><p class="crumb"><a href="#inicio">Manual</a> / Automação e marketing</p><h1>Campanhas</h1><p>Uma <strong>campanha</strong> manda a mesma mensagem para muitos contatos de uma vez, pelo WhatsApp da empresa: avisos, promoções, lembretes de revisão. Aqui, a Ana avisa os clientes da Empresa Exemplo sobre o feriado e lembra quem instalou o ar-condicionado há um ano de fazer a revisão.</p>
+<div class="warn">Mande campanha só para quem é cliente ou pediu para receber. Envios em massa para quem não conhece a empresa geram denúncias, e o WhatsApp pode bloquear o número. O ZapTW envia, mas não controla a reputação da linha.</div>
+<p>Este manual trata das campanhas pela conexão comum, a aba <strong>API não oficial</strong>. Para enviar pela API Oficial do WhatsApp, com modelos aprovados pela Meta, use a aba <strong>API oficial</strong>.</p>
+<h3>O caminho em três passos</h3>
+<ol class="steps">
+<li><strong>Configure o ritmo de envio</strong> uma vez, em Campanhas &gt; Configurações.</li>
+<li><strong>Monte a lista de contatos</strong>, em Campanhas &gt; Lista de contatos. Se preferir, use uma tag no lugar da lista.</li>
+<li><strong>Crie a campanha</strong>, em Campanhas &gt; Listagem, com o público, a data e as mensagens.</li>
+</ol>
+<h3>1. Ritmo de envio</h3>
+<p>Mensagens disparadas todas juntas parecem robô e aumentam o risco de bloqueio. Por isso, o ZapTW espera um tempo entre uma mensagem e outra. Abra <strong>Campanhas &gt; Configurações</strong>, ajuste e clique em <strong>Salvar</strong>.</p>
+<figure class="guide-figure"><a href="img/cp-config.webp" target="_blank" rel="noopener" aria-label="Ampliar: A Empresa Exemplo envia as 20 primeiras a cada 30 segundos, as demais a cada 2 minutos, e só em horário comercial"><img src="img/cp-config.webp" alt="A Empresa Exemplo envia as 20 primeiras a cada 30 segundos, as demais a cada 2 minutos, e só em horário comercial" width="1200" height="490" loading="lazy"></a><figcaption>A Empresa Exemplo envia as 20 primeiras a cada 30 segundos, as demais a cada 2 minutos, e só em horário comercial</figcaption></figure>
+<table class="fields">
+<tr><th>Campo</th><th>Para que serve</th></tr>
+<tr><td>Intervalo Randômico de Disparo</td><td>Tempo entre uma mensagem e a próxima. Máximo de 5 minutos.</td></tr>
+<tr><td>Intervalo maior após</td><td>Depois de quantas mensagens o ZapTW passa a usar o intervalo maior.</td></tr>
+<tr><td>Intervalo de disparo maior</td><td>Tempo entre as mensagens a partir daí, até o fim da campanha. Máximo de 5 minutos.</td></tr>
+<tr><td>Restringir envio ao horário comercial</td><td>Envia só entre o início e o fim escolhidos. O que sobrar fica para o próximo horário permitido.</td></tr>
+<tr><td>Enviar aos sábados / domingos</td><td>Se desligado, o envio pula esses dias.</td></tr>
+</table>
+<div class="note">Faça a conta antes: com as 20 primeiras a cada 30 segundos e as demais a cada 2 minutos, uma lista de 180 contatos leva cerca de 5 horas e meia. Para listas grandes, comece cedo ou diminua o intervalo maior.</div>
+<h3>2. Lista de contatos</h3>
+<p>Em <strong>Campanhas &gt; Lista de contatos</strong>, clique em <strong>Nova lista</strong> e dê um nome. Os ícones da linha, da esquerda para a direita, são:</p>
+<figure class="guide-figure"><a href="img/cp-listas.webp" target="_blank" rel="noopener" aria-label="Ampliar: As três listas da Empresa Exemplo"><img src="img/cp-listas.webp" alt="As três listas da Empresa Exemplo" width="1200" height="281" loading="lazy"></a><figcaption>As três listas da Empresa Exemplo</figcaption></figure>
+<ul class="check">
+<li><strong>Baixar planilha exemplo:</strong> o modelo para preencher com as colunas <strong>nome</strong>, <strong>numero</strong> e <strong>email</strong>. O número vai com DDI e DDD, como 5531999990000.</li>
+<li><strong>Importar contatos do sistema:</strong> escolhe contatos que já estão em <a href="#contatos">Contatos</a>, com busca e seleção de todos os filtrados.</li>
+<li><strong>Ver contatos:</strong> abre a lista. Lá, <strong>Importar</strong> carrega a planilha e <strong>Novo</strong> inclui um contato à mão.</li>
+<li><strong>Editar</strong> e <strong>Excluir</strong> a lista.</li>
+</ul>
+<figure class="guide-figure"><a href="img/cp-contatos.webp" target="_blank" rel="noopener" aria-label="Ampliar: Os contatos da lista Clientes 2026; cada número é conferido no WhatsApp"><img src="img/cp-contatos.webp" alt="Os contatos da lista Clientes 2026; cada número é conferido no WhatsApp" width="1200" height="601" loading="lazy"></a><figcaption>Os contatos da lista Clientes 2026; cada número é conferido no WhatsApp</figcaption></figure>
+<p>Ao importar, o ZapTW confere se cada número tem WhatsApp. Só os contatos <strong>Válido</strong> recebem a campanha.</p>
+<h3>3. Criar a campanha</h3>
+<p>Em <strong>Campanhas &gt; Listagem</strong>, clique em <strong>Nova campanha</strong> e preencha:</p>
+<ol class="steps">
+<li><strong>Dados gerais:</strong> nome, destino e público (uma <strong>Lista de contato</strong> ou uma <strong>Tag</strong>), a <strong>Conexão</strong> que vai enviar e o <strong>Agendamento</strong>, que é o dia e a hora de começar.</li>
+<li><strong>Distribuição e atendimento:</strong> o atendente, a fila e o status em que a conversa fica se o cliente responder. Com <strong>Pendente</strong>, a resposta aparece em Aguardando, na fila escolhida.</li>
+<li><strong>Mensagens:</strong> escreva a Msg. 1 e, se quiser, até mais quatro versões. Cada contato recebe uma delas, sorteada. Variar o texto ajuda a não parecer envio automático.</li>
+<li><strong>Anexar arquivo:</strong> até 3 arquivos de até 16 MB. A mensagem vai como legenda do primeiro anexo.</li>
+<li>Clique em <strong>Adicionar</strong>. A campanha fica <strong>Programada</strong> e começa sozinha na data marcada.</li>
+</ol>
+<figure class="guide-figure" style="max-width:620px"><a href="img/cp-campanha.webp" target="_blank" rel="noopener" aria-label="Ampliar: O aviso de feriado: lista Revisão anual, 19/01 às 8h30, respostas para a Carla no Comercial"><img src="img/cp-campanha.webp" alt="O aviso de feriado: lista Revisão anual, 19/01 às 8h30, respostas para a Carla no Comercial" width="1000" height="974" loading="lazy"></a><figcaption>O aviso de feriado: lista Revisão anual, 19/01 às 8h30, respostas para a Carla no Comercial</figcaption></figure>
+<p>Para personalizar, clique numa variável e ela entra no texto. As mais usadas são <code>{{firstName}}</code> (primeiro nome), <code>{{name}}</code> (nome completo) e <code>{{date}}</code> (data de hoje). Também funciona <code>{nome}</code>.</p>
+<div class="note">Em conexões WhatsApp comuns, o destino também pode ser <strong>Grupos</strong>: a mensagem vai direto para os grupos escolhidos, sem abrir atendimento. Veja <a href="#grupos">Grupos do WhatsApp</a>.</div>
+<h3>Acompanhar as campanhas</h3>
+<figure class="guide-figure"><a href="img/cp-lista.webp" target="_blank" rel="noopener" aria-label="Ampliar: As campanhas da Empresa Exemplo, cada uma num status"><img src="img/cp-lista.webp" alt="As campanhas da Empresa Exemplo, cada uma num status" width="1200" height="523" loading="lazy"></a><figcaption>As campanhas da Empresa Exemplo, cada uma num status</figcaption></figure>
+<table class="fields">
+<tr><th>Status</th><th>O que significa</th></tr>
+<tr><td>Inativa</td><td>Salva sem data de envio.</td></tr>
+<tr><td>Programada</td><td>Vai começar na data marcada. Ainda dá para editar até 1 hora antes.</td></tr>
+<tr><td>Em andamento</td><td>Enviando agora.</td></tr>
+<tr><td>Finalizada</td><td>Terminou de enviar.</td></tr>
+<tr><td>Cancelada</td><td>Foi parada. Pode ser reiniciada de onde parou.</td></tr>
+</table>
+<p>Os ícones da linha <strong>param</strong> ou <strong>reiniciam</strong> a campanha, abrem o <strong>relatório</strong>, <strong>editam</strong> e <strong>excluem</strong>. Na campanha finalizada, o primeiro ícone <strong>duplica</strong>, para repetir o envio com outra data.</p>
+<h3>Relatório</h3>
+<p>O relatório mostra quantos contatos são válidos, quantos receberam e quantos ficaram sem receber. Em <strong>Baixar não enviados</strong>, você baixa os que faltaram para mandar numa nova campanha.</p>
+<figure class="guide-figure"><a href="img/cp-relatorio.webp" target="_blank" rel="noopener" aria-label="Ampliar: 171 de 176 clientes receberam a lembrança da revisão"><img src="img/cp-relatorio.webp" alt="171 de 176 clientes receberam a lembrança da revisão" width="1200" height="352" loading="lazy"></a><figcaption>171 de 176 clientes receberam a lembrança da revisão</figcaption></figure>
+<div class="example"><p><strong>Exemplo:</strong> a Ana quer lembrar os clientes da revisão anual.</p>
+<ul class="check">
+<li>Importa a planilha dos clientes de 2026 na lista <strong>Clientes 2026</strong>.</li>
+<li>Cria a campanha para segunda às 9h, com duas versões do texto, a resposta indo para o Comercial como Pendente.</li>
+<li>Às 14h34 a campanha está finalizada: 171 clientes receberam. Quem responde SIM cai em Aguardando, e o Bruno agenda a visita.</li>
+</ul></div>
+<h3>Dúvidas comuns</h3>
+<details><summary>A campanha não começou na hora</summary><p>Confira se a conexão está conectada e se o horário marcado está dentro do horário comercial definido em Configurações. Fora dele, o envio espera o próximo horário permitido.</p></details>
+<details><summary>Alguns contatos não receberam</summary><p>Números sem WhatsApp ficam de fora. Se a conexão caiu durante o envio, baixe os não enviados no relatório e crie uma nova campanha com eles.</p></details>
+<details><summary>Posso mudar uma campanha que já começou?</summary><p>Não. Pare a campanha, ajuste e reinicie, ou duplique e crie uma nova.</p></details>
+<p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
 </main>
 </div>
