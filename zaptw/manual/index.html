@@ -650,7 +650,7 @@ footer a{color:#fff}
 <li>Depois, usou <strong>/catalogo</strong> para mandar o PDF do catálogo em um clique.</li>
 </ul></div>
 <h3>Dúvidas comuns</h3>
-<details><summary>Criei uma resposta e ela não aparece na conversa</summary><p>A lista é carregada quando a conversa abre. Saia e entre de novo na conversa, ou atualize a página.</p></details>
+<details><summary>Criei uma resposta e ela não aparece na conversa</summary><p>A lista é recarregada quando você digita <strong>/</strong>. Confira se a resposta está com a visão ativa, ou se foi você quem a criou.</p></details>
 <details><summary>O colega não encontra a minha resposta</summary><p>Ela está com a visão inativa. Edite a resposta e mude <strong>Permitir visão</strong> para <em>Ativo</em>.</p></details>
 <details><summary>O nome do cliente não apareceu</summary><p>O contato está sem nome no cadastro. Confira em Contatos e complete o nome.</p></details>
 <details><summary>Dá para ter mais de um arquivo na mesma resposta?</summary><p>Não. Crie uma resposta para cada arquivo, como <em>/catalogo</em> e <em>/tabela</em>.</p></details>
@@ -809,7 +809,7 @@ footer a{color:#fff}
 <li>Escolha a <strong>Prioridade</strong> e, se quiser, deixe um <strong>Comentário</strong>.</li>
 <li>Clique em <strong>Adicionar</strong>. A tarefa entra em <em>Aguardando Início</em>.</li>
 </ol>
-</div><figure class="guide-figure" style="max-width:460px"><a href="img/tf-nova.webp" target="_blank" rel="noopener" aria-label="Ampliar: A Ana cria uma tarefa para o Bruno"><img src="img/tf-nova.webp" alt="A Ana cria uma tarefa para o Bruno" width="1208" height="952" loading="lazy"></a><figcaption>A Ana cria uma tarefa para o Bruno</figcaption></figure></div>
+</div><figure class="guide-figure" style="max-width:460px"><a href="img/tf-nova.webp" target="_blank" rel="noopener" aria-label="Ampliar: A Ana cria uma tarefa para o Bruno"><img src="img/tf-nova.webp" alt="A Ana cria uma tarefa para o Bruno" width="1208" height="950" loading="lazy"></a><figcaption>A Ana cria uma tarefa para o Bruno</figcaption></figure></div>
 <div class="note">Só administradores escolhem o responsável. Atendentes e supervisores criam tarefas para si mesmos.</div>
 <h3>Andar com a tarefa pelo quadro</h3>
 <div class="side"><div>
@@ -941,17 +941,17 @@ footer a{color:#fff}
 <tr><th>Campo</th><th>Exemplo</th></tr>
 <tr><td>Intervalo e Valor do Intervalo</td><td>Meses e 1 = todo mês. Semanas e 2 = a cada 15 dias.</td></tr>
 <tr><td>Enviar quantas vezes</td><td>12 = um ano de avisos mensais.</td></tr>
-<tr><td>Dias não úteis</td><td>Se a repetição cair num sábado ou domingo: enviar assim mesmo, um dia útil antes (sexta) ou um dia útil depois (segunda). Feriados não entram na conta.</td></tr>
+<tr><td>Dias não úteis</td><td>Se a repetição cair num sábado ou domingo: enviar assim mesmo, um dia útil antes ou um dia útil depois. Os feriados cadastrados em <a href="#horario">Horário de atendimento</a>, da empresa e da conexão, também contam como dia não útil.</td></tr>
 </table>
 <p>As próximas repetições já aparecem no calendário, marcadas com "(Rec.)" no celular.</p>
 <h3>Cancelar, editar e reenviar</h3>
 <ul class="check">
 <li>Clique no agendamento para abrir e <strong>editar</strong>.</li>
 <li>Para parar um envio pendente sem apagar o registro, use o ícone de <strong>cancelar</strong> no calendário.</li>
-<li>Quando dá <strong>Erro de envio</strong>, o motivo aparece no topo da janela. Corrija o problema, marque uma nova data no futuro e salve: o agendamento volta para pendente.</li>
+<li>Quando dá <strong>Erro de envio</strong>, o motivo aparece no topo da janela. Corrija o problema, por exemplo reconectando o número, e clique em <strong>Tentar de novo agora</strong>: o envio é remarcado para daqui a 1 minuto. Se preferir outro horário, marque a nova data e salve.</li>
 </ul>
-<figure class="guide-figure" style="max-width:560px"><a href="img/ag-erro.webp" target="_blank" rel="noopener" aria-label="Ampliar: O aviso ao Rafael não saiu porque a conexão estava desconectada"><img src="img/ag-erro.webp" alt="O aviso ao Rafael não saiu porque a conexão estava desconectada" width="900" height="460" loading="lazy"></a><figcaption>O aviso ao Rafael não saiu porque a conexão estava desconectada</figcaption></figure>
-<div class="warn">O envio depende da conexão estar conectada na hora marcada. Se ela cair, o agendamento fica com erro e não é reenviado sozinho.</div>
+<figure class="guide-figure" style="max-width:560px"><a href="img/ag-erro.webp" target="_blank" rel="noopener" aria-label="Ampliar: O aviso ao Rafael não saiu porque a conexão estava desconectada"><img src="img/ag-erro.webp" alt="O aviso ao Rafael não saiu porque a conexão estava desconectada" width="900" height="500" loading="lazy"></a><figcaption>O aviso ao Rafael não saiu porque a conexão estava desconectada</figcaption></figure>
+<div class="warn">O envio depende da conexão estar conectada na hora marcada. Se ela cair, o agendamento fica com erro e não é reenviado sozinho: use Tentar de novo agora depois de reconectar.</div>
 <h3>Pela API Oficial</h3>
 <p>Se a conexão escolhida é da API Oficial, a janela pede um <strong>modelo aprovado</strong>. Sem modelo, a mensagem só sai se o contato escreveu para a empresa nas últimas 24 horas; caso contrário, o agendamento fica com erro. Veja <a href="#api-oficial">API Oficial do WhatsApp</a>.</p>
 <div class="example"><p><strong>Exemplo:</strong> o que a Ana deixou agendado em janeiro.</p>
@@ -961,7 +961,7 @@ footer a{color:#fff}
 <li><strong>Carlos:</strong> aviso de vencimento todo dia 19, com o boleto anexado, 12 vezes, um dia útil depois se cair no fim de semana.</li>
 </ul></div>
 <h3>Dúvidas comuns</h3>
-<details><summary>O agendamento não foi enviado</summary><p>Abra o agendamento: se estiver com erro, o motivo aparece no topo. O mais comum é a conexão desconectada no horário. Reconecte, marque nova data e salve.</p></details>
+<details><summary>O agendamento não foi enviado</summary><p>Abra o agendamento: se estiver com erro, o motivo aparece no topo. O mais comum é a conexão desconectada no horário. Reconecte e clique em Tentar de novo agora.</p></details>
 <details><summary>Um atendente vê os agendamentos dos colegas?</summary><p>Atendentes veem os próprios. Supervisores e administradores podem ver os da equipe toda, em Agenda de.</p></details>
 <details><summary>Qual a diferença para uma campanha?</summary><p>O agendamento é para um contato ou grupo. Para mandar a mesma mensagem para muitos contatos, use <a href="#campanhas">Campanhas</a>.</p></details>
 <div class="next"><a href="#usuarios"><small>Próximo manual</small>Usuários, perfis e permissões</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
@@ -1054,7 +1054,7 @@ footer a{color:#fff}
 <div class="next"><a href="#ferias"><small>Próximo manual</small>Férias do colaborador e férias coletivas</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
 <section class="doc" id="d-ferias" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>Férias do colaborador e férias coletivas</h1><p>O ZapTW avisa o cliente quando alguém da equipe está de férias e segura as conversas quando a empresa inteira para. Assim ninguém fica sem resposta e nada se perde. Aqui, a Ana, administradora da Empresa Exemplo, configura as férias do Diego e as férias coletivas de fim de ano.</p>
-<div class="note">Só o administrador configura férias. Elas funcionam nas conexões de WhatsApp por QR Code. Nas conexões da API Oficial, as férias ainda não funcionam.</div>
+<div class="note">Só o administrador configura férias. Elas funcionam nas conexões de WhatsApp por QR Code e nas da API Oficial.</div>
 <h3>Férias de uma pessoa</h3>
 <p>Quando o cliente escreve numa conversa que está em atendimento com alguém de férias, ele recebe um aviso automático. A conversa continua com essa pessoa.</p>
 <ol class="steps">
@@ -1113,7 +1113,7 @@ footer a{color:#fff}
 <details><summary>O cliente recebeu o aviso, mas a conversa continua parada</summary><p>Nas férias coletivas é assim mesmo: a conversa fica retida até alguém liberar no guarda-sol. Nas férias de uma pessoa, a conversa continua com ela. Transfira se precisar.</p></details>
 <details><summary>O botão de liberar diz "Limite de hoje atingido"</summary><p>Já foram liberadas as conversas do dia. Aumente o limite por dia e clique em Salvar limite, ou libere o resto amanhã.</p></details>
 <details><summary>Posso responder um cliente retido antes de liberar?</summary><p>Sim. Abra a conversa e atenda normalmente. Ela sai da lista de retidos e não recebe o robô depois.</p></details>
-<details><summary>Configurei e nenhum aviso foi enviado</summary><p>Confira se a mensagem está preenchida, se hoje está entre as datas e se a conexão é de WhatsApp por QR Code. Na API Oficial, as férias ainda não funcionam.</p></details>
+<details><summary>Configurei e nenhum aviso foi enviado</summary><p>Confira se a mensagem está preenchida, e se hoje está entre as datas. Na API Oficial, o aviso é uma mensagem comum: ele só sai se o cliente escreveu nas últimas 24 horas, o que acontece quando é ele quem puxa a conversa.</p></details>
 <details><summary>Como encerro as férias antes da data?</summary><p>Mude a data final para ontem, ou apague a mensagem de férias, e salve.</p></details>
 <div class="next"><a href="#filas"><small>Próximo manual</small>Filas e setores</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
@@ -1184,7 +1184,7 @@ footer a{color:#fff}
 <tr><td>Em atendimento</td><td>Conversas abertas com algum atendente agora.</td></tr>
 <tr><td>Aguardando</td><td>Conversas na fila que ninguém aceitou ainda.</td></tr>
 <tr><td>Finalizados</td><td>Conversas encerradas no período.</td></tr>
-<tr><td>Satisfação</td><td>A nota NPS do período (veja a aba NPS).</td></tr>
+<tr><td>Satisfação</td><td>A nota NPS do período, de -100 a 100 (veja a aba NPS).</td></tr>
 <tr><td>Espera média</td><td>Quanto tempo, em média, o cliente esperou até ser atendido.</td></tr>
 <tr><td>Resolução</td><td>Quantos por cento das conversas do período foram finalizadas.</td></tr>
 <tr><td>Tickets ativos</td><td>Conversas abertas ou aguardando neste momento.</td></tr>
@@ -1361,10 +1361,10 @@ footer a{color:#fff}
 <tr><th>Campo</th><th>Para que serve</th></tr>
 <tr><td>Mensagem de avaliação</td><td>A pergunta que o cliente recebe. Em branco, esse número não envia pesquisa.</td></tr>
 <tr><td>Mensagem de agradecimento</td><td>Vai depois que o cliente dá a nota. Em branco, vai "Obrigado pela sua avaliação!".</td></tr>
-<tr><td>Quantidade máxima de vezes</td><td>Quantas vezes a pergunta é repetida se o cliente não responder com nota. Hoje só vale para Facebook e Instagram.</td></tr>
+<tr><td>Quantidade máxima de vezes</td><td>Só aparece nas conexões do Facebook e do Instagram: quantas vezes a pergunta é repetida se o cliente não responder com nota.</td></tr>
 <tr><td>Encerrar após x minutos</td><td>Se o cliente não der nota nesse tempo, a conversa é finalizada sem nota. Ao salvar com a pergunta preenchida e o tempo em 0, o sistema coloca 30 minutos.</td></tr>
 </table>
-<div class="warn">Escreva na pergunta para o cliente responder <strong>só com o número</strong>. Uma resposta sem número de 0 a 10 não conta como nota.</div>
+<div class="warn">Escreva na pergunta para o cliente responder <strong>só com o número</strong>. Uma resposta sem número de 0 a 10 não conta como nota: no WhatsApp, a conversa volta para <strong>Aguardando</strong>, na mesma fila, para a equipe ler o que o cliente escreveu.</div>
 <h3>Acompanhar as notas</h3>
 <p>Em <strong>Gerência &gt; Relatórios &gt; Satisfação (NPS)</strong>, escolha o período e, se quiser, uma fila ou um atendente, e clique em <strong>Filtrar</strong>.</p>
 <figure class="guide-figure"><a href="img/av-relatorio.webp" target="_blank" rel="noopener" aria-label="Ampliar: Relatório NPS de 1º a 13 de janeiro"><img src="img/av-relatorio.webp" alt="Relatório NPS de 1º a 13 de janeiro" width="1400" height="924" loading="lazy"></a><figcaption>Relatório NPS de 1º a 13 de janeiro</figcaption></figure>
@@ -1383,7 +1383,7 @@ footer a{color:#fff}
 <h3>Dúvidas comuns</h3>
 <details><summary>Os campos da aba Avaliação (NPS) não funcionam</summary><p>Confira se Avaliações está Habilitado em Configurações, aba Opções. Só o administrador altera conexões.</p></details>
 <details><summary>Finalizei e o cliente não recebeu a pesquisa</summary><p>Veja se você finalizou com despedida, se a conversa não é de grupo e se a conexão tem a mensagem de avaliação preenchida.</p></details>
-<details><summary>Finalizei e a conversa sumiu da lista</summary><p>É normal: enquanto aguarda a nota, a conversa fica fora da lista. Depois da nota, ou passado o tempo de espera, ela aparece em Resolvidos.</p></details>
+<details><summary>Finalizei e a conversa sumiu da lista</summary><p>É normal: enquanto aguarda a nota, a conversa fica fora da lista. Depois da nota, ou passado o tempo de espera, ela aparece em Resolvidos. Se o cliente responder outra coisa, sem nota, ela volta para Aguardando.</p></details>
 <details><summary>O relatório está vazio</summary><p>Ninguém avaliou no período escolhido. Amplie as datas ou confira se a avaliação está ligada.</p></details>
 <div class="next"><a href="#conexoes"><small>Próximo manual</small>Conectar, reconectar e migrar o WhatsApp</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
@@ -1481,6 +1481,7 @@ footer a{color:#fff}
 <figure class="guide-figure" style="max-width:640px"><a href="img/ao-custos.webp" target="_blank" rel="noopener" aria-label="Ampliar: Custos da conexão Avisos de 1º a 13 de janeiro"><img src="img/ao-custos.webp" alt="Custos da conexão Avisos de 1º a 13 de janeiro" width="1100" height="1004" loading="lazy"></a><figcaption>Custos da conexão Avisos de 1º a 13 de janeiro</figcaption></figure>
 <ul class="check">
 <li>O custo é calculado com os preços preenchidos em <strong>Preço por categoria</strong>. Confira a tabela atual da Meta, ajuste e clique em <strong>Salvar preços</strong>.</li>
+<li>As respostas dentro das 24 horas (mensagens de serviço) são gratuitas e sem limite. A Meta cobra as mensagens de modelo, por categoria.</li>
 <li>O valor é uma estimativa. O que vale é a cobrança da Meta, no Gerenciador do WhatsApp.</li>
 <li>Para ver mensagem por mensagem, por modelo e por atendente, o administrador usa <strong>Gerência &gt; Relatórios &gt; Consumo API Oficial</strong>.</li>
 </ul>
@@ -1740,19 +1741,18 @@ footer a{color:#fff}
 <tr><td>Enviar saudação ao aceitar o ticket</td><td>Quando um atendente aceita a conversa, o cliente recebe a mensagem escrita abaixo, por exemplo com o nome de quem vai atender.</td></tr>
 <tr><td>Escolher atendente aleatório</td><td>Distribui as conversas novas entre os atendentes, sem esperar alguém aceitar.</td></tr>
 <tr><td>Enviar mensagem transferência de setor/atendente</td><td>Avisa o cliente quando a conversa é transferida. Escreva ${queue.name} onde deve aparecer o nome da fila de destino.</td></tr>
-<tr><td>Tipo do Bot</td><td>Como o menu de filas aparece para o cliente. Hoje só há o tipo Texto, com as opções numeradas.</td></tr>
 <tr><td>Informar que não aceita ligação no WhatsApp</td><td>Quem ligar para o número recebe a mensagem escrita abaixo.</td></tr>
 </table>
 <h3>Regras do atendimento e LGPD</h3>
 <figure class="guide-figure" style="max-width:860px"><a href="img/cf-opcoes.webp" target="_blank" rel="noopener" aria-label="Ampliar: Demais opções, com a LGPD ligada"><img src="img/cf-opcoes.webp" alt="Demais opções, com a LGPD ligada" width="1200" height="963" loading="lazy"></a><figcaption>Demais opções, com a LGPD ligada</figcaption></figure>
 <table class="fields">
 <tr><th>Opção</th><th>O que faz</th></tr>
-<tr><td>Permite atendente escolher ENVIAR Assinatura</td><td>Mostra ao atendente a opção de enviar ou não o nome dele no começo das mensagens.</td></tr>
+<tr><td>Permite o atendente escolher enviar a assinatura</td><td>Mostra ao atendente a opção de enviar ou não o nome dele no começo das mensagens.</td></tr>
 <tr><td>Enviar mensagem com a posição da fila</td><td>Informa ao cliente em que posição ele está esperando.</td></tr>
 <tr><td>Enviar mensagem de despedida no Aguardando</td><td>Envia a mensagem de conclusão também quando se finaliza uma conversa que ainda estava em Aguardando.</td></tr>
 <tr><td>Aceita receber áudio de todos os contatos</td><td>Desligado, os áudios só são aceitos dos contatos liberados no cadastro do contato; os outros recebem a mensagem de que a empresa não aceita áudio.</td></tr>
 <tr><td>Habilitar tratamento LGPD</td><td>Antes do atendimento, o cliente recebe a mensagem de boas-vindas da LGPD com o link da política de privacidade. Dá para pedir consentimento sempre, esconder mensagens apagadas pelo contato e esconder o número do cliente dos atendentes.</td></tr>
-<tr><td>Tag obrigatória para fechar ticket</td><td>O atendente só consegue finalizar depois de colocar uma tag na conversa.</td></tr>
+<tr><td>Tag obrigatória para fechar o atendimento</td><td>O atendente só consegue finalizar depois de colocar uma tag na conversa.</td></tr>
 <tr><td>Fechar ticket ao transferir para outra fila</td><td>Ao transferir, a conversa atual é finalizada e outra é aberta na fila de destino.</td></tr>
 <tr><td>Mostrar notificação para tickets pendentes</td><td>Avisa a equipe quando há conversas esperando em Aguardando.</td></tr>
 </table>
@@ -1812,13 +1812,13 @@ footer a{color:#fff}
 <h3>Colocar o fluxo na conexão</h3>
 <p>O fluxo só passa a atender depois de ligado a uma conexão. São dois passos, feitos uma vez:</p>
 <ol class="steps">
-<li>No menu <strong>Integrações</strong>, crie uma integração do tipo <strong>Flowbuilder</strong>. Depois, em <a href="#conexoes">Conexões</a>, edite o número e, na aba <strong>Integrações</strong>, escolha essa integração. Sem ela, a conexão não chama nenhum fluxo.</li>
-<li>Na mesma janela, na aba <strong>Fluxo Padrão</strong>, escolha o fluxo em <strong>Fluxo de boas vindas</strong> e clique em <strong>Salvar</strong>.</li>
+<li>No menu <strong>Integrações</strong>, crie uma integração do tipo <strong>Flowbuilder</strong>. Depois, em <a href="#conexoes">Conexões</a>, edite o número e, na aba <strong>Integrações</strong>, escolha essa integração. Sem ela, a conexão não chama nenhum fluxo, e a aba Fluxo Padrão mostra um aviso.</li>
+<li>Na mesma janela, na aba <strong>Fluxo Padrão</strong>, escolha o fluxo em <strong>Fluxo de boas-vindas</strong> e clique em <strong>Salvar</strong>.</li>
 </ol>
 <figure class="guide-figure"><a href="img/fl-conexao.webp" target="_blank" rel="noopener" aria-label="Ampliar: O "Atendimento inicial" como fluxo de boas-vindas da conexão"><img src="img/fl-conexao.webp" alt="O "Atendimento inicial" como fluxo de boas-vindas da conexão" width="1400" height="465" loading="lazy"></a><figcaption>O "Atendimento inicial" como fluxo de boas-vindas da conexão</figcaption></figure>
 <table class="fields">
 <tr><th>Campo</th><th>Quando o fluxo começa</th></tr>
-<tr><td>Fluxo de boas vindas</td><td>Quando chega uma conversa nova, que ainda não está em fila nem com atendente.</td></tr>
+<tr><td>Fluxo de boas-vindas</td><td>Quando chega uma conversa nova, que ainda não está em fila nem com atendente.</td></tr>
 <tr><td>Fluxo de resposta padrão</td><td>Quando um cliente que já foi atendido volta a escrever, mais de 6 horas depois, com a conversa anterior fechada.</td></tr>
 <tr><td>Fluxo por palavra chave</td><td>Na aba de mesmo nome do Flowbuilder: quando o cliente escreve exatamente a frase escolhida, como "quero orçamento". Maiúsculas, acentos e pontuação no fim não atrapalham.</td></tr>
 </table>
@@ -1905,7 +1905,7 @@ footer a{color:#fff}
 <tr><th>Situação</th><th>O que significa</th></tr>
 <tr><td>Pronto</td><td>Tem chave de acesso e fila de transferência.</td></tr>
 <tr><td>Falta a chave de acesso / Sem fila</td><td>Falta preencher isso para ele funcionar.</td></tr>
-<tr><td>Em 1 conexão(ões) / Sem conexão vinculada</td><td>Em quantos números de WhatsApp ele está atendendo.</td></tr>
+<tr><td>Em 1 conexão / Em 2 conexões / Sem conexão vinculada</td><td>Em quantos números de WhatsApp ele está atendendo.</td></tr>
 <tr><td>Itens de conhecimento</td><td>Quantos conteúdos da base de conhecimento ele consulta.</td></tr>
 </table>
 <p>Os ícones da linha <strong>testam</strong>, <strong>editam</strong> e <strong>excluem</strong> o assistente.</p>
@@ -2041,8 +2041,8 @@ footer a{color:#fff}
 <ol class="steps">
 <li><strong>Dados da campanha:</strong> nome, data e hora em <strong>Programar envio</strong> e o público. Em <strong>Enviar para</strong>, escolha uma <strong>Lista de contatos</strong> ou <strong>Tag(s) da agenda</strong>. Com tags, entram os contatos que têm qualquer uma delas, e o ZapTW mostra quantos são.</li>
 <li><strong>Fila do atendimento:</strong> quando o cliente responde, a conversa aparece como pendente nesta fila, já com a mensagem enviada.</li>
-<li><strong>Template oficial:</strong> em <strong>Enviar por</strong>, a conexão oficial. Escolha a categoria e o modelo. Só aparecem os modelos aprovados; se um modelo novo não aparece, clique em <strong>Sincronizar templates</strong>.</li>
-<li><strong>Configurar template:</strong> preencha cada variável do modelo. Para personalizar, use <code>{{firstName}}</code>, <code>{{name}}</code>, <code>{{number}}</code> ou <code>{{email}}</code>. Se o modelo tem imagem, vídeo ou documento no topo, selecione o arquivo.</li>
+<li><strong>Modelo oficial:</strong> em <strong>Enviar por</strong>, a conexão oficial. Escolha a categoria e o modelo. Só aparecem os modelos aprovados; se um modelo novo não aparece, clique em <strong>Sincronizar modelos</strong>.</li>
+<li><strong>Configurar modelo:</strong> preencha cada variável do modelo, as do cabeçalho e as do texto. Para personalizar, use <code>{{firstName}}</code>, <code>{{name}}</code>, <code>{{number}}</code> ou <code>{{email}}</code>. Se o modelo tem imagem, vídeo ou documento no topo, selecione o arquivo.</li>
 <li>Confira a <strong>Pré-visualização</strong> e clique em <strong>Salvar campanha</strong>. Ela fica <strong>Programada</strong> e começa sozinha na data marcada.</li>
 </ol>
 <figure class="guide-figure" style="max-width:620px"><a href="img/co-campanha.webp" target="_blank" rel="noopener" aria-label="Ampliar: A limpeza de verão: modelo de marketing com imagem, o primeiro nome do cliente e a data da promoção"><img src="img/co-campanha.webp" alt="A limpeza de verão: modelo de marketing com imagem, o primeiro nome do cliente e a data da promoção" width="1000" height="932" loading="lazy"></a><figcaption>A limpeza de verão: modelo de marketing com imagem, o primeiro nome do cliente e a data da promoção</figcaption></figure>
@@ -2069,12 +2069,12 @@ footer a{color:#fff}
 <li>Programa para 20/01 às 9h, com respostas na fila Comercial. Quem responde QUERO aparece em Aguardando para o Bruno agendar.</li>
 </ul></div>
 <h3>Dúvidas comuns</h3>
-<details><summary>O modelo que criei não aparece</summary><p>Ele precisa estar aprovado pela Meta. Depois da aprovação, clique em Sincronizar templates na janela da campanha.</p></details>
+<details><summary>O modelo que criei não aparece</summary><p>Ele precisa estar aprovado pela Meta. Depois da aprovação, clique em Sincronizar modelos na janela da campanha.</p></details>
 <details><summary>Posso escrever um texto livre?</summary><p>Não. Pela API Oficial, a primeira mensagem para quem não falou com a empresa nas últimas 24 horas precisa ser um modelo aprovado. O texto livre fica para a conversa depois que o cliente responde.</p></details>
 <details><summary>Quanto custa?</summary><p>A Meta cobra por mensagem de modelo, com valor por categoria. Acompanhe no painel de custos da conexão, explicado em <a href="#api-oficial">API Oficial do WhatsApp</a>.</p></details>
 <div class="next"><a href="#aniversarios"><small>Próximo manual</small>Aniversários</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
-<section class="doc" id="d-aniversarios" hidden><p class="crumb"><a href="#inicio">Manual</a> / Automação e marketing</p><h1>Aniversários</h1><p>O ZapTW pode mandar sozinho uma mensagem de parabéns aos clientes no dia do aniversário, sempre no mesmo horário. Ele também cumprimenta quem da equipe faz aniversário quando a pessoa entra no sistema. Aqui, a Ana configura os aniversários da Empresa Exemplo.</p>
+<section class="doc" id="d-aniversarios" hidden><p class="crumb"><a href="#inicio">Manual</a> / Automação e marketing</p><h1>Aniversários</h1><p>O ZapTW pode mandar sozinho uma mensagem de parabéns aos clientes no dia do aniversário, sempre no mesmo horário. Os parabéns podem levar uma imagem, como um cartão. Ele também avisa a equipe sobre quem faz aniversário no dia. Aqui, a Ana configura os aniversários da Empresa Exemplo.</p>
 <h3>Antes de tudo: a data de nascimento</h3>
 <p>Só recebe parabéns quem tem a <strong>Data de nascimento</strong> cadastrada.</p>
 <ul class="check">
@@ -2086,29 +2086,31 @@ footer a{color:#fff}
 <li>No menu, clique em <strong>Config. Aniversário</strong>.</li>
 <li>Em <strong>Preferências</strong>, ligue <strong>Envio automático para contatos</strong> para mandar os parabéns aos clientes. Ligue <strong>Avisos de aniversário de usuários</strong> para cumprimentar a equipe.</li>
 <li>Escreva a <strong>Mensagem para contatos</strong>. Use <strong>{nome}</strong> onde quer o nome do cliente.</li>
+<li>Se quiser, clique em <strong>Anexar imagem (opcional)</strong> e escolha um cartão de aniversário em JPG, PNG ou WEBP. A imagem é salva na hora; a mensagem acima vai como legenda.</li>
 <li>Escolha o <strong>Horário do envio</strong>, o <strong>Intervalo entre envios</strong> e a <strong>Conexão WhatsApp</strong> que vai mandar.</li>
 <li>Clique em <strong>Salvar configurações</strong>.</li>
 </ol>
-<figure class="guide-figure"><a href="img/an-config.webp" target="_blank" rel="noopener" aria-label="Ampliar: A configuração da Empresa Exemplo: parabéns às 9h, com 30 segundos entre um envio e outro"><img src="img/an-config.webp" alt="A configuração da Empresa Exemplo: parabéns às 9h, com 30 segundos entre um envio e outro" width="1200" height="727" loading="lazy"></a><figcaption>A configuração da Empresa Exemplo: parabéns às 9h, com 30 segundos entre um envio e outro</figcaption></figure>
+<figure class="guide-figure"><a href="img/an-config.webp" target="_blank" rel="noopener" aria-label="Ampliar: A configuração da Empresa Exemplo: parabéns às 9h, com cartão de aniversário e 30 segundos entre um envio e outro"><img src="img/an-config.webp" alt="A configuração da Empresa Exemplo: parabéns às 9h, com cartão de aniversário e 30 segundos entre um envio e outro" width="1200" height="793" loading="lazy"></a><figcaption>A configuração da Empresa Exemplo: parabéns às 9h, com cartão de aniversário e 30 segundos entre um envio e outro</figcaption></figure>
 <table class="fields">
 <tr><th>Campo</th><th>Para que serve</th></tr>
 <tr><td>Mensagem para contatos</td><td>O texto dos parabéns. Se ficar em branco, vai "🎉 Parabéns, {nome}! Feliz aniversário!".</td></tr>
+<tr><td>Imagem</td><td>Opcional. Vai junto com a mensagem, que vira a legenda. Use <strong>Trocar imagem</strong> para pôr outra e <strong>Remover</strong> para voltar a mandar só o texto.</td></tr>
 <tr><td>Horário do envio</td><td>Hora em que os parabéns do dia saem, no horário de Brasília.</td></tr>
 <tr><td>Intervalo entre envios</td><td>Segundos de espera entre um aniversariante e o próximo. 0 manda tudo de uma vez. Com muitos aniversariantes no mesmo dia, um intervalo de 20 a 60 segundos é mais seguro para o número.</td></tr>
 <tr><td>Conexão WhatsApp</td><td>O número que envia. Se ela estiver desconectada na hora, o ZapTW usa a conexão padrão da empresa.</td></tr>
 </table>
-<div class="note">Cada cliente recebe os parabéns uma vez só no dia, mesmo que a configuração seja salva de novo. A mensagem enviada fica registrada na conversa do contato, então a equipe vê se ele responder.</div>
+<div class="note">Os parabéns vão só para contatos de WhatsApp, pela conexão comum ou pela API Oficial. Contatos do Instagram, do Facebook e grupos ficam de fora. Cada cliente recebe os parabéns uma vez só no dia, mesmo que a configuração seja salva de novo. A mensagem enviada fica registrada na conversa do contato, então a equipe vê se ele responder.</div>
 <h3>Quem faz aniversário no mês</h3>
 <p>Para planejar uma ação, como um cupom de aniversário, abra <strong>Gerência &gt; Relatórios</strong> e clique em <strong>Aniversariantes</strong>. Escolha o <strong>Mês</strong> e, se quiser, o <strong>Canal</strong>, e clique em <strong>Gerar</strong>. Dá para imprimir ou baixar em Excel.</p>
 <figure class="guide-figure"><a href="img/an-relatorio.webp" target="_blank" rel="noopener" aria-label="Ampliar: Os seis aniversariantes de janeiro, com a idade que completam e as tags de cada um"><img src="img/an-relatorio.webp" alt="Os seis aniversariantes de janeiro, com a idade que completam e as tags de cada um" width="1200" height="569" loading="lazy"></a><figcaption>Os seis aniversariantes de janeiro, com a idade que completam e as tags de cada um</figcaption></figure>
 <p>Mais relatórios em <a href="#relatorios">Relatórios e relatórios agendados</a>.</p>
 <h3>Aniversário da equipe</h3>
-<p>Com os avisos de usuários ligados, quem faz aniversário vê esta mensagem na primeira vez que entra no sistema no dia.</p>
+<p>Com os avisos de usuários ligados, quem faz aniversário vê esta mensagem na primeira vez que entra no sistema no dia. Os colegas também ficam sabendo: uma vez por dia, aparece para eles a janela <strong>Aniversário na equipe</strong>, com o nome de quem faz aniversário.</p>
 <figure class="guide-figure" style="max-width:480px"><a href="img/an-equipe.webp" target="_blank" rel="noopener" aria-label="Ampliar: No dia 13, a Ana é recebida com os parabéns ao entrar"><img src="img/an-equipe.webp" alt="No dia 13, a Ana é recebida com os parabéns ao entrar" width="640" height="220" loading="lazy"></a><figcaption>No dia 13, a Ana é recebida com os parabéns ao entrar</figcaption></figure>
-<div class="example"><p><strong>Exemplo:</strong> a Ana deixou os parabéns às 9h, com 30 segundos de intervalo. No dia 13 de janeiro, a Paula recebe a mensagem às 9h00 e, logo depois, o próximo aniversariante do dia. Se a Paula responder agradecendo, a conversa aparece para a equipe como qualquer outra.</p></div>
+<div class="example"><p><strong>Exemplo:</strong> a Ana deixou os parabéns às 9h, com 30 segundos de intervalo e um cartão com a logo da empresa. No dia 13 de janeiro, a Paula recebe o cartão, com a mensagem de legenda, às 9h00 e, logo depois, o próximo aniversariante do dia. Se a Paula responder agradecendo, a conversa aparece para a equipe como qualquer outra.</p></div>
 <h3>Dúvidas comuns</h3>
 <details><summary>Um cliente não recebeu os parabéns</summary><p>Confira se ele tem a data de nascimento cadastrada, se o contato está ativo e se a conexão estava conectada no horário. Se nenhuma conexão estiver conectada, o envio não acontece.</p></details>
-<details><summary>Posso mandar uma imagem junto?</summary><p>O envio automático manda só o texto. Para um cartão com imagem, use um <a href="#agendamento">agendamento</a> para o cliente, com o arquivo anexado.</p></details>
+<details><summary>Posso mandar uma imagem junto?</summary><p>Sim. Em Config. Aniversário, clique em Anexar imagem (opcional). Vale JPG, PNG ou WEBP; a mensagem vai como legenda da imagem. Todos os aniversariantes recebem a mesma imagem.</p></details>
 <details><summary>Quem pode mudar essa configuração?</summary><p>Quem tem acesso ao menu Config. Aniversário, normalmente o administrador.</p></details>
 <div class="next"><a href="#vendas"><small>Próximo manual</small>Integrações com plataformas de venda</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
@@ -2142,8 +2144,8 @@ footer a{color:#fff}
 <p>Em cada evento ligado, você escolhe:</p>
 <ul class="check">
 <li><strong>Aplicar etiquetas</strong> no contato.</li>
-<li>A <strong>Ação</strong>: nenhuma, enviar mensagem ou iniciar um fluxo do <a href="#flowbuilder">Flowbuilder</a>. Em conexão da API Oficial, também enviar um modelo aprovado.</li>
-<li><strong>Abrir ticket na fila</strong>, para a conversa cair no atendimento de uma fila.</li>
+<li>A <strong>Ação</strong>: nenhuma, enviar mensagem ou iniciar um fluxo do <a href="#flowbuilder">Flowbuilder</a>. Em conexão da API Oficial, também enviar um modelo aprovado, inclusive com imagem, vídeo ou documento no cabeçalho.</li>
+<li><strong>Abrir atendimento na fila</strong>, para a conversa cair no atendimento de uma fila.</li>
 <li><strong>Aguardar antes de executar</strong>, em minutos, até 7 dias.</li>
 </ul>
 <figure class="guide-figure" style="max-width:620px"><a href="img/vd-regras.webp" target="_blank" rel="noopener" aria-label="Ampliar: Compra aprovada: etiqueta Novo cliente, mensagem de boas-vindas e atendimento na fila Suporte"><img src="img/vd-regras.webp" alt="Compra aprovada: etiqueta Novo cliente, mensagem de boas-vindas e atendimento na fila Suporte" width="960" height="936" loading="lazy"></a><figcaption>Compra aprovada: etiqueta Novo cliente, mensagem de boas-vindas e atendimento na fila Suporte</figcaption></figure>
@@ -2157,15 +2159,15 @@ footer a{color:#fff}
 <tr><th>Situação</th><th>O que significa</th></tr>
 <tr><td>Agendado</td><td>Esperando o tempo da regra para agir.</td></tr>
 <tr><td>Executado</td><td>Feito. A linha diz o quê: etiquetas, mensagem, atendimento ou fluxo.</td></tr>
-<tr><td>Ignorado</td><td>Nada foi feito, com o motivo: sem telefone, regra desligada, cliente já comprou, conexão desconectada.</td></tr>
+<tr><td>Ignorado</td><td>Nada foi feito, com o motivo: sem telefone, integração ou regra desligada, cliente já comprou, conexão desconectada.</td></tr>
 <tr><td>Erro</td><td>Falha inesperada. Se repetir, fale com o suporte.</td></tr>
 </table>
 <div class="example"><p><strong>Exemplo:</strong> o Lucas abandonou o carrinho às 10h42. A regra espera 60 minutos. Se até 11h42 ele não comprar, recebe a mensagem com o link do checkout e ganha a etiqueta Orçamento. Se comprar antes, a mensagem é cancelada e ele recebe as boas-vindas da compra aprovada.</p></div>
 <h3>Dúvidas comuns</h3>
 <details><summary>Os eventos não aparecem</summary><p>Confira se a URL do webhook foi colada na plataforma, se os eventos estão marcados lá e se o Hottok ou o token estão certos aqui.</p></details>
 <details><summary>O evento ficou como Ignorado</summary><p>Leia o motivo na linha. Os mais comuns: a compra veio sem telefone, a regra do evento está desligada ou a conexão estava desconectada.</p></details>
-<details><summary>Posso usar a API Oficial?</summary><p>Sim. Para quem não falou com a empresa nas últimas 24 horas, escolha a ação de modelo aprovado. Modelos com imagem ou variáveis no cabeçalho ainda não são aceitos aqui. Veja <a href="#api-oficial">API Oficial do WhatsApp</a>.</p></details>
-<details><summary>Para pausar tudo sem apagar</summary><p>Desligue a chave <strong>Ativa</strong> na lista. Enquanto ela estiver desligada, as vendas que chegarem são descartadas: não aparecem em Eventos recebidos e não geram ação depois.</p></details>
+<details><summary>Posso usar a API Oficial?</summary><p>Sim. Para quem não falou com a empresa nas últimas 24 horas, escolha a ação de modelo aprovado. Se o modelo tem imagem, vídeo ou documento no cabeçalho, clique em <strong>Escolher imagem do cabeçalho</strong> (ou vídeo, ou documento) na própria regra e envie o arquivo. Se o cabeçalho tem variáveis, preencha os campos <strong>Variável do cabeçalho</strong>; os do corpo do modelo se chamam <strong>Variável do texto</strong>. Veja <a href="#api-oficial">API Oficial do WhatsApp</a>.</p></details>
+<details><summary>Para pausar tudo sem apagar</summary><p>Desligue a chave <strong>Ativa</strong> na lista. Enquanto ela estiver desligada, as vendas que chegarem aparecem em Eventos recebidos como <em>Ignorado: Integração desligada</em> e não geram ação, nem depois de ligar de novo.</p></details>
 <p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
 </main>
