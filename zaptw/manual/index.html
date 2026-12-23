@@ -781,23 +781,25 @@ footer a{color:#fff}
 <details><summary>Qual é a diferença entre tags e as colunas do Kanban?</summary><p>As tags organizam os clientes. As colunas do Kanban mostram em que etapa está cada atendimento. Veja <a href="#kanban">CRM / Kanban</a>.</p></details>
 <div class="next"><a href="#tarefas"><small>Próximo manual</small>Tarefas</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
-<section class="doc" id="d-tarefas" hidden><p class="crumb"><a href="#inicio">Manual</a> / Dia a dia</p><h1>Tarefas</h1><p>Uma lista de pendências da equipe em forma de quadro: retornar uma ligação, enviar um contrato, montar uma proposta. Cada tarefa tem responsável, prazo, prioridade e, se precisar, arquivos anexados, e anda pelas colunas até ficar completa. Aqui, a Ana organiza as tarefas da Empresa Exemplo.</p>
+<section class="doc" id="d-tarefas" hidden><p class="crumb"><a href="#inicio">Manual</a> / Dia a dia</p><h1>Tarefas</h1><p>O que a equipe tem a fazer, em forma de quadro: retornar uma ligação, enviar um contrato, emitir a guia do mês. Cada tarefa tem responsável, prazo e prioridade. Pode ter também participantes, arquivos anexados e repetição automática. Aqui, a Ana organiza as tarefas da Empresa Exemplo.</p>
 <h3>O quadro de tarefas</h3>
-<p>No menu, clique em <strong>Tarefas</strong>. Quando alguém passa uma tarefa para você, aparece um ponto ao lado de Tarefas no menu.</p>
-<figure class="guide-figure"><a href="img/tf-quadro.webp" target="_blank" rel="noopener" aria-label="Ampliar: Quadro de tarefas visto pela administradora, com todas as tarefas da equipe"><img src="img/tf-quadro.webp" alt="Quadro de tarefas visto pela administradora, com todas as tarefas da equipe" width="1600" height="1041" loading="lazy"></a><figcaption>Quadro de tarefas visto pela administradora, com todas as tarefas da equipe</figcaption></figure>
+<p>No menu, clique em <strong>Tarefas</strong>. Quando alguém passa uma tarefa para você, ou inclui você como participante, aparece um ponto ao lado de Tarefas no menu.</p>
+<figure class="guide-figure"><a href="img/tf-quadro.webp" target="_blank" rel="noopener" aria-label="Ampliar: Quadro de tarefas visto pela administradora, com todas as tarefas da equipe"><img src="img/tf-quadro.webp" alt="Quadro de tarefas visto pela administradora, com todas as tarefas da equipe" width="1600" height="1033" loading="lazy"></a><figcaption>Quadro de tarefas visto pela administradora, com todas as tarefas da equipe</figcaption></figure>
 <ol class="legend two">
 <li><strong>Adicionar:</strong> cria uma tarefa nova.</li>
-<li><strong>Localizar:</strong> procura no nome, na descrição e nos comentários.</li>
-<li><strong>Filtro:</strong> <em>Minhas tarefas</em> ou <em>Todas tarefas</em>. Só supervisores e administradores veem as tarefas da equipe.</li>
+<li><strong>Recorrentes:</strong> lista as tarefas que se repetem.</li>
+<li><strong>Localizar:</strong> procura no nome, na descrição, nos comentários e nas pessoas da tarefa.</li>
+<li><strong>Filtro:</strong> <em>Minhas tarefas</em> traz as que são suas e as em que você participa. Só supervisores e administradores têm <em>Todas tarefas</em>.</li>
 <li><strong>Usuário:</strong> mostra só as tarefas de uma pessoa.</li>
 <li><strong>Prioridade:</strong> mostra só Baixa, Média, Alta ou Urgente.</li>
 <li><strong>Data:</strong> Hoje, Esta semana, Este mês ou Atrasadas.</li>
-<li><strong>Colunas:</strong> Recusadas, Aguardando Início, Em Andamento e Completa. O número mostra quantas tarefas há em cada uma.</li>
-<li><strong>Atrasada:</strong> o prazo passou e a tarefa ainda não foi completada. O prazo fica em vermelho.</li>
-<li><strong>Prioridade da tarefa:</strong> a cor ajuda a ver o que é mais urgente.</li>
+<li><strong>Colunas:</strong> Recusadas, Aguardando Início, Em Andamento, Pendente e Completa. O número mostra quantas tarefas há em cada uma.</li>
+<li><strong>Atrasada:</strong> o prazo passou e a tarefa ainda não foi completada.</li>
+<li><strong>Participantes:</strong> quem ajuda na tarefa, além do responsável.</li>
+<li><strong>Motivo da pendência:</strong> o que está faltando e há quantos dias.</li>
 <li><strong>Editar, excluir, duplicar e mover para</strong> outra coluna.</li>
 </ol>
-<p>Cada cartão mostra o nome da tarefa, a descrição, o responsável, o prazo e quem criou. Se a tarefa tem arquivos, aparece também o clipe com a quantidade, como <em>2 anexos</em>.</p>
+<p>Cada cartão mostra o nome da tarefa, a descrição, o responsável, o prazo, a prioridade e quem criou. Se a tarefa tem arquivos, aparece também o clipe com a quantidade, como <em>2 anexos</em>. Se ela se repete, aparece quando, como <em>Todo dia 15</em>.</p>
 <h3>Criar uma tarefa</h3>
 <div class="side"><div>
 <ol class="steps">
@@ -805,13 +807,25 @@ footer a{color:#fff}
 <li>Em <strong>Nome</strong>, escreva o que precisa ser feito. É o único campo obrigatório.</li>
 <li>Em <strong>Descrição</strong>, os detalhes.</li>
 <li>Em <strong>Data limite</strong>, o prazo. A <strong>Hora</strong> é opcional: sem hora, o prazo vai até o fim do dia.</li>
-<li>Em <strong>Usuário responsável</strong>, quem vai fazer.</li>
+<li>Em <strong>Usuário responsável</strong>, quem vai fazer. Em <strong>Participantes</strong>, quem vai ajudar.</li>
 <li>Escolha a <strong>Prioridade</strong> e, se quiser, deixe um <strong>Comentário</strong>.</li>
+<li>Se a tarefa volta todo mês, toda semana ou todo ano, escolha em <strong>Repetir</strong>. Veja <em>Tarefas que se repetem</em>, mais abaixo.</li>
 <li>Para juntar um contrato, uma planilha ou uma foto, clique em <strong>Anexar arquivo</strong>. Os arquivos escolhidos são enviados quando você salva.</li>
 <li>Clique em <strong>Adicionar</strong>. A tarefa entra em <em>Aguardando Início</em>.</li>
 </ol>
-</div><figure class="guide-figure" style="max-width:460px"><a href="img/tf-nova.webp" target="_blank" rel="noopener" aria-label="Ampliar: A Ana cria uma tarefa para o Bruno"><img src="img/tf-nova.webp" alt="A Ana cria uma tarefa para o Bruno" width="1208" height="1079" loading="lazy"></a><figcaption>A Ana cria uma tarefa para o Bruno</figcaption></figure></div>
-<div class="note">Só administradores escolhem o responsável. Atendentes e supervisores criam tarefas para si mesmos.</div>
+</div><figure class="guide-figure" style="max-width:460px"><a href="img/tf-nova.webp" target="_blank" rel="noopener" aria-label="Ampliar: A Ana cria uma tarefa para o Bruno"><img src="img/tf-nova.webp" alt="A Ana cria uma tarefa para o Bruno" width="1208" height="1204" loading="lazy"></a><figcaption>A Ana cria uma tarefa para o Bruno</figcaption></figure></div>
+<div class="note">Só administradores escolhem o responsável. Atendentes e supervisores criam tarefas para si mesmos, mas podem incluir colegas como participantes.</div>
+<h3>Responsável e participantes</h3>
+<p>O <strong>responsável</strong> é um só: é dele a cobrança. Os <strong>participantes</strong> ajudam, e a tarefa aparece também no quadro e na Agenda deles.</p>
+<table class="fields">
+<tr><th>O que faz</th><th>Responsável</th><th>Participante</th></tr>
+<tr><td>Comentar, anexar e baixar arquivos</td><td>sim</td><td>sim</td></tr>
+<tr><td>Mover de coluna e completar</td><td>sim</td><td>sim</td></tr>
+<tr><td>Mudar nome, prazo, prioridade, participantes e repetição</td><td>sim</td><td>não</td></tr>
+<tr><td>Remover anexos</td><td>sim</td><td>só os que ele enviou</td></tr>
+<tr><td>Excluir a tarefa</td><td>sim</td><td>não</td></tr>
+</table>
+<p>Quem criou a tarefa e o administrador podem tudo o que o responsável pode.</p>
 <h3>Anexar arquivos</h3>
 <div class="side"><div>
 <p>Na janela da tarefa, a parte <strong>Anexos</strong> guarda os arquivos do trabalho: o contrato a enviar, a proposta assinada, a foto do equipamento.</p>
@@ -820,35 +834,74 @@ footer a{color:#fff}
 <li>Clique em <strong>Anexar arquivo</strong> e escolha um ou mais arquivos. Na tarefa que já existe, o envio é na hora.</li>
 <li>Cada arquivo aparece com o nome, o tamanho e quem enviou. Use a seta para <strong>baixar</strong> e o X para <strong>remover</strong>.</li>
 </ol>
-</div><figure class="guide-figure" style="max-width:460px"><a href="img/tf-anexos.webp" target="_blank" rel="noopener" aria-label="Ampliar: A tarefa do contrato com a via final em PDF e a tabela de preços"><img src="img/tf-anexos.webp" alt="A tarefa do contrato com a via final em PDF e a tabela de preços" width="1208" height="1183" loading="lazy"></a><figcaption>A tarefa do contrato com a via final em PDF e a tabela de preços</figcaption></figure></div>
+</div><figure class="guide-figure" style="max-width:460px"><a href="img/tf-anexos.webp" target="_blank" rel="noopener" aria-label="Ampliar: A tarefa do contrato com a via final em PDF e a tabela de preços"><img src="img/tf-anexos.webp" alt="A tarefa do contrato com a via final em PDF e a tabela de preços" width="1208" height="1293" loading="lazy"></a><figcaption>A tarefa do contrato com a via final em PDF e a tabela de preços</figcaption></figure></div>
 <table class="fields">
 <tr><th>Regra</th><th>Como é</th></tr>
 <tr><td>Arquivos aceitos</td><td>PDF, imagens, Word, Excel, CSV, PowerPoint, ODT/ODS, TXT, ZIP/RAR, áudio e vídeo.</td></tr>
 <tr><td>Tamanho e quantidade</td><td>Até 20 MB por arquivo e até 10 anexos por tarefa.</td></tr>
-<tr><td>Quem vê e baixa</td><td>Quem vê a tarefa no quadro: o responsável, quem criou, supervisores e administradores.</td></tr>
-<tr><td>Quem anexa e remove</td><td>Quem pode alterar a tarefa: o responsável, quem criou e o administrador.</td></tr>
+<tr><td>Quem vê e baixa</td><td>O responsável, os participantes, quem criou, supervisores e administradores.</td></tr>
+<tr><td>Quem anexa</td><td>O responsável, os participantes, quem criou e o administrador.</td></tr>
+<tr><td>Quem remove</td><td>O responsável, quem criou e o administrador. O participante remove só o que ele enviou.</td></tr>
 </table>
 <div class="note">Os anexos ficam guardados com segurança: só abrem para quem está logado no ZapTW e tem acesso à tarefa. Um link copiado não abre para outras pessoas. Ao excluir a tarefa, os arquivos dela também são apagados.</div>
 <h3>Andar com a tarefa pelo quadro</h3>
 <div class="side"><div>
-<p>Quando começar a tarefa, leve para <strong>Em Andamento</strong>. Quando terminar, para <strong>Completa</strong>. Se ela não for mais feita, para <strong>Recusadas</strong>.</p>
+<p>Quando começar a tarefa, leve para <strong>Em Andamento</strong>. Se ela parar esperando alguém, para <strong>Pendente</strong>. Quando terminar, para <strong>Completa</strong>. Se ela não for mais feita, para <strong>Recusadas</strong>.</p>
 <p>Há dois jeitos:</p>
 <ul class="check">
 <li><strong>Arrastar</strong> o cartão para a outra coluna. Dá também para arrastar para cima ou para baixo e mudar a ordem.</li>
 <li>Clicar em <strong>Mover para</strong>, o último botão do cartão, e escolher a coluna.</li>
 </ul>
-</div><figure class="guide-figure" style="max-width:400px"><a href="img/tf-mover.webp" target="_blank" rel="noopener" aria-label="Ampliar: Mover para: escolha a coluna"><img src="img/tf-mover.webp" alt="Mover para: escolha a coluna" width="808" height="610" loading="lazy"></a><figcaption>Mover para: escolha a coluna</figcaption></figure></div>
+</div><figure class="guide-figure" style="max-width:400px"><a href="img/tf-mover.webp" target="_blank" rel="noopener" aria-label="Ampliar: Mover para: escolha a coluna"><img src="img/tf-mover.webp" alt="Mover para: escolha a coluna" width="840" height="900" loading="lazy"></a><figcaption>Mover para: escolha a coluna</figcaption></figure></div>
+<h3>Tarefa pendente: o que está faltando</h3>
+<div class="side"><div>
+<p>Use a coluna <strong>Pendente</strong> quando a tarefa não anda porque depende de outra pessoa: o cliente não respondeu, a Receita não liberou, falta uma nota.</p>
+<ol class="steps">
+<li>Mova ou arraste a tarefa para <strong>Pendente</strong>.</li>
+<li>Escolha o <strong>Motivo</strong>: aguardando cliente, órgão público, nota ou documento, outro setor, ou outro motivo.</li>
+<li>Se quiser, escreva uma <strong>Observação</strong>.</li>
+<li>Em <strong>Cobrar retorno em</strong>, escolha o dia de insistir. Nesse dia, o cartão mostra <em>Cobrar retorno hoje</em>.</li>
+<li>Clique em <strong>Deixar pendente</strong>.</li>
+</ol>
+</div><figure class="guide-figure" style="max-width:400px"><a href="img/tf-pendente.webp" target="_blank" rel="noopener" aria-label="Ampliar: A Ana espera uma informação do Otávio"><img src="img/tf-pendente.webp" alt="A Ana espera uma informação do Otávio" width="936" height="822" loading="lazy"></a><figcaption>A Ana espera uma informação do Otávio</figcaption></figure></div>
+<div class="note">O prazo continua valendo: se passar, a tarefa pendente também aparece como atrasada. O destaque de cobrar retorno aparece só no quadro, sem notificação. Ao sair de Pendente, o motivo é apagado; se quiser guardar o histórico, anote nos comentários.</div>
+<h3>Tarefas que se repetem</h3>
+<div class="side"><div>
+<p>Para o que volta sempre: a guia de todo dia 15, a obrigação fiscal do dia 20, a conferência de toda segunda. O ZapTW cria a próxima tarefa sozinho.</p>
+<ol class="steps">
+<li>Na janela da tarefa, preencha a <strong>Data limite</strong>. É ela que define o dia da repetição.</li>
+<li>Em <strong>Repetir</strong>, escolha por semana, por mês ou por ano.</li>
+<li>Em <strong>A cada</strong>, deixe 1 ou aumente. Por mês, a cada 3, é trimestral.</li>
+<li>Em <strong>Criar dias antes</strong>, com quantos dias de antecedência a tarefa aparece no quadro.</li>
+<li>Em <strong>Fim de semana ou feriado</strong>, escolha manter a data, antecipar ou adiar para o dia útil.</li>
+<li>Se a repetição tem fim, preencha <strong>Termina em</strong>. Depois, salve.</li>
+</ol>
+</div><figure class="guide-figure" style="max-width:460px"><a href="img/tf-repetir.webp" target="_blank" rel="noopener" aria-label="Ampliar: A guia do ISS se repete todo dia 15"><img src="img/tf-repetir.webp" alt="A guia do ISS se repete todo dia 15" width="1208" height="1599" loading="lazy"></a><figcaption>A guia do ISS se repete todo dia 15</figcaption></figure></div>
+<ul class="check">
+<li>Nome, descrição, prioridade, hora, responsável e participantes vão para a próxima. Comentários e anexos não, porque são daquele mês.</li>
+<li>Uma não trava a outra: se a de janeiro ficar aberta, a de fevereiro é criada do mesmo jeito.</li>
+<li>Repetição no dia 31 usa o último dia nos meses mais curtos.</li>
+<li>Contam como feriado as datas cadastradas em <a href="#horario">Horário de Atendimento</a>.</li>
+</ul>
+<p>Ao <strong>editar</strong> uma tarefa que se repete, deixe marcada a opção de usar os dados também nas próximas. Desmarque para mudar só aquela. Em <strong>Próxima data</strong>, você muda o dia da repetição.</p>
+<div class="side"><div>
+<p>O botão <strong>Recorrentes</strong>, no alto do quadro, mostra todas as repetições e a próxima data de cada uma:</p>
+<ul class="check">
+<li><strong>Pausar</strong> e <strong>Retomar:</strong> o que ficou para trás durante a pausa não é criado.</li>
+<li><strong>Parar de repetir:</strong> encerra de vez. As tarefas já criadas ficam no quadro.</li>
+</ul>
+</div><figure class="guide-figure" style="max-width:460px"><a href="img/tf-recorrentes.webp" target="_blank" rel="noopener" aria-label="Ampliar: As repetições da Empresa Exemplo"><img src="img/tf-recorrentes.webp" alt="As repetições da Empresa Exemplo" width="1208" height="933" loading="lazy"></a><figcaption>As repetições da Empresa Exemplo</figcaption></figure></div>
 <h3>Editar, duplicar e excluir</h3>
 <ul>
 <li><strong>Editar</strong> abre a mesma janela do cadastro. Use os comentários para registrar o andamento.</li>
-<li><strong>Duplicar</strong> cria uma cópia na mesma coluna, com "(cópia)" no nome. Bom para tarefas que se repetem. Os anexos não vão para a cópia.</li>
-<li><strong>Excluir</strong> pede confirmação e não pode ser desfeito. Se a tarefa só não vai mais ser feita, prefira mover para <em>Recusadas</em>: o histórico fica.</li>
+<li><strong>Duplicar</strong> cria uma cópia na mesma coluna, com "(cópia)" no nome. Bom para tarefas parecidas. A cópia de uma tarefa pendente começa em <em>Aguardando Início</em>. Os participantes vão para a cópia; os anexos e a repetição, não.</li>
+<li><strong>Excluir</strong> pede confirmação e não pode ser desfeito. Se a tarefa só não vai mais ser feita, prefira mover para <em>Recusadas</em>: o histórico fica. Se a tarefa se repete, escolha entre <em>Excluir só esta</em> e <em>Excluir e parar de repetir</em>.</li>
 </ul>
 <h3>Quem vê e quem altera</h3>
 <table class="fields">
 <tr><th>Perfil</th><th>Vê</th><th>Altera</th></tr>
-<tr><td>Atendente</td><td>as tarefas em que é o responsável</td><td>as próprias tarefas</td></tr>
-<tr><td>Supervisor</td><td>as tarefas de toda a equipe</td><td>as que são dele ou que ele criou</td></tr>
+<tr><td>Atendente</td><td>as tarefas em que é responsável ou participante</td><td>as que são dele ou que ele criou; nas que participa, comenta, anexa e move</td></tr>
+<tr><td>Supervisor</td><td>as tarefas de toda a equipe</td><td>as que são dele ou que ele criou; nas que participa, comenta, anexa e move</td></tr>
 <tr><td>Administrador</td><td>as tarefas de toda a equipe</td><td>todas, e escolhe o responsável</td></tr>
 </table>
 <h3>Tarefas na Agenda</h3>
@@ -860,12 +913,23 @@ footer a{color:#fff}
 <li>passou das 17:00 e a tarefa aparece como <strong>Atrasada</strong>, em vermelho, para os dois;</li>
 <li>o Bruno baixa o PDF pela própria tarefa, envia o contrato e move a tarefa para <strong>Completa</strong>.</li>
 </ul></div>
+<div class="example"><strong>Exemplo na contabilidade:</strong> todo mês é preciso emitir a guia do ISS
+<ul class="check">
+<li>a Ana cria <em>Emitir guia do ISS</em> com prazo no dia 15, o Bruno como participante, repetindo por mês, 5 dias antes, antecipando em fim de semana;</li>
+<li>5 dias antes de cada vencimento, a tarefa aparece no quadro dos dois;</li>
+<li>falta uma nota do cliente: a Ana move para <strong>Pendente</strong>, com o motivo <em>Aguardando nota ou documento</em>;</li>
+<li>o Bruno recebe a nota, anexa na tarefa e devolve para <strong>Em Andamento</strong>;</li>
+<li>a Ana emite a guia e move para <strong>Completa</strong>. A do mês seguinte vem sozinha.</li>
+</ul></div>
 <h3>Dúvidas comuns</h3>
-<details><summary>Não consigo escolher outra pessoa como responsável</summary><p>Só administradores passam tarefas para outra pessoa. Peça ao administrador ou crie a tarefa para você.</p></details>
-<details><summary>O filtro "Todas tarefas" não aparece</summary><p>Atendentes veem só as próprias tarefas. Supervisores e administradores veem as da equipe.</p></details>
+<details><summary>Não consigo escolher outra pessoa como responsável</summary><p>Só administradores passam tarefas para outra pessoa. Você pode criar a tarefa para você e incluir o colega em <strong>Participantes</strong>.</p></details>
+<details><summary>O filtro "Todas tarefas" não aparece</summary><p>Atendentes veem só as tarefas em que são responsáveis ou participantes. Supervisores e administradores veem as da equipe.</p></details>
 <details><summary>A tarefa some quando mudo de filtro</summary><p>Confira os filtros de Usuário, Prioridade e Data: eles se somam. Volte para <em>Todas</em> e <em>Todas as datas</em> para ver tudo.</p></details>
 <details><summary>A tarefa recusada ou completa ainda aparece</summary><p>Ela fica no quadro, na coluna dela, como histórico. Para tirar de vez, use Excluir.</p></details>
-<details><summary>Não aparece o botão Anexar arquivo</summary><p>Ele aparece para quem pode alterar a tarefa: o responsável, quem criou e o administrador. O supervisor vê e baixa os anexos das tarefas da equipe, mas só anexa nas dele.</p></details>
+<details><summary>Não aparece o botão Anexar arquivo</summary><p>Ele aparece para o responsável, os participantes, quem criou e o administrador. O supervisor vê e baixa os anexos das tarefas da equipe, mas só anexa nas que são dele ou em que participa.</p></details>
+<details><summary>Os campos da tarefa estão travados</summary><p>Você é participante ou está só acompanhando. Quem muda nome, prazo e prioridade é o responsável, quem criou ou o administrador.</p></details>
+<details><summary>A próxima tarefa da repetição ainda não apareceu</summary><p>Ela só é criada quando chega a antecedência de <em>Criar dias antes</em>. Veja a próxima data em <strong>Recorrentes</strong> e confira se a repetição não está pausada.</p></details>
+<details><summary>A tarefa veio com data diferente do dia escolhido</summary><p>O dia caiu em fim de semana ou feriado, e a repetição está marcada para antecipar ou adiar. A seguinte volta ao dia normal.</p></details>
 <details><summary>O arquivo não foi aceito</summary><p>Confira se ele tem até 20 MB, se a tarefa ainda não tem 10 anexos e se é de um tipo aceito. Programas, como arquivos .exe, não são aceitos.</p></details>
 <details><summary>Qual a diferença entre tarefa e compromisso da Agenda?</summary><p>A tarefa é algo a fazer até uma data. O compromisso tem hora para começar e terminar, como uma reunião ou visita, e pode ter convidados e lembrete para o cliente.</p></details>
 <div class="next"><a href="#chat-interno"><small>Próximo manual</small>Chat Interno: conversas, grupos e @</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
