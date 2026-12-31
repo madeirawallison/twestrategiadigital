@@ -98,6 +98,10 @@ main:focus{outline:none}
 .guide-figure a{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 14px 34px -22px rgba(59,20,140,.5);cursor:zoom-in}
 .guide-figure img{width:100%}
 .guide-figure figcaption{margin-top:8px;font-size:.9375rem;line-height:1.45}
+.doc h4{font:700 1.125rem/1.35 var(--display);color:var(--ink);margin:28px 0 8px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:end}
+.tres.dois{grid-template-columns:repeat(2,minmax(0,320px));align-items:start}
+@media(max-width:640px){.tres,.tres.dois{grid-template-columns:minmax(0,1fr)}}
 .pair{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
 .side{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:36px;align-items:start}
 .side>.guide-figure{margin-top:8px}
@@ -184,6 +188,7 @@ footer a{color:#fff}
 <a href="#chat-interno">Chat Interno: conversas, grupos e @</a>
 <a href="#agenda">Agenda e compromissos</a>
 <a href="#agendamento">Agendamento de mensagens</a>
+<a href="#telefonia">Telefonia: ligações pelo ZapTW</a>
 <h2>Gestão da equipe</h2>
 <a href="#usuarios">Usuários, perfis e permissões</a>
 <a href="#ferias">Férias do colaborador e férias coletivas</a>
@@ -215,8 +220,8 @@ footer a{color:#fff}
 <div class="welcome"><h1>O que você quer fazer no ZapTW?</h1><p>Passo a passo com as telas do sistema. Busque um assunto ou comece pelo seu perfil.</p>
 <div class="search" id="busca-inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Buscar no manual" placeholder="Ex.: senha, campanha, lembrete" autocomplete="off"><div aria-live="polite"></div></div></div>
 <div class="roles">
-<div class="role"><h2>Sou atendente</h2><p>Converso com os clientes no dia a dia.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#mensagens">Mensagens: texto, áudio e arquivos</a></li><li><a href="#respostas-rapidas">Respostas rápidas</a></li><li><a href="#transferir">Transferir, devolver e iniciar conversa</a></li><li><a href="#contatos">Contatos e tags</a></li><li><a href="#tarefas">Tarefas</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#agendamento">Agendamento de mensagens</a></li></ol></div>
-<div class="role"><h2>Sou supervisor</h2><p>Acompanho a equipe e os resultados.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#mensagens">Mensagens: texto, áudio e arquivos</a></li><li><a href="#respostas-rapidas">Respostas rápidas</a></li><li><a href="#transferir">Transferir, devolver e iniciar conversa</a></li><li><a href="#contatos">Contatos e tags</a></li><li><a href="#tarefas">Tarefas</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#dashboard">Dashboard e Painel em tempo real</a></li><li><a href="#relatorios">Relatórios e relatórios agendados</a></li><li><a href="#kanban">CRM / Kanban</a></li><li><a href="#avaliacao">Avaliação de atendimento (NPS)</a></li><li><a href="#campanhas">Campanhas</a></li><li><a href="#campanhas-oficial">Campanhas pela API Oficial</a></li></ol></div>
+<div class="role"><h2>Sou atendente</h2><p>Converso com os clientes no dia a dia.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#mensagens">Mensagens: texto, áudio e arquivos</a></li><li><a href="#respostas-rapidas">Respostas rápidas</a></li><li><a href="#transferir">Transferir, devolver e iniciar conversa</a></li><li><a href="#contatos">Contatos e tags</a></li><li><a href="#tarefas">Tarefas</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#agendamento">Agendamento de mensagens</a></li><li><a href="#telefonia">Telefonia: ligações pelo ZapTW</a></li></ol></div>
+<div class="role"><h2>Sou supervisor</h2><p>Acompanho a equipe e os resultados.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#atendimento">Um atendimento do início ao fim</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#mensagens">Mensagens: texto, áudio e arquivos</a></li><li><a href="#respostas-rapidas">Respostas rápidas</a></li><li><a href="#transferir">Transferir, devolver e iniciar conversa</a></li><li><a href="#contatos">Contatos e tags</a></li><li><a href="#tarefas">Tarefas</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#agenda">Agenda e compromissos</a></li><li><a href="#telefonia">Telefonia: ligações pelo ZapTW</a></li><li><a href="#dashboard">Dashboard e Painel em tempo real</a></li><li><a href="#relatorios">Relatórios e relatórios agendados</a></li><li><a href="#kanban">CRM / Kanban</a></li><li><a href="#avaliacao">Avaliação de atendimento (NPS)</a></li><li><a href="#campanhas">Campanhas</a></li><li><a href="#campanhas-oficial">Campanhas pela API Oficial</a></li></ol></div>
 <div class="role"><h2>Sou administrador</h2><p>Configuro o sistema da empresa.</p><ol><li><a href="#primeiro-acesso">Primeiro acesso e conheça a tela</a></li><li><a href="#pwa">ZapTW no celular e notificações</a></li><li><a href="#chat-interno">Chat Interno: conversas, grupos e @</a></li><li><a href="#usuarios">Usuários, perfis e permissões</a></li><li><a href="#ferias">Férias do colaborador e férias coletivas</a></li><li><a href="#filas">Filas e setores</a></li><li><a href="#conexoes">Conectar, reconectar e migrar o WhatsApp</a></li><li><a href="#api-oficial">API Oficial do WhatsApp: modelos e custos</a></li><li><a href="#outros-canais">Instagram, Facebook, chat do site e Telegram</a></li><li><a href="#horario">Horário de atendimento e feriados</a></li><li><a href="#boas-vindas">Boas-vindas e mensagens automáticas</a></li><li><a href="#grupos">Grupos do WhatsApp</a></li><li><a href="#configuracoes">Configurações gerais</a></li><li><a href="#flowbuilder">Flowbuilder: seu primeiro fluxo</a></li><li><a href="#flowbuilder-blocos">Flowbuilder: todos os blocos</a></li><li><a href="#atendimento-ia">Assistente de IA</a></li><li><a href="#campanhas">Campanhas</a></li><li><a href="#campanhas-oficial">Campanhas pela API Oficial</a></li><li><a href="#aniversarios">Aniversários</a></li><li><a href="#vendas">Integrações com plataformas de venda</a></li></ol></div>
 </div>
 </section>
@@ -1070,6 +1075,192 @@ footer a{color:#fff}
 <details><summary>O agendamento não foi enviado</summary><p>Abra o agendamento: se estiver com erro, o motivo aparece no topo. O mais comum é a conexão desconectada no horário. Reconecte e clique em Tentar de novo agora.</p></details>
 <details><summary>Um atendente vê os agendamentos dos colegas?</summary><p>Atendentes veem os próprios. Supervisores e administradores podem ver os da equipe toda, em Agenda de.</p></details>
 <details><summary>Qual a diferença para uma campanha?</summary><p>O agendamento é para um contato ou grupo. Para mandar a mesma mensagem para muitos contatos, use <a href="#campanhas">Campanhas</a>.</p></details>
+<div class="next"><a href="#telefonia"><small>Próximo manual</small>Telefonia: ligações pelo ZapTW</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-telefonia" hidden><p class="crumb"><a href="#inicio">Manual</a> / Dia a dia</p><h1>Telefonia: ligações pelo ZapTW</h1><p>Faça e receba ligações na mesma tela em que você atende o WhatsApp. Este manual vale para empresas com a telefonia ativada no ZapTW.</p>
+<p><a class="pdf" href="ZapTW-Manual-Telefonia.pdf" target="_blank" rel="noopener">Abrir o manual da Telefonia em PDF (2,1 MB)</a></p>
+<h3>Conheça o telefone do ZapTW</h3>
+<p>Com a telefonia ligada, você faz e recebe ligações na mesma tela em que atende o WhatsApp. A ligação continua enquanto você troca de conversa ou de página.</p>
+<h4>Onde fica cada coisa</h4>
+<figure class="guide-figure"><a href="img/tl-topo.webp" target="_blank" rel="noopener" aria-label="Ampliar: A barra azul, com os recursos do telefone"><img src="img/tl-topo.webp" alt="A barra azul, com os recursos do telefone" width="1290" height="140" loading="lazy"></a><figcaption>A barra azul, com os recursos do telefone</figcaption></figure>
+<ol class="legend">
+<li><strong>Discador:</strong> abre o telefone no canto da tela. A bolinha mostra a conexão do seu ramal.</li>
+<li><strong>Fila:</strong> mostra se você está recebendo as ligações da fila, em pausa ou em não perturbe.</li>
+<li><strong>Seu ramal:</strong> o número que os colegas discam para falar com você.</li>
+</ol>
+<h4>A bolinha do discador</h4>
+<table class="fields">
+<tr><th>Cor</th><th>O que quer dizer</th></tr>
+<tr><td>Verde</td><td>Ramal conectado. Pode ligar e receber.</td></tr>
+<tr><td>Amarela</td><td>Conectando. Aguarde alguns segundos.</td></tr>
+<tr><td>Vermelha</td><td>Desconectado. Confira a internet e recarregue a página.</td></tr>
+<tr><td>Cinza</td><td>O telefone está ativo em outra aba do ZapTW.</td></tr>
+</table>
+<h4>No primeiro uso</h4>
+<ol class="steps">
+<li>Conecte o fone de ouvido com microfone ao computador.</li>
+<li>Abra o discador. Se o navegador perguntar, <strong>permita as notificações</strong>.</li>
+<li>Ligue para um colega e, quando o navegador pedir, <strong>permita o microfone</strong>.</li>
+<li>Se aparecer a faixa amarela <em>Som das ligações desligado pelo navegador</em>, clique nela para ativar o toque.</li>
+</ol>
+<div class="note"><strong>Usa telefone de mesa ou aplicativo de ramal?</strong> O discador não aparece para você. Os botões de ligar funcionam, mas o seu aparelho toca primeiro: atenda, e o sistema completa a ligação. Mudo, espera e transferência são feitos no próprio aparelho.</div>
+<h3>Fila, pausa e não perturbe</h3>
+<p>A fila distribui as ligações dos clientes entre os atendentes. O botão ao lado do discador diz se você está recebendo. Ele só aparece para quem participa de alguma fila.</p>
+<h4>Começar o dia</h4>
+<div class="side"><div><p>Ao abrir <strong>Atendimentos</strong> fora da fila, o ZapTW pergunta se você quer ficar online.</p>
+<ul class="check">
+<li><strong>Ficar online:</strong> você já começa a receber.</li>
+<li><strong>Agora não:</strong> você fica fora e <strong>entra sozinho em 5 minutos</strong>.</li>
+</ul>
+<p>Precisa de mais tempo? Use uma pausa.</p></div><figure class="guide-figure"><a href="img/tl-pergunta.webp" target="_blank" rel="noopener" aria-label="Ampliar: A pergunta ao abrir Atendimentos"><img src="img/tl-pergunta.webp" alt="A pergunta ao abrir Atendimentos" width="888" height="428" loading="lazy"></a><figcaption>A pergunta ao abrir Atendimentos</figcaption></figure></div>
+<h4>Pausar e voltar</h4>
+<div class="side"><div><ol class="steps">
+<li>Clique no botão da fila, na barra azul.</li>
+<li>Escolha o motivo. O botão fica laranja, com o nome da pausa.</li>
+<li>Ao retornar, clique nele de novo e em <strong>Voltar da pausa</strong>.</li>
+</ol>
+<p>Os motivos são os que a sua empresa definiu.</p></div><figure class="guide-figure"><a href="img/tl-fila.webp" target="_blank" rel="noopener" aria-label="Ampliar: As opções do botão da fila"><img src="img/tl-fila.webp" alt="As opções do botão da fila" width="900" height="760" loading="lazy"></a><figcaption>As opções do botão da fila</figcaption></figure></div>
+<h4>Pausa ou não perturbe?</h4>
+<table class="fields">
+<tr><th>Situação</th><th>Ligação da fila</th><th>Ligação direta ou de colega</th></tr>
+<tr><td>Na fila (verde)</td><td>Recebe</td><td>Recebe</td></tr>
+<tr><td>Pausa (laranja)</td><td>Não recebe</td><td>Recebe</td></tr>
+<tr><td>Não perturbe (roxo)</td><td>Não recebe</td><td>Não recebe</td></tr>
+<tr><td>Fora da fila (cinza)</td><td>Não recebe</td><td>Recebe</td></tr>
+</table>
+<div class="warn"><strong>No fim do expediente, use Sair</strong>, no menu do seu nome. Isso tira você da fila. Só fechar o navegador não tira.</div>
+<h3>Fazer uma ligação</h3>
+<p>Você pode ligar pela conversa do cliente, pelo discador ou pelo Chat Interno. Se o cliente já está no ZapTW, o botão da conversa é o mais rápido: o número vai pronto.</p>
+<h4>Pela conversa do cliente</h4>
+<p>Abra o atendimento e clique no <strong>telefone verde</strong>, ao lado do nome. Em conversas de grupo, o botão não aparece.</p>
+<figure class="guide-figure"><a href="img/tl-ligar.webp" target="_blank" rel="noopener" aria-label="Ampliar: O telefone verde no topo da conversa"><img src="img/tl-ligar.webp" alt="O telefone verde no topo da conversa" width="1312" height="122" loading="lazy"></a><figcaption>O telefone verde no topo da conversa</figcaption></figure>
+<h4>Pelo discador</h4>
+<div class="tres"><figure class="guide-figure" style="max-width:320px"><a href="img/tl-teclado.webp" target="_blank" rel="noopener" aria-label="Ampliar: Teclado"><img src="img/tl-teclado.webp" alt="Teclado" width="644" height="1002" loading="lazy"></a><figcaption>Teclado</figcaption></figure><figure class="guide-figure" style="max-width:320px"><a href="img/tl-recentes.webp" target="_blank" rel="noopener" aria-label="Ampliar: Recentes"><img src="img/tl-recentes.webp" alt="Recentes" width="644" height="986" loading="lazy"></a><figcaption>Recentes</figcaption></figure><figure class="guide-figure" style="max-width:320px"><a href="img/tl-equipe.webp" target="_blank" rel="noopener" aria-label="Ampliar: Equipe"><img src="img/tl-equipe.webp" alt="Equipe" width="644" height="708" loading="lazy"></a><figcaption>Equipe</figcaption></figure></div>
+<ul class="check">
+<li><strong>Teclado:</strong> digite ou cole o número com DDD, ou só o ramal do colega. Aperte Enter ou <strong>Ligar</strong>.</li>
+<li><strong>Recentes:</strong> suas últimas 30 ligações. Seta verde é recebida, azul é feita e vermelha é perdida. <strong>Clicar em uma linha já liga.</strong></li>
+<li><strong>Equipe:</strong> os colegas com ramal e a situação de cada um. Clicar no nome também liga.</li>
+</ul>
+<h4>Pelo Chat Interno</h4>
+<p>Na conversa com um colega que tem ramal, clique no telefone verde, no topo. Uma mensagem na conversa registra a ligação.</p>
+<figure class="guide-figure"><a href="img/tl-interno.webp" target="_blank" rel="noopener" aria-label="Ampliar: Ligar para o Bruno direto do Chat Interno"><img src="img/tl-interno.webp" alt="Ligar para o Bruno direto do Chat Interno" width="1572" height="118" loading="lazy"></a><figcaption>Ligar para o Bruno direto do Chat Interno</figcaption></figure>
+<h3>Atender e conduzir a ligação</h3>
+<h4>Quando o telefone toca</h4>
+<div class="side"><div><p>O discador abre sozinho e mostra quem está ligando. Se a ligação veio de uma fila, o nome dela aparece em azul.</p>
+<ul class="check">
+<li><strong>Atender:</strong> aguarde o aviso <em>Conectando...</em> sumir e comece a falar.</li>
+<li><strong>Recusar:</strong> você aparece como ocupado. A ligação da fila segue as regras de distribuição da empresa.</li>
+</ul>
+<p>Está em outra aba do navegador? O título da aba do ZapTW pisca e, se você permitiu, aparece uma notificação.</p></div><figure class="guide-figure" style="max-width:320px"><a href="img/tl-tocando.webp" target="_blank" rel="noopener" aria-label="Ampliar: Uma ligação da fila Comercial"><img src="img/tl-tocando.webp" alt="Uma ligação da fila Comercial" width="644" height="520" loading="lazy"></a><figcaption>Uma ligação da fila Comercial</figcaption></figure></div>
+<h4>Durante a ligação</h4>
+<div class="side"><ol class="legend">
+<li><strong>Mudo:</strong> desliga o seu microfone. Você continua ouvindo o cliente.</li>
+<li><strong>Espera:</strong> pausa a conversa. Clique de novo para voltar.</li>
+<li><strong>Transferir:</strong> passa a ligação para um colega.</li>
+<li><strong>Teclas:</strong> respondem a menus, como "digite 1 para financeiro".</li>
+<li><strong>Desligar:</strong> encerra a ligação.</li>
+<li><strong>Não perturbe:</strong> bloqueia as próximas ligações.</li>
+</ol><figure class="guide-figure" style="max-width:320px"><a href="img/tl-conversa.webp" target="_blank" rel="noopener" aria-label="Ampliar: O discador com a ligação em andamento"><img src="img/tl-conversa.webp" alt="O discador com a ligação em andamento" width="644" height="922" loading="lazy"></a><figcaption>O discador com a ligação em andamento</figcaption></figure></div>
+<p>Pode fechar o discador no <strong>X</strong>: a ligação continua. Para vê-lo de novo, clique no ícone da barra azul.</p>
+<div class="warn"><strong>Não recarregue nem feche a aba do ZapTW durante a ligação.</strong> Isso derruba a chamada. O navegador avisa antes de sair.</div>
+<div class="note">O discador cuida de uma ligação por vez. Se outra chegar enquanto você fala, ela é recusada como ocupado.</div>
+<h3>Transferir para um colega</h3>
+<p>Na transferência <strong>cega</strong>, a ligação vai direto. Use quando o colega está livre e o assunto é simples. Na <strong>assistida</strong>, você fala com ele antes, para explicar o caso ou confirmar se ele pode atender.</p>
+<h4>Transferência cega</h4>
+<ol class="steps">
+<li>Na ligação, clique em <strong>Transferir</strong>.</li>
+<li>Na aba <strong>Cega</strong>, confira se o colega está <em>Livre</em>.</li>
+<li>Clique no nome dele. A ligação sai do seu telefone.</li>
+</ol>
+<p>O colega não está na lista? Digite o ramal e clique em <strong>Usar o ramal</strong>.</p>
+<h4>Transferência assistida</h4>
+<ol class="steps">
+<li>Clique em <strong>Transferir</strong> e na aba <strong>Assistida</strong>.</li>
+<li>Clique no nome do colega. O cliente entra em espera.</li>
+<li>Quando o colega atender, explique o caso.</li>
+<li>Clique em <strong>Transferir agora</strong>.</li>
+</ol>
+<div class="tres dois"><figure class="guide-figure" style="max-width:320px"><a href="img/tl-transf.webp" target="_blank" rel="noopener" aria-label="Ampliar: A lista mostra quem está livre"><img src="img/tl-transf.webp" alt="A lista mostra quem está livre" width="644" height="994" loading="lazy"></a><figcaption>A lista mostra quem está livre</figcaption></figure><figure class="guide-figure" style="max-width:320px"><a href="img/tl-consulta.webp" target="_blank" rel="noopener" aria-label="Ampliar: O cliente espera enquanto você fala com o Bruno"><img src="img/tl-consulta.webp" alt="O cliente espera enquanto você fala com o Bruno" width="644" height="994" loading="lazy"></a><figcaption>O cliente espera enquanto você fala com o Bruno</figcaption></figure></div>
+<div class="note">O colega não pode atender? Clique em <strong>Cancelar</strong> para voltar ao cliente. Se a ligação ainda mostrar <em>Em espera</em>, clique em <strong>Tirar da espera</strong>.</div>
+<h3>Onde a ligação fica registrada</h3>
+<p>Ao terminar, a ligação vira uma <strong>nota interna</strong> no atendimento do cliente. Você não precisa anotar nada, e o cliente não vê a nota.</p>
+<figure class="guide-figure" style="max-width:760px"><a href="img/tl-ticket.webp" target="_blank" rel="noopener" aria-label="Ampliar: A nota da ligação no meio da conversa"><img src="img/tl-ticket.webp" alt="A nota da ligação no meio da conversa" width="1312" height="990" loading="lazy"></a><figcaption>A nota da ligação no meio da conversa</figcaption></figure>
+<ol class="legend">
+<li><strong>Telefone:</strong> liga para o cliente desta conversa.</li>
+<li><strong>Nota da ligação:</strong> mostra se foi recebida, feita ou perdida, com número, ramal, atendente, duração e horário.</li>
+</ol>
+<h4>Bom saber</h4>
+<ul class="check">
+<li>A nota chega em alguns minutos, não na hora em que você desliga.</li>
+<li>Ela aparece quando o número é de um contato que já tem atendimento no ZapTW. As demais ligações ficam nos relatórios.</li>
+</ul>
+<h4>Quando o cliente troca a ligação pelo WhatsApp</h4>
+<p>Se a sua empresa usa este recurso, quem liga pode digitar uma tecla e continuar pelo WhatsApp. Ele recebe uma mensagem, escolhe o setor e entra em <strong>Aguardando</strong>, como qualquer outra conversa. Atenda normalmente.</p>
+<h3>Acompanhar a equipe</h3>
+<p><strong>Para supervisores e administradores.</strong> Em <strong>Gerência &gt; Dashboard</strong>, a aba <strong>Telefonia</strong> mostra o que acontece agora. Ela se atualiza sozinha.</p>
+<figure class="guide-figure"><a href="img/tl-dash.webp" target="_blank" rel="noopener" aria-label="Ampliar: Ligações, filas e equipe na aba Telefonia"><img src="img/tl-dash.webp" alt="Ligações, filas e equipe na aba Telefonia" width="2200" height="950" loading="lazy"></a><figcaption>Ligações, filas e equipe na aba Telefonia</figcaption></figure>
+<table class="fields">
+<tr><th>Parte da tela</th><th>Para que serve</th></tr>
+<tr><td>Cartões no topo</td><td>Os números de agora e de hoje: chamadas ativas, espera, atendidas e perdidas.</td></tr>
+<tr><td>Ligações agora</td><td>Mostra se cada cliente está no menu de voz (URA), na fila ou em conversa, e com quem.</td></tr>
+<tr><td>Filas</td><td>Quantos clientes esperam e como estão os atendentes de cada fila.</td></tr>
+<tr><td>Equipe</td><td>A situação de cada atendente: livre, em ligação, em pausa, em não perturbe ou offline.</td></tr>
+<tr><td>Ligações no período</td><td>Mais abaixo na tela, o movimento por dia, semana ou mês.</td></tr>
+</table>
+<h4>Ajudar um atendente pela tela</h4>
+<ul class="check">
+<li><strong>Tirar pausa:</strong> coloca a pessoa de volta na fila.</li>
+<li><strong>Tirar não perturbe:</strong> libera o ramal para receber.</li>
+<li><strong>Telefone e balão:</strong> ligam para ela ou abrem o Chat Interno.</li>
+</ul>
+<div class="note">Combine antes de tirar alguém da pausa: a próxima ligação da fila já pode tocar para essa pessoa.</div>
+<h3>Relatórios e gravações</h3>
+<p>Em <strong>Gerência &gt; Relatórios &gt; Telefonia</strong>, escolha o relatório, defina o período e clique em <strong>Gerar</strong>. Todos podem ser exportados para Excel.</p>
+<figure class="guide-figure"><a href="img/tl-cdr.webp" target="_blank" rel="noopener" aria-label="Ampliar: Registro de chamadas (CDR)"><img src="img/tl-cdr.webp" alt="Registro de chamadas (CDR)" width="2200" height="1778" loading="lazy"></a><figcaption>Registro de chamadas (CDR)</figcaption></figure>
+<h4>Ouvir uma gravação</h4>
+<p>Se a empresa grava as ligações, a coluna <strong>Gravação</strong> tem um botão para ouvir. Dali você também pode <strong>baixar</strong> o arquivo.</p>
+<h4>Qual relatório usar</h4>
+<table class="fields">
+<tr><th>Pergunta</th><th>Relatório</th></tr>
+<tr><td>Quais ligações aconteceram?</td><td>CDR (registro de chamadas)</td></tr>
+<tr><td>Quem ligou e ainda está sem retorno?</td><td>Chamadas perdidas não retornadas</td></tr>
+<tr><td>Quanto cada pessoa atendeu e falou?</td><td>Desempenho do atendente</td></tr>
+<tr><td>Quanto tempo ficou logada e em pausa?</td><td>Login e pausa do atendente</td></tr>
+<tr><td>Os clientes esperam demais?</td><td>Desempenho das filas</td></tr>
+<tr><td>Em que horário o telefone mais toca?</td><td>Distribuição por período</td></tr>
+<tr><td>Quais opções do menu são mais usadas?</td><td>URA, opções escolhidas</td></tr>
+<tr><td>Quanto custaram as ligações feitas?</td><td>Tarifação por ramal</td></tr>
+</table>
+<h4>Quem vê o quê</h4>
+<table class="fields">
+<tr><th>Perfil</th><th>Acesso</th></tr>
+<tr><td>Atendente</td><td>As próprias ligações, em Recentes. Com acesso liberado aos relatórios, vê e ouve só as dele.</td></tr>
+<tr><td>Supervisor e administrador</td><td>As ligações, as filas e as gravações de toda a equipe.</td></tr>
+</table>
+<div class="warn">A gravação contém dados do cliente. Baixe só quando precisar e não compartilhe fora da empresa.</div>
+<h3>Se algo não funcionar</h3>
+<table class="fields">
+<tr><th>O que acontece</th><th>O que fazer</th></tr>
+<tr><td>A bolinha está vermelha</td><td>Confira a internet e recarregue a página. Se continuar, avise o administrador.</td></tr>
+<tr><td>O telefone está ativo em outra aba</td><td>Atenda por lá ou clique em <strong>Usar nesta aba</strong>.</td></tr>
+<tr><td>A ligação aparece, mas não toca</td><td>Clique na faixa amarela do discador. Confira também o volume do computador.</td></tr>
+<tr><td>O cliente não me ouve</td><td>Veja se o mudo está ligado. Depois, clique no cadeado ao lado do endereço do site e libere o microfone.</td></tr>
+<tr><td>Não recebo ligações da fila</td><td>O botão da fila precisa estar em <strong>Na fila</strong>, e a bolinha do discador, verde.</td></tr>
+<tr><td>"Termine a ligação atual antes de fazer outra"</td><td>Desligue a chamada em andamento e ligue de novo.</td></tr>
+<tr><td>O telefone da conversa está vermelho</td><td>Você não tem ramal ou o seu aparelho está desconectado. Passe o mouse para ler o motivo.</td></tr>
+<tr><td>A nota da ligação não apareceu</td><td>Espere alguns minutos. Se o número não for de um contato com atendimento, procure nos relatórios.</td></tr>
+</table>
+<h4>Perguntas comuns</h4>
+<details><summary>Posso atender o WhatsApp enquanto falo ao telefone?</summary><p>Sim. Troque de conversa e de página à vontade. Só não recarregue nem feche a aba.</p></details>
+<details><summary>Preciso deixar o discador aberto para receber?</summary><p>Não. Ele abre sozinho. Mas o ZapTW precisa estar aberto no navegador.</p></details>
+<details><summary>A pausa bloqueia todas as ligações?</summary><p>Não, só as da fila. Para não receber nenhuma, use o não perturbe e lembre-se de desligar depois.</p></details>
+<h4>Resumo do dia</h4>
+<ul class="check">
+<li><strong>Ao chegar:</strong> fone conectado, bolinha verde e botão <strong>Na fila</strong>.</li>
+<li><strong>Ao se ausentar:</strong> pausa com o motivo certo.</li>
+<li><strong>Ao voltar:</strong> <strong>Voltar da pausa</strong>.</li>
+<li><strong>Ao ir embora:</strong> menu do seu nome, <strong>Sair</strong>.</li>
+</ul>
 <div class="next"><a href="#usuarios"><small>Próximo manual</small>Usuários, perfis e permissões</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
 
 <section class="doc" id="d-usuarios" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão da equipe</p><h1>Usuários, perfis e permissões</h1><p>Cada pessoa da equipe entra no ZapTW com o próprio usuário. Aqui, a Ana, administradora da Empresa Exemplo, cadastra a equipe, escolhe o perfil de cada um e libera só o que cada função precisa.</p>
