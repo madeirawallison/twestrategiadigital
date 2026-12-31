@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual do ZapDelivery</title>
+<meta name="description" content="Manual do ZapDelivery com telas e passo a passo: cardápio, pedidos, mesas, balcão, cozinha, entregas, caixa e relatórios.">
+<link rel="canonical" href="https://www.twestrategiadigital.com.br/zapdelivery/manual/">
+<link rel="icon" href="/zapdelivery/img/icone.png">
+<meta name="theme-color" content="#1c0f08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* Padrão dos manuais da TW com a identidade do produto */
+:root{--ink:#2a1810;--body:#5c4638;--violet:#b8400a;--violet-hover:#96340a;--magenta:#c2410c;--bg:#fffaf3;--lilac:#ffeedd;--line:#f0dfcc;--deep:#1c0f08;--on-deep:#f0dfcc;--display:'Plus Jakarta Sans',system-ui,sans-serif;--text:'Plus Jakarta Sans',system-ui,sans-serif;--nav-h:72px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;font:400 1.0625rem/1.65 var(--text);color:var(--body);background:var(--bg)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--violet);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--display);color:var(--ink);letter-spacing:-.025em;text-wrap:balance}
+p,li{text-wrap:pretty}
+strong{color:var(--ink)}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--ink);color:#fff;padding:12px 16px;border-radius:0 0 12px 0;font-weight:700}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+main:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top>div{max-width:1320px;margin:auto;padding:0 24px;min-height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font:700 1.25rem var(--display);letter-spacing:-.03em;color:var(--ink)}
+.logo img{width:54px}
+.logo b{color:var(--magenta);font-weight:700}
+.logo small{font:500 .9375rem var(--text);letter-spacing:0;color:var(--body);padding-left:10px;border-left:1px solid var(--line)}
+.top nav{display:flex;align-items:center;gap:4px 18px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;font-size:.9688rem;color:var(--ink)}
+.top nav a:hover{color:var(--violet);text-decoration:underline}
+.top nav .btn{background:var(--violet);color:#fff;border-radius:12px;padding:0 18px;font-weight:700}
+.top nav .btn:hover{background:var(--violet-hover);color:#fff;text-decoration:none}
+
+.layout{max-width:1320px;margin:auto;padding:32px 24px 80px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:48px;align-items:start}
+.side-menu{position:sticky;top:calc(var(--nav-h) + 24px);max-height:calc(100vh - var(--nav-h) - 48px);overflow:auto;overscroll-behavior:contain;padding:3px}
+.side-menu h2{font-size:.9375rem;margin:22px 0 4px;letter-spacing:-.01em}
+.side-menu a{display:flex;align-items:center;min-height:42px;padding:7px 12px;border-radius:10px;text-decoration:none;color:var(--body);font-size:.9688rem;line-height:1.35}
+.side-menu a:hover{background:var(--lilac);color:var(--ink)}
+.side-menu a[aria-current]{background:var(--lilac);color:var(--violet);font-weight:700}
+.menu-btn{display:none}
+.search{position:relative}
+.search input{width:100%;min-height:50px;border:1.5px solid #b08e76;border-radius:14px;background:#fff;padding:0 16px 0 46px;font:500 1rem var(--text);color:var(--ink)}
+.search input::placeholder{color:#6b5547;opacity:1}
+.search svg{position:absolute;left:16px;top:15px;width:20px;height:20px;color:var(--violet);pointer-events:none}
+.results{margin:10px 0 0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px}
+.results a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700;min-height:0;font-size:.9688rem}
+.results a:hover{background:var(--lilac)}
+.results small{display:block;font-weight:400;color:var(--body);font-size:.875rem;line-height:1.45}
+.results p{margin:8px 12px;font-size:.9375rem}
+
+/* início */
+.welcome{background:radial-gradient(circle at 88% 0,#8a3209 0,transparent 55%),var(--deep);color:var(--on-deep);border-radius:24px;padding:clamp(26px,4.5vw,52px)}
+.welcome h1{color:#fff;font-size:clamp(1.875rem,4vw,2.75rem);line-height:1.12;margin:0 0 12px}
+.welcome p{margin:0 0 24px;font-size:1.125rem;max-width:34em}
+.welcome .search{max-width:560px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.role{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 22px 14px}
+.role h2{font-size:1.25rem;margin:0}
+.role p{margin:6px 0 12px;font-size:.9688rem;line-height:1.5}
+.role ol{margin:0;padding:0;list-style:none;counter-reset:r}
+.role li{counter-increment:r;border-top:1px solid var(--line)}
+.role li a{display:grid;grid-template-columns:24px 1fr;gap:6px;align-items:center;min-height:48px;padding:8px 0;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.35}
+.role li a::before{content:counter(r);color:var(--magenta);font:700 .9375rem var(--display)}
+.role li a:hover{color:var(--violet);text-decoration:underline}
+
+/* manual */
+.doc{max-width:860px}
+.crumb{margin:0 0 8px;font-size:.9375rem}
+.doc h1{font-size:clamp(1.875rem,3.8vw,2.625rem);line-height:1.14;margin:0 0 14px}
+.doc h1+p{font-size:1.125rem}
+.doc h3{font-size:clamp(1.25rem,2.2vw,1.5rem);line-height:1.25;margin:52px 0 12px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.toc button{min-height:40px;padding:6px 14px;border:1px solid #e0b48f;border-radius:10px;background:#fff;color:var(--violet);font:500 .9375rem var(--text);cursor:pointer}
+.toc button:hover{background:var(--lilac)}
+.doc ol,.doc ul{padding-left:24px}
+.doc li{margin:8px 0}
+.doc .toc{padding:0}
+.doc .toc li{margin:0}
+.doc .steps,.doc .legend,.doc .check{list-style:none;padding:0}
+.steps{counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding-left:46px;margin:16px 0;min-height:32px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:10px;background:var(--violet);color:#fff;font:700 1rem/32px var(--display);text-align:center}
+.legend{counter-reset:l}
+.legend.two{columns:2;column-gap:32px}
+.legend>li{counter-increment:l;position:relative;padding-left:40px;break-inside:avoid;margin:0;padding-block:6px}
+.legend>li::before{content:counter(l);position:absolute;left:0;top:7px;width:27px;height:27px;border-radius:50%;background:var(--magenta);color:#fff;font:700 .875rem/27px var(--display);text-align:center}
+.guide-figure{margin:24px 0}
+.guide-figure a{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 14px 34px -22px rgba(120,55,15,.4);cursor:zoom-in}
+.guide-figure img{width:100%}
+.guide-figure figcaption{margin-top:8px;font-size:.9375rem;line-height:1.45}
+.doc h4{font:700 1.125rem/1.35 var(--display);color:var(--ink);margin:28px 0 8px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:end}
+.tres.dois{grid-template-columns:repeat(2,minmax(0,320px));align-items:start}
+@media(max-width:640px){.tres,.tres.dois{grid-template-columns:minmax(0,1fr)}}
+.pair{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:start}
+.side{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:36px;align-items:start}
+.side>.guide-figure{margin-top:8px}
+.pair .guide-figure{margin:12px 0}
+.note,.warn{border-radius:14px;padding:16px 20px;margin:24px 0;background:var(--lilac);color:var(--ink)}
+.warn{background:#fff0dc}
+.example{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 24px 14px}
+.check>li{position:relative;padding-left:34px}
+.check>li::before{content:'';position:absolute;left:4px;top:6px;width:8px;height:15px;border:solid #15803d;border-width:0 3px 3px 0;transform:rotate(42deg)}
+.fields{width:100%;border-collapse:collapse;margin:20px 0}
+.fields th{font-size:.9375rem;color:var(--ink)}
+.fields th,.fields td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.fields td:first-child{font-weight:700;color:var(--ink);width:32%}
+.doc details{border-bottom:1px solid var(--line)}
+.doc summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;padding:10px 0;cursor:pointer;font:600 1.0313rem/1.4 var(--display);letter-spacing:-.015em;color:var(--ink);list-style:none}
+.doc summary::-webkit-details-marker{display:none}
+.doc summary::after{content:'+';font:500 1.625rem/1 var(--text);color:var(--violet)}
+.doc details[open] summary::after{content:'–'}
+.doc details p{margin:0 40px 18px 0}
+.step{display:inline-block;background:var(--violet);color:#fff;border-radius:8px;font-size:.875rem;padding:2px 10px;margin-right:8px}
+.pdf{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:12px;background:var(--violet);color:#fff;font-weight:700;text-decoration:none}
+.pdf:hover{background:var(--violet-hover)}
+.next{display:flex;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.next a{flex:1 1 240px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;font-weight:700;color:var(--ink)}
+.next a:hover{border-color:var(--violet);color:var(--violet)}
+.next small{display:block;font-weight:500;color:var(--body)}
+.help{margin-top:20px}
+
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;overflow:auto}
+dialog::backdrop{background:rgba(20,12,8,.88)}
+dialog img{border-radius:12px;width:auto;max-width:96vw;background:#fff}
+dialog button{position:fixed;top:14px;right:14px;min-height:46px;padding:0 20px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:700 1rem var(--text);cursor:pointer}
+footer{background:var(--deep);color:var(--on-deep);padding:36px 24px;font-size:.9688rem}
+footer>div{max-width:1272px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer a{color:#fff}
+
+@media(max-width:980px){
+.layout{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:20px}
+.side-menu{position:static;max-height:none;overflow:visible;padding:0}
+.menu-btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;margin-top:10px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:#fff;font:700 1rem var(--text);color:var(--ink);cursor:pointer}
+.menu-btn::after{content:'+';font-size:1.5rem;color:var(--violet)}
+.menu-btn[aria-expanded=true]::after{content:'–'}
+#topicos:not(.aberto){display:none}
+#topicos a{min-height:46px}
+.roles{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:680px){
+:root{--nav-h:64px}
+.top>div{padding:0 16px}
+.top nav a:not(.btn),.logo small{display:none}
+.layout{padding-inline:16px}
+.pair,.side{grid-template-columns:minmax(0,1fr);gap:8px}
+.side>.guide-figure{max-width:300px}
+.legend.two{columns:1}
+.fields td:first-child{width:38%}
+#zoom.larga img{max-width:none;width:230vw}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{.top,.side-menu,.toc,.next,.help,footer{display:none}.layout{display:block;padding:0}body{background:#fff}}
+.logo img{width:150px}.logo b{color:var(--magenta)}.guide-figure{margin-inline:auto}.side>.guide-figure,.tres .guide-figure{width:100%}.pj .role li a::before{color:var(--magenta)}
+.fields td:first-child{overflow-wrap:break-word}.fields td a{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><div>
+<a class="logo" href="#inicio" aria-label="Manual do ZapDelivery, início"><img src="img/logo.webp" width="300" height="74" alt="ZapDelivery"><small>Manual</small></a>
+<nav aria-label="Principal"><a href="/zapdelivery/">Conheça o ZapDelivery</a><a href="/">Site da TW</a><a class="btn" href="https://zapdelivery.twestrategiadigital.com.br" target="_blank" rel="noopener">Acessar<span class="sr"> o sistema, abre em nova aba</span></a></nav>
+</div></header>
+<div class="layout">
+<aside class="side-menu" aria-label="Capítulos">
+<div class="search" id="busca-lateral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Buscar no manual" placeholder="Buscar no manual" autocomplete="off"><div aria-live="polite"></div></div>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="topicos">Todos os capítulos</button>
+<nav id="topicos" aria-label="Lista de capítulos">
+<a href="#inicio">Início</a>
+<h2>Começando</h2>
+<a href="#inicio-rapido">Como o ZapDelivery funciona</a>
+<a href="#acesso">Entrar no sistema e conhecer a tela</a>
+<a href="#preparar">Preparar a loja antes de abrir</a>
+<h2>Cardápio e loja</h2>
+<a href="#cardapio">Cardápio: itens, categorias e acréscimos</a>
+<a href="#loja-online">Loja online, entrega e abrir ou fechar</a>
+<a href="#pagamento">Mercado Pago, filas e mensagens</a>
+<h2>Pedidos</h2>
+<a href="#pedido-online">Como o cliente pede pela loja online</a>
+<a href="#whatsapp">Pedidos e conversas no WhatsApp</a>
+<a href="#kanban">Acompanhar os pedidos no Kanban</a>
+<a href="#balcao">Venda no balcão (PDV)</a>
+<a href="#cancelar">Cancelar pedidos</a>
+<h2>Salão</h2>
+<a href="#mesas">Mesas e comandas</a>
+<a href="#conta">Fechar a conta</a>
+<a href="#qr-mesa">QR code da mesa</a>
+<a href="#mesas-config">Configurar mesas, áreas e garçons</a>
+<h2>Cozinha e entrega</h2>
+<a href="#cozinha">A tela da cozinha</a>
+<a href="#entregas">Entregas e entregadores</a>
+<a href="#totem">Modo Totem</a>
+<h2>Gestão</h2>
+<a href="#painel">Painel gerencial</a>
+<a href="#caixa">Caixa: abrir, movimentar e fechar</a>
+<a href="#relatorios">Relatórios de vendas</a>
+<a href="#contabilidade">Pacote para o contador</a>
+<a href="#fiscal">Notas fiscais (em preparação)</a>
+<a href="#usuarios">Usuários e perfis</a>
+<a href="#conexoes">Conectar o WhatsApp da loja</a>
+<h2>Ajuda</h2>
+<a href="#ajuda">Problemas comuns</a>
+</nav>
+</aside>
+<main id="conteudo" tabindex="-1">
+<section id="d-inicio" class="home">
+<div class="welcome"><h1>O que você quer fazer hoje?</h1><p>Passo a passo com as telas do sistema. Busque um assunto ou comece pelo seu perfil.</p>
+<div class="search" id="busca-inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="Buscar no manual" placeholder="Ex.: comanda, taxa, sangria" autocomplete="off"><div aria-live="polite"></div></div></div>
+<div class="roles">
+<div class="role"><h2>Atendo e vendo</h2><p>Converso com os clientes, sirvo as mesas e recebo.</p><ol><li><a href="#acesso">Entrar no sistema e conhecer a tela</a></li><li><a href="#whatsapp">Pedidos e conversas no WhatsApp</a></li><li><a href="#kanban">Acompanhar os pedidos no Kanban</a></li><li><a href="#balcao">Venda no balcão (PDV)</a></li><li><a href="#mesas">Mesas e comandas</a></li><li><a href="#conta">Fechar a conta</a></li><li><a href="#caixa">Caixa: abrir, movimentar e fechar</a></li></ol></div>
+<div class="role"><h2>Preparo e entrego</h2><p>Trabalho na cozinha ou na rua.</p><ol><li><a href="#acesso">Entrar no sistema e conhecer a tela</a></li><li><a href="#qr-mesa">QR code da mesa</a></li><li><a href="#cozinha">A tela da cozinha</a></li><li><a href="#entregas">Entregas e entregadores</a></li><li><a href="#ajuda">Problemas comuns</a></li></ol></div>
+<div class="role"><h2>Administro a loja</h2><p>Configuro o sistema e acompanho as vendas.</p><ol><li><a href="#preparar">Preparar a loja antes de abrir</a></li><li><a href="#cardapio">Cardápio: itens, categorias e acréscimos</a></li><li><a href="#loja-online">Loja online, entrega e abrir ou fechar</a></li><li><a href="#pagamento">Mercado Pago, filas e mensagens</a></li><li><a href="#mesas-config">Configurar mesas, áreas e garçons</a></li><li><a href="#relatorios">Relatórios de vendas</a></li><li><a href="#usuarios">Usuários e perfis</a></li><li><a href="#conexoes">Conectar o WhatsApp da loja</a></li></ol></div>
+</div>
+</section>
+
+<section class="doc" id="d-inicio-rapido" hidden><p class="crumb"><a href="#inicio">Manual</a> / Começando</p><h1>Como o ZapDelivery funciona</h1><p>O ZapDelivery junta num só lugar os pedidos do WhatsApp, da loja online, das mesas e do balcão. Todos caem na mesma cozinha, no mesmo caixa e nos mesmos relatórios. Neste manual, quem mostra as telas é a Hamburgueria Exemplo, uma loja inventada.</p>
+<p><a class="pdf" href="ZapDelivery-Manual.pdf" target="_blank" rel="noopener">Baixar o manual completo em PDF</a></p>
+<h3>O caminho de um pedido</h3>
+<ol class="steps">
+<li><strong>O cliente pede</strong> pelo WhatsApp, pela loja online, pelo QR code da mesa, com o garçom ou no balcão.</li>
+<li><strong>O pedido é confirmado.</strong> Pagamento online espera a aprovação do Mercado Pago. Pagamento na entrega, mesa e balcão seguem direto.</li>
+<li><strong>A cozinha recebe</strong> por ordem de chegada, prepara e toca em <strong>Liberar</strong>.</li>
+<li><strong>O pedido sai:</strong> o garçom leva à mesa, o entregador sai para a rua ou o cliente retira no balcão.</li>
+<li><strong>A venda entra no caixa</strong> e nos relatórios, sem digitar de novo.</li>
+</ol>
+<h3>Onde fica cada coisa</h3>
+<table class="fields">
+<tr><th>Quero…</th><th>Abra o menu</th></tr>
+<tr><td>Cadastrar cardápio, taxas e pagamento</td><td><strong>Delivery</strong></td></tr>
+<tr><td>Abrir comanda e fechar conta</td><td><strong>Mesas e Balcão</strong></td></tr>
+<tr><td>Ver o que preparar</td><td><strong>Cozinha</strong></td></tr>
+<tr><td>Despachar entregas</td><td><strong>Entregas</strong></td></tr>
+<tr><td>Conversar com o cliente</td><td><strong>Atendimentos</strong></td></tr>
+<tr><td>Acompanhar os pedidos do delivery por etapa</td><td><strong>CRM / Kanban</strong></td></tr>
+<tr><td>Abrir e fechar o caixa</td><td><strong>Caixa</strong></td></tr>
+</table>
+<div class="note">Os menus dependem do plano da loja e do perfil de quem entrou. Se um menu deste manual não aparece para você, fale com o administrador da loja.</div>
+<h3>Quem faz o quê</h3>
+<table class="fields">
+<tr><th>Perfil</th><th>O que faz no dia a dia</th></tr>
+<tr><td>Atendente (User)</td><td>Atende no WhatsApp, vende no balcão e acompanha o Kanban. Não tem no menu as telas de mesas, cozinha, entregas e caixa.</td></tr>
+<tr><td>Supervisor</td><td>Tem no menu as telas de mesas, cozinha, entregas e caixa. Cancela pedidos do delivery e comandas com pedidos.</td></tr>
+<tr><td>Administrador (Admin)</td><td>Faz tudo, e só ele configura: cardápio, pagamento, mesas, garçons, entregadores, usuários, conexões e relatórios de vendas.</td></tr>
+</table>
+<p>Garçons e entregadores não precisam de usuário. Cada um recebe um código de 4 números, usado nas telas de mesas e de entregas.</p><div class="next"><a href="#acesso"><small>Próximo capítulo</small>Entrar no sistema e conhecer a tela</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-acesso" hidden><p class="crumb"><a href="#inicio">Manual</a> / Começando</p><h1>Entrar no sistema e conhecer a tela</h1><p>O ZapDelivery abre no navegador do computador, do tablet ou do celular. Não precisa instalar nada.</p>
+<h3>Entrar</h3>
+<div class="side"><div>
+<ol class="steps">
+<li>Abra <a href="https://zapdelivery.twestrategiadigital.com.br" target="_blank" rel="noopener">zapdelivery.twestrategiadigital.com.br</a>.</li>
+<li>Digite o <strong>Email</strong> e a <strong>Senha</strong> do seu usuário. O olho mostra a senha digitada.</li>
+<li>Ligue <strong>Lembrar de mim</strong> só no aparelho que é seu.</li>
+<li>Clique em <strong>Entrar</strong>.</li>
+</ol>
+<p>Esqueceu a senha? Clique em <strong>Esqueceu a senha?</strong>, informe o seu e-mail e siga o link que chegar.</p>
+</div><figure class="guide-figure" style="max-width:330px"><a href="img/login.webp" target="_blank" rel="noopener" aria-label="Ampliar: Tela de entrada"><img src="img/login.webp" alt="Tela de entrada" width="1140" height="1050" loading="lazy"></a><figcaption>Tela de entrada</figcaption></figure></div>
+<h3>O menu</h3>
+<p>Esta é a tela do administrador. O atendente vê menos opções.</p>
+<figure class="guide-figure"><a href="img/menu.webp" target="_blank" rel="noopener" aria-label="Ampliar: Menu do administrador da Hamburgueria Exemplo"><img src="img/menu.webp" alt="Menu do administrador da Hamburgueria Exemplo" width="2040" height="1680" loading="lazy"></a><figcaption>Menu do administrador da Hamburgueria Exemplo</figcaption></figure>
+<ol class="legend two">
+<li><strong>Atendimentos:</strong> as conversas do WhatsApp e a venda balcão.</li>
+<li><strong>CRM / Kanban:</strong> os pedidos do delivery em colunas, por etapa.</li>
+<li><strong>Delivery:</strong> cardápio, loja online, taxas, pagamento e relatórios.</li>
+<li><strong>Cozinha:</strong> logo abaixo de <strong>Mesas e Balcão</strong> e acima de <strong>Entregas</strong>, as telas da operação.</li>
+<li><strong>Caixa:</strong> abertura, sangria e fechamento.</li>
+<li><strong>Seu nome:</strong> abre o seu perfil e a opção de sair.</li>
+</ol>
+<div class="note">A seta ao lado do logo recolhe o menu e deixa mais espaço para o mapa de mesas e a cozinha.</div>
+<h3>O menu de cada perfil</h3>
+<div class="tres dois"><figure class="guide-figure"><a href="img/menu-user.webp" target="_blank" rel="noopener" aria-label="Ampliar: Menu do atendente"><img src="img/menu-user.webp" alt="Menu do atendente" width="342" height="660" loading="lazy"></a><figcaption>Menu do atendente</figcaption></figure><figure class="guide-figure"><a href="img/menu-sup.webp" target="_blank" rel="noopener" aria-label="Ampliar: Menu do supervisor"><img src="img/menu-sup.webp" alt="Menu do supervisor" width="342" height="920" loading="lazy"></a><figcaption>Menu do supervisor</figcaption></figure></div>
+<p>O menu do atendente não traz mesas, cozinha, entregas e caixa. Para quem trabalha nessas telas, há dois caminhos:</p>
+<ul class="check">
+<li><strong>Mesas, cozinha e entregas:</strong> um aparelho em <a href="#totem">Modo Totem</a>, em que cada pessoa usa o seu código.</li>
+<li><strong>Caixa:</strong> um usuário com perfil Supervisor ou Admin.</li>
+</ul>
+<div class="note">Abra as telas sempre pelo menu. Para quem não é administrador, atualizar a página ou abrir um endereço salvo leva de volta ao início.</div>
+<h3>Dúvidas comuns</h3>
+<details><summary>Um menu não aparece para mim</summary><p>O menu depende do seu perfil e do plano da loja. O administrador confere o perfil em <strong>Usuários</strong>. Depois de uma mudança de perfil, saia e entre de novo.</p></details>
+<details><summary>Posso usar no celular?</summary><p>Sim. As telas de mesas, cozinha e entregas se ajustam ao tamanho do aparelho. Garçons costumam usar o celular ou um tablet no <a href="#totem">Modo Totem</a>.</p></details><div class="next"><a href="#preparar"><small>Próximo capítulo</small>Preparar a loja antes de abrir</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-preparar" hidden><p class="crumb"><a href="#inicio">Manual</a> / Começando</p><h1>Preparar a loja antes de abrir</h1><p>Siga esta ordem na primeira vez. Cada passo leva ao capítulo com os detalhes. Quem faz é o administrador.</p>
+<h3>Lista de preparação</h3>
+<ol class="steps">
+<li><strong>Categorias, acréscimos e itens.</strong> Monte o cardápio em <a href="#cardapio">Cardápio</a>.</li>
+<li><strong>Dados da loja e taxas de entrega.</strong> Logo, endereço, horário e bairros em <a href="#loja-online">Loja online e entrega</a>.</li>
+<li><strong>Pagamento online.</strong> Ligue a conta do Mercado Pago em <a href="#pagamento">Pagamento e mensagens</a>. Sem isso, a loja vende só com pagamento na entrega ou na retirada.</li>
+<li><strong>WhatsApp da loja.</strong> Conecte o número em <a href="#conexoes">Conectar o WhatsApp</a>.</li>
+<li><strong>Mesas, garçons e entregadores.</strong> Cadastre em <a href="#mesas-config">Configurar mesas e garçons</a> e em <a href="#entregas">Entregas</a>.</li>
+<li><strong>Equipe.</strong> Crie um usuário para cada pessoa em <a href="#usuarios">Usuários e perfis</a>.</li>
+<li><strong>Caixa.</strong> Se for controlar a gaveta, ative em <a href="#caixa">Caixa</a>.</li>
+</ol>
+<h3>Faça um pedido de teste</h3>
+<ul class="check">
+<li>Abra a loja online no seu celular e peça um item com pagamento na entrega.</li>
+<li>Confira se o pedido aparece em <strong>Cozinha</strong> e toque em <strong>Liberar</strong>.</li>
+<li>Em <strong>Entregas</strong>, despache e marque como entregue.</li>
+<li>Abra uma comanda numa mesa, lance um item e feche a conta.</li>
+<li>Ao terminar, cancele os pedidos de teste para que não entrem nas vendas. Veja <a href="#cancelar">Cancelar pedidos</a>.</li>
+</ul>
+<div class="note">O robô que recebe pedidos no WhatsApp é um fluxo de conversa próprio de cada loja. Para criar ou mudar as perguntas dele, fale com o suporte.</div><div class="next"><a href="#cardapio"><small>Próximo capítulo</small>Cardápio: itens, categorias e acréscimos</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-cardapio" hidden><p class="crumb"><a href="#inicio">Manual</a> / Cardápio e loja</p><h1>Cardápio: itens, categorias e acréscimos</h1><p>O cardápio é um só para o WhatsApp, a loja online, o QR code da mesa e o balcão. Mudou o preço aqui, mudou em todos. Fica em <strong>Delivery → Cardápio</strong> e também em <strong>Mesas e Balcão → Cardápio</strong>.</p>
+<h3>A lista de itens</h3>
+<figure class="guide-figure"><a href="img/itens.webp" target="_blank" rel="noopener" aria-label="Ampliar: Itens do cardápio da Hamburgueria Exemplo"><img src="img/itens.webp" alt="Itens do cardápio da Hamburgueria Exemplo" width="1698" height="1100" loading="lazy"></a><figcaption>Itens do cardápio da Hamburgueria Exemplo</figcaption></figure>
+<ol class="legend two">
+<li><strong>Categorias:</strong> filtram a lista.</li>
+<li><strong>Exportar CSV e Importar CSV:</strong> para mudar muitos itens numa planilha.</li>
+<li><strong>Novo item:</strong> abre o cadastro.</li>
+<li><strong>Ativo:</strong> desligado, o item some de todos os canais.</li>
+<li><strong>Esgotado:</strong> o item continua no cardápio, mas não pode ser pedido.</li>
+<li><strong>Editar:</strong> abre o cadastro do item. A lixeira apaga.</li>
+</ol>
+<h3><span class="step">1</span>Criar as categorias</h3>
+<ol class="steps">
+<li>Clique na aba <strong>Categorias</strong>.</li>
+<li>Escreva um <strong>Ícone</strong> (um emoji, como 🍔) e o nome em <strong>Nova categoria</strong>.</li>
+<li>Adicione. A ordem define como elas aparecem para o cliente.</li>
+</ol>
+<figure class="guide-figure"><a href="img/categorias.webp" target="_blank" rel="noopener" aria-label="Ampliar: Categorias com ícone e ordem"><img src="img/categorias.webp" alt="Categorias com ícone e ordem" width="1698" height="795" loading="lazy"></a><figcaption>Categorias com ícone e ordem</figcaption></figure>
+<h3><span class="step">2</span>Criar os acréscimos</h3>
+<p>Um grupo reúne opções do mesmo tipo, como <em>Acréscimos</em> ou <em>Ponto da carne</em>. Depois, cada item escolhe os grupos que usa.</p>
+<figure class="guide-figure"><a href="img/acrescimos.webp" target="_blank" rel="noopener" aria-label="Ampliar: Grupos de acréscimos com preço"><img src="img/acrescimos.webp" alt="Grupos de acréscimos com preço" width="1698" height="795" loading="lazy"></a><figcaption>Grupos de acréscimos com preço</figcaption></figure>
+<table class="fields">
+<tr><th>Campo</th><th>Como usar</th></tr>
+<tr><td>Obrigatório</td><td>O cliente precisa escolher uma opção para pôr o item no carrinho. Bom para o ponto da carne.</td></tr>
+<tr><td>Até quantos</td><td>Limite de escolhas. Com 1, o cliente escolhe uma só.</td></tr>
+<tr><td>Opções</td><td>Nome e preço de cada uma. Preço 0 não soma nada. Desligue a opção que faltar no dia.</td></tr>
+</table>
+<h3><span class="step">3</span>Cadastrar um item</h3>
+<figure class="guide-figure" style="max-width:760px"><a href="img/item.webp" target="_blank" rel="noopener" aria-label="Ampliar: Cadastro do Bacon Supremo"><img src="img/item.webp" alt="Cadastro do Bacon Supremo" width="1470" height="1434" loading="lazy"></a><figcaption>Cadastro do Bacon Supremo</figcaption></figure>
+<ol class="legend two">
+<li><strong>Número:</strong> o código que o cliente digita no WhatsApp. Até 6 letras ou números, sem repetir.</li>
+<li><strong>Categorias:</strong> marque uma ou mais.</li>
+<li><strong>Onde o item aparece:</strong> ligue os canais em que o item é vendido.</li>
+<li><strong>Descrições:</strong> a <em>Zap</em> é curta, até 120 letras. A <em>Web</em> é a detalhada.</li>
+<li><strong>Destaque:</strong> Promoção (com o preço antigo riscado), Mais vendido ou Favorito do chefe.</li>
+</ol>
+<figure class="guide-figure" style="max-width:760px"><a href="img/item2.webp" target="_blank" rel="noopener" aria-label="Ampliar: Final do cadastro: acréscimos, tipo e estoque"><img src="img/item2.webp" alt="Final do cadastro: acréscimos, tipo e estoque" width="1470" height="1434" loading="lazy"></a><figcaption>Final do cadastro: acréscimos, tipo e estoque</figcaption></figure>
+<ol class="legend two">
+<li><strong>Grupos de acréscimos</strong> usados pelo item, com um limite geral se quiser.</li>
+<li><strong>Tipo:</strong> <em>Pronta entrega</em> ou <em>Agendamento</em>, para encomendas. No agendamento, informe com quantos dias de antecedência o cliente pede.</li>
+<li><strong>Estoque:</strong> ilimitado, quantidade total ou quantidade por dia.</li>
+<li><strong>Outros nomes:</strong> como o cliente costuma escrever, separados por vírgula: <em>coca lata, refri lata</em>.</li>
+<li><strong>Ativo e Esgotado:</strong> os mesmos botões da lista.</li>
+</ol>
+<div class="note"><strong>Quantidade por dia</strong> volta ao total sozinha à meia-noite. O estoque vale para todos os canais juntos, e pedido cancelado devolve a quantidade.</div>
+<h3>Mudar muitos itens de uma vez</h3>
+<ol class="steps">
+<li>Clique em <strong>Exportar CSV</strong> e abra o arquivo no Excel.</li>
+<li>Mude preços ou acrescente linhas. Não altere os títulos das colunas.</li>
+<li>Clique em <strong>Importar CSV</strong>, escolha o arquivo e clique em <strong>Ver prévia</strong>.</li>
+<li>Confira o que será criado e alterado e clique em <strong>Importar</strong>.</li>
+</ol>
+<p>O sistema reconhece o item pelo número. As fotos não vão no arquivo: coloque pelo cadastro. Crie os grupos de acréscimos antes de importar itens que usam esses grupos.</p>
+<h3>Dúvidas comuns</h3>
+<details><summary>Acabou um ingrediente no meio da noite</summary><p>Ligue <strong>Esgotado</strong> no item. Ele deixa de ser vendido em todos os canais na hora. Quando voltar, desligue.</p></details>
+<details><summary>Mudei um preço. Os pedidos abertos mudam?</summary><p>Não. O pedido guarda o preço do momento em que foi feito.</p></details>
+<details><summary>O item não aparece na loja online</summary><p>Confira se ele está <strong>Ativo</strong> e com o canal <strong>Loja online</strong> ligado.</p></details><div class="next"><a href="#loja-online"><small>Próximo capítulo</small>Loja online, entrega e abrir ou fechar</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-loja-online" hidden><p class="crumb"><a href="#inicio">Manual</a> / Cardápio e loja</p><h1>Loja online, entrega e abrir ou fechar</h1><p>A loja online é a página onde o cliente vê o cardápio com fotos e faz o pedido. Cada loja tem o próprio endereço, como <em>suahamburgueria.pedidoja.com</em>.</p>
+<h3>Dados da loja</h3>
+<p>Abra <strong>Delivery → Cardápio → Loja online</strong>.</p>
+<figure class="guide-figure"><a href="img/loja-config.webp" target="_blank" rel="noopener" aria-label="Ampliar: Configuração da loja online"><img src="img/loja-config.webp" alt="Configuração da loja online" width="1698" height="1257" loading="lazy"></a><figcaption>Configuração da loja online</figcaption></figure>
+<table class="fields">
+<tr><th>Campo</th><th>Para que serve</th></tr>
+<tr><td>Endereço do cardápio</td><td>O nome antes de <em>.pedidoja.com</em>. Só letras e números. Se mudar, o link antigo deixa de abrir: avise os clientes e troque os QR codes já impressos com ele.</td></tr>
+<tr><td>WhatsApp que recebe os pedidos</td><td>O número que o cliente chama pelo botão <em>Falar no WhatsApp</em>.</td></tr>
+<tr><td>Instagram e localização</td><td>Aparecem no topo da página.</td></tr>
+<tr><td>Horário de funcionamento</td><td>Só informa o cliente. <strong>Não abre nem fecha a loja sozinho.</strong></td></tr>
+<tr><td>Recebendo pedidos pelo cardápio</td><td>Liga ou desliga os pedidos da loja online.</td></tr>
+<tr><td>Pagar agora pelo Mercado Pago</td><td>Libera o pagamento online. Precisa do Mercado Pago ligado.</td></tr>
+<tr><td>Pagar na entrega ou retirada</td><td>Aceita dinheiro, Pix, débito e crédito na hora de receber.</td></tr>
+<tr><td>Pedido mínimo</td><td>Valor mínimo dos itens, sem contar a taxa de entrega.</td></tr>
+<tr><td>Link de avaliação do Google</td><td>Vai na mensagem de pedido entregue.</td></tr>
+<tr><td>Logo e capa</td><td>As imagens do topo da página.</td></tr>
+</table>
+<h3>Bairros e taxas de entrega</h3>
+<figure class="guide-figure"><a href="img/entrega-bairros.webp" target="_blank" rel="noopener" aria-label="Ampliar: Bairros atendidos e a taxa de cada um"><img src="img/entrega-bairros.webp" alt="Bairros atendidos e a taxa de cada um" width="1698" height="795" loading="lazy"></a><figcaption>Bairros atendidos e a taxa de cada um</figcaption></figure>
+<ol class="steps">
+<li>Abra <strong>Delivery → Cardápio → Entrega</strong>.</li>
+<li>Clique em <strong>Adicionar bairro</strong> e escreva o nome e a taxa. Taxa 0 aparece como grátis.</li>
+<li>Repita para cada bairro atendido e salve.</li>
+</ol>
+<div class="warn"><strong>Sem nenhum bairro na lista, a loja aceita qualquer endereço e não cobra taxa.</strong> Com bairros cadastrados, o cliente só consegue pedir entrega para um deles.</div>
+<h3>Abrir e fechar</h3>
+<p>Os botões ficam no topo da tela <strong>Delivery</strong>, um para cada canal.</p>
+<figure class="guide-figure"><a href="img/canais.webp" target="_blank" rel="noopener" aria-label="Ampliar: Botões de abrir e fechar por canal"><img src="img/canais.webp" alt="Botões de abrir e fechar por canal" width="1698" height="285" loading="lazy"></a><figcaption>Botões de abrir e fechar por canal</figcaption></figure>
+<ol class="steps">
+<li>Clique em <strong>Fechar</strong> no canal que vai parar de receber pedidos: Loja online, Mesa (QR) ou WhatsApp.</li>
+<li>O cliente continua vendo o cardápio, mas não consegue pedir.</li>
+<li>Na volta, clique em <strong>Abrir</strong>.</li>
+</ol>
+<div class="note">Coloque o abrir e o fechar na rotina da equipe. O fechamento é sempre feito à mão.</div>
+<h3>Divulgar o endereço</h3>
+<ul class="check">
+<li>Coloque o link na biografia do Instagram e no Perfil da Empresa no Google.</li>
+<li>Salve uma <strong>Resposta rápida</strong> com o link, para mandar durante as conversas.</li>
+<li>Cole o link no status do WhatsApp nos dias de promoção.</li>
+</ul>
+<h3>iFood e 99Food</h3>
+<p>A aba <strong>iFood e 99Food</strong> aparece conforme o plano e guarda os dados da sua loja nessas plataformas. Ela mostra <em>Aguardando conexão</em> porque a integração ainda depende da liberação das plataformas. Até lá, os pedidos do iFood e da 99Food não entram no ZapDelivery.</p><div class="next"><a href="#pagamento"><small>Próximo capítulo</small>Mercado Pago, filas e mensagens</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-pagamento" hidden><p class="crumb"><a href="#inicio">Manual</a> / Cardápio e loja</p><h1>Mercado Pago, filas e mensagens</h1><p>Aqui você liga o pagamento online e escolhe o que o sistema escreve para o cliente em cada etapa do pedido.</p>
+<h3>Ligar o Mercado Pago</h3>
+<figure class="guide-figure"><a href="img/mercado-pago.webp" target="_blank" rel="noopener" aria-label="Ampliar: Aba Mercado Pago"><img src="img/mercado-pago.webp" alt="Aba Mercado Pago" width="1698" height="600" loading="lazy"></a><figcaption>Aba Mercado Pago</figcaption></figure>
+<ol class="steps">
+<li>No site do Mercado Pago, entre na conta da loja, abra <strong>Suas integrações</strong>, escolha a aplicação e, em <strong>Credenciais</strong>, copie o <strong>Access Token</strong> de produção.</li>
+<li>No ZapDelivery, abra <strong>Delivery → Mercado Pago</strong> e cole o token.</li>
+<li>Copie a <strong>URL do webhook</strong> mostrada na tela e cadastre no Mercado Pago, no evento <strong>Pagamentos</strong>. É por ela que o sistema fica sabendo que o cliente pagou.</li>
+<li>Cole a <strong>assinatura secreta</strong> que o Mercado Pago mostra ao salvar o webhook.</li>
+<li>Salve e clique em <strong>Testar credencial</strong>.</li>
+</ol>
+<div class="warn">O Access Token dá acesso à conta do Mercado Pago. Não mande por WhatsApp nem deixe em papel. Se ele vazar, gere outro no Mercado Pago e troque aqui.</div>
+<h3>Filas e etapas</h3>
+<p>Abra <strong>Delivery → Filas e mensagens</strong>.</p>
+<figure class="guide-figure"><a href="img/filas.webp" target="_blank" rel="noopener" aria-label="Ampliar: Filas, etapas do Kanban e mensagens"><img src="img/filas.webp" alt="Filas, etapas do Kanban e mensagens" width="1698" height="1257" loading="lazy"></a><figcaption>Filas, etapas do Kanban e mensagens</figcaption></figure>
+<table class="fields">
+<tr><th>Ajuste</th><th>O que faz</th></tr>
+<tr><td>Filas</td><td>Para onde vai o atendimento: pedidos novos, cozinha e pedidos pendentes (quem não pagou no prazo).</td></tr>
+<tr><td>Colunas do Kanban</td><td>Qual coluna representa cada etapa: aguardando pagamento, pago, pronto, liberado para retirada, entregue e cancelado.</td></tr>
+<tr><td>Prazo para pagar</td><td>Minutos em que o link de pagamento vale. Depois disso o pedido vence e o atendimento vai para a fila de pendentes.</td></tr>
+<tr><td>Finalizar atendimento após</td><td>Minutos depois da entrega para encerrar a conversa. Com 0, não encerra sozinho.</td></tr>
+</table>
+<h3>Mensagens para o cliente</h3>
+<p>O sistema troca as palavras entre chaves pelos dados do pedido:</p>
+<table class="fields">
+<tr><th>Escreva</th><th>O cliente recebe</th></tr>
+<tr><td>{pedido}</td><td>O número do pedido.</td></tr>
+<tr><td>{resumo}</td><td>Os itens e as quantidades.</td></tr>
+<tr><td>{total}</td><td>O valor total.</td></tr>
+<tr><td>{nome}</td><td>O nome do cliente.</td></tr>
+<tr><td>{motivo} e {devolucao}</td><td>No cancelamento, o motivo e a forma de devolução.</td></tr>
+</table>
+<div class="example"><h4>Exemplo</h4><p>Você escreve: <em>✅ Pagamento confirmado! Seu pedido #{pedido} já está na cozinha. Total: R$ {total}</em></p><p>O cliente recebe: <em>✅ Pagamento confirmado! Seu pedido #321 já está na cozinha. Total: R$ 61,80</em></p></div>
+<p>As mensagens de pronto e de entregue ficam na própria coluna do Kanban: em <strong>CRM / Kanban</strong>, clique no lápis da coluna.</p>
+<h3>Integração com o fluxo</h3>
+<p>Essa aba guarda o token que liga o robô do WhatsApp ao cardápio. Não gere outro token sem falar com o suporte: o robô para de receber pedidos até ser atualizado.</p><div class="next"><a href="#pedido-online"><small>Próximo capítulo</small>Como o cliente pede pela loja online</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-pedido-online" hidden><p class="crumb"><a href="#inicio">Manual</a> / Pedidos</p><h1>Como o cliente pede pela loja online</h1><p>Conhecer o caminho do cliente ajuda a tirar dúvidas pelo WhatsApp. Aqui, a Íris faz um pedido na Hamburgueria Exemplo pelo celular.</p>
+<div class="tres"><figure class="guide-figure"><a href="img/loja.webp" target="_blank" rel="noopener" aria-label="Ampliar: O cardápio com os destaques"><img src="img/loja.webp" alt="O cardápio com os destaques" width="800" height="1600" loading="lazy"></a><figcaption>O cardápio com os destaques</figcaption></figure><figure class="guide-figure"><a href="img/loja-item.webp" target="_blank" rel="noopener" aria-label="Ampliar: As opções do item"><img src="img/loja-item.webp" alt="As opções do item" width="800" height="1600" loading="lazy"></a><figcaption>As opções do item</figcaption></figure><figure class="guide-figure"><a href="img/loja-carrinho.webp" target="_blank" rel="noopener" aria-label="Ampliar: Finalizar o pedido"><img src="img/loja-carrinho.webp" alt="Finalizar o pedido" width="800" height="2000" loading="lazy"></a><figcaption>Finalizar o pedido</figcaption></figure></div>
+<h3>Passo a passo do cliente</h3>
+<ol class="steps">
+<li>Abre o endereço da loja e toca no item.</li>
+<li>Escolhe as opções. As obrigatórias, como o ponto da carne, precisam ser marcadas. Pode escrever uma observação.</li>
+<li>Toca em <strong>Adicionar</strong> e repete para os outros itens.</li>
+<li>Toca em <strong>Finalizar pedido</strong> e escolhe <strong>Entrega</strong> ou <strong>Retirar na loja</strong>.</li>
+<li>Informa nome, WhatsApp com DDD, bairro e endereço. A taxa do bairro entra no total.</li>
+<li>Escolhe o pagamento: online, ou na entrega em Pix, crédito, débito ou dinheiro. No dinheiro, diz para quanto precisa de troco.</li>
+<li>Confirma. O pedido aparece na sua tela na hora.</li>
+</ol>
+<div class="note">Item de encomenda pede também a data. O sistema só aceita datas com a antecedência definida no cadastro do item.</div>
+<h3>Acompanhar o pedido</h3>
+<div class="side"><div>
+<p>Depois de pedir, o cliente vê a página de acompanhamento, que se atualiza sozinha.</p>
+<p>Se fechou a página, ele volta ao endereço da loja e toca em <strong>Acompanhar meu pedido</strong>. Com o nome e o WhatsApp usados no pedido, aparecem os pedidos dos últimos 3 dias.</p>
+<p>Com o WhatsApp da loja conectado, ele também recebe os avisos de cada etapa por mensagem.</p>
+</div><figure class="guide-figure"><a href="img/rastreio.webp" target="_blank" rel="noopener" aria-label="Ampliar: Página de acompanhamento"><img src="img/rastreio.webp" alt="Página de acompanhamento" width="800" height="1600" loading="lazy"></a><figcaption>Página de acompanhamento</figcaption></figure></div>
+<h3>Dúvidas comuns</h3>
+<details><summary>O cliente diz que o bairro dele não aparece</summary><p>Só aparecem os bairros cadastrados. Se a loja decidir atender, o administrador inclui o bairro em <strong>Delivery → Cardápio → Entrega</strong>.</p></details>
+<details><summary>O cliente pagou, mas o pedido segue aguardando</summary><p>Confira o pagamento na conta do Mercado Pago. Se foi aprovado e o pedido não mudou, arraste o cartão para <strong>Pago</strong> no Kanban. Se acontecer de novo, fale com o suporte.</p></details>
+<details><summary>Aparece "Loja fechada"</summary><p>O canal <strong>Loja online</strong> está fechado. O administrador abre no topo da tela <strong>Delivery</strong>.</p></details><div class="next"><a href="#whatsapp"><small>Próximo capítulo</small>Pedidos e conversas no WhatsApp</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-whatsapp" hidden><p class="crumb"><a href="#inicio">Manual</a> / Pedidos</p><h1>Pedidos e conversas no WhatsApp</h1><p>O robô recebe o cliente, mostra o cardápio, monta o pedido e manda o link de pagamento. A equipe entra na conversa quando o cliente pede ou quando algo sai do roteiro.</p>
+<h3>Como o robô monta o pedido</h3>
+<p>As perguntas variam de loja para loja. Um roteiro comum é este:</p>
+<ol class="steps">
+<li>O cliente escolhe <strong>Fazer pedido</strong> no menu.</li>
+<li>Escreve os números do cardápio com as quantidades. Também vale o nome: <em>2x 03, 1x 11, 1 coca lata</em>.</li>
+<li>Diz se tem observação e se é entrega ou retirada. Na entrega, manda o endereço.</li>
+<li>Confere o resumo com o total e confirma.</li>
+<li>Recebe o link de pagamento, com prazo para pagar.</li>
+<li>Pagou: recebe a confirmação e o pedido vai para a cozinha.</li>
+</ol>
+<figure class="guide-figure"><a href="img/conversa.webp" target="_blank" rel="noopener" aria-label="Ampliar: Conversa em que o robô montou o pedido da Elisa"><img src="img/conversa.webp" alt="Conversa em que o robô montou o pedido da Elisa" width="2040" height="1290" loading="lazy"></a><figcaption>Conversa em que o robô montou o pedido da Elisa</figcaption></figure>
+<h3>Atender uma conversa</h3>
+<div class="side"><div>
+<ol class="steps">
+<li>Abra <strong>Atendimentos</strong> e clique em <strong>Aguardando</strong>.</li>
+<li>Clique em aceitar na conversa que vai atender. Ela passa para <strong>Atendendo</strong>, com o seu nome.</li>
+<li>Leia o que o cliente já escreveu ao robô e responda.</li>
+<li>Se for assunto de outro setor, use o botão azul das setas para transferir.</li>
+<li>Terminou? Clique no botão laranja com o X para encerrar.</li>
+</ol>
+</div><figure class="guide-figure"><a href="img/atendimentos.webp" target="_blank" rel="noopener" aria-label="Ampliar: Conversas aguardando atendimento"><img src="img/atendimentos.webp" alt="Conversas aguardando atendimento" width="855" height="990" loading="lazy"></a><figcaption>Conversas aguardando atendimento</figcaption></figure></div>
+<table class="fields">
+<tr><th>Fila</th><th>Quem está nela</th></tr>
+<tr><td>Pedidos</td><td>Quem está pedindo ou ainda vai pagar, e quem pediu para falar com alguém.</td></tr>
+<tr><td>Cozinha</td><td>Pedidos pagos, em preparo.</td></tr>
+<tr><td>Pedidos pendentes</td><td>Quem não pagou dentro do prazo. Vale chamar e oferecer ajuda.</td></tr>
+</table>
+<p>Os nomes das filas podem ser outros na sua loja.</p>
+<h3>Dúvidas comuns</h3>
+<details><summary>O link de pagamento venceu</summary><p>O pedido vencido não volta. Peça ao cliente para refazer o pedido pelo menu do robô ou mande o endereço da loja online.</p></details>
+<details><summary>O robô não entendeu o que o cliente escreveu</summary><p>Assuma a conversa e ajude. Se o mesmo apelido se repete, o administrador inclui em <strong>Outros nomes</strong>, no cadastro do item.</p></details>
+<details><summary>O cliente quer mudar o pedido depois de pagar</summary><p>Avise a cozinha e combine pelo WhatsApp. Se o valor mudar, o caminho mais seguro é cancelar e fazer outro pedido. Veja <a href="#cancelar">Cancelar pedidos</a>.</p></details><div class="next"><a href="#kanban"><small>Próximo capítulo</small>Acompanhar os pedidos no Kanban</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-kanban" hidden><p class="crumb"><a href="#inicio">Manual</a> / Pedidos</p><h1>Acompanhar os pedidos no Kanban</h1><p>O <strong>CRM / Kanban</strong> mostra os pedidos do delivery e do balcão em colunas, uma para cada etapa. Os pedidos das mesas ficam em <strong>Mesas e Balcão</strong>.</p>
+<figure class="guide-figure"><a href="img/kanban.webp" target="_blank" rel="noopener" aria-label="Ampliar: Pedidos da Hamburgueria Exemplo por etapa"><img src="img/kanban.webp" alt="Pedidos da Hamburgueria Exemplo por etapa" width="2006" height="680" loading="lazy"></a><figcaption>Pedidos da Hamburgueria Exemplo por etapa</figcaption></figure>
+<h3>O que tem no cartão</h3>
+<table class="fields">
+<tr><th>No cartão</th><th>Para que serve</th></tr>
+<tr><td>ENTREGA ou RETIRADA</td><td>Como o pedido sai da loja. Venda feita no balcão traz também <em>BALCÃO</em>.</td></tr>
+<tr><td>✕</td><td>Cancelar o pedido. Só administrador e supervisor.</td></tr>
+<tr><td>🖨️</td><td>Imprimir a comanda.</td></tr>
+<tr><td>🧾</td><td>Cupom fiscal, nas lojas com esse módulo.</td></tr>
+<tr><td>R$</td><td>Editar o valor mostrado no cartão.</td></tr>
+<tr><td>Nome do cliente</td><td>Abre a conversa.</td></tr>
+</table>
+<h3>Mudar a etapa</h3>
+<p>Quase tudo anda sozinho: o pagamento, o <strong>Liberar</strong> da cozinha e o <strong>Entregue</strong> do entregador movem o cartão. Você também pode arrastar à mão. Ao soltar, o sistema registra a hora e manda ao cliente a mensagem da coluna.</p>
+<div class="warn">Arrastar um pedido que ainda não foi pago para <strong>Pago</strong>, <strong>Pronto</strong> ou <strong>Entregue</strong> confirma o pagamento à mão. Só faça isso depois de conferir o dinheiro.</div>
+<h3>Dúvidas comuns</h3>
+<details><summary>Arrastei para a coluna errada</summary><p>Arraste de volta. A mensagem que o cliente já recebeu não some: se precisar, explique na conversa.</p></details>
+<details><summary>O pedido entregue sumiu do Kanban</summary><p>O cartão fica na coluna até o fim do dia. Depois, consulte em <strong>Delivery → Relatórios</strong>.</p></details><div class="next"><a href="#balcao"><small>Próximo capítulo</small>Venda no balcão (PDV)</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-balcao" hidden><p class="crumb"><a href="#inicio">Manual</a> / Pedidos</p><h1>Venda no balcão (PDV)</h1><p>Há duas formas de vender no balcão. A diferença está em quando o cliente paga.</p>
+<table class="fields">
+<tr><th>O cliente…</th><th>Use</th></tr>
+<tr><td>Paga na hora e espera o pedido</td><td><strong>Venda balcão</strong>, na tela Atendimentos.</td></tr>
+<tr><td>Consome e paga no fim, ou quer acréscimos no lanche</td><td><strong>Mesas e Balcão → Balcão</strong>, com comanda. Veja <a href="#mesas">Mesas e comandas</a>.</td></tr>
+</table>
+<h3>Lançar uma venda balcão</h3>
+<div class="side"><div>
+<ol class="steps">
+<li>Em <strong>Atendimentos</strong>, clique no ícone de lanche ao lado do <strong>+</strong>: é a <strong>Venda balcão</strong>.</li>
+<li>Escolha os itens e as quantidades.</li>
+<li>Informe o nome e o telefone com DDD.</li>
+<li>Escreva a observação, se houver.</li>
+<li>Receba o pagamento e marque Pix, Débito, Crédito ou Dinheiro.</li>
+<li>Clique em <strong>Lançar pedido</strong>.</li>
+</ol>
+<p>O pedido entra como pago, para retirada, e vai para a cozinha. Você pode imprimir a comanda em seguida.</p>
+</div><figure class="guide-figure" style="max-width:420px"><a href="img/balcao.webp" target="_blank" rel="noopener" aria-label="Ampliar: Janela da venda balcão"><img src="img/balcao.webp" alt="Janela da venda balcão" width="1470" height="1434" loading="lazy"></a><figcaption>Janela da venda balcão</figcaption></figure></div>
+<div class="note">O telefone serve para avisar o cliente quando o pedido ficar pronto. Confira o número antes de lançar.</div>
+<h3>Dúvidas comuns</h3>
+<details><summary>O sistema pede para abrir o caixa</summary><p>A loja exige caixa aberto para vender. Peça ao supervisor para abrir em <a href="#caixa">Caixa</a> e lance de novo.</p></details>
+<details><summary>Lancei com a forma de pagamento errada</summary><p>Peça ao supervisor ou ao administrador para cancelar e lance outra vez com a forma certa. Assim o fechamento do caixa bate.</p></details><div class="next"><a href="#cancelar"><small>Próximo capítulo</small>Cancelar pedidos</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-cancelar" hidden><p class="crumb"><a href="#inicio">Manual</a> / Pedidos</p><h1>Cancelar pedidos</h1><p>O cancelamento tira o pedido do faturamento e, se você quiser, avisa o cliente. <strong>Não dá para desfazer.</strong></p>
+<h3>Pedido do delivery ou da venda balcão</h3>
+<div class="side"><div>
+<ol class="steps">
+<li>No <strong>CRM / Kanban</strong>, clique no <strong>✕</strong> do cartão.</li>
+<li>Escolha o <strong>Motivo</strong>: cliente desistiu, demora, chuva, fora da área, item em falta, cliente não pôde receber ou outro.</li>
+<li>Escreva uma observação, se ajudar a entender depois.</li>
+<li>Se o pedido estava pago, escolha como o valor será devolvido.</li>
+<li>Deixe marcado <strong>Avisar o cliente pelo WhatsApp</strong>, se for o caso.</li>
+<li>Clique em <strong>Cancelar pedido</strong>.</li>
+</ol>
+</div><figure class="guide-figure"><a href="img/cancelar.webp" target="_blank" rel="noopener" aria-label="Ampliar: Janela de cancelamento"><img src="img/cancelar.webp" alt="Janela de cancelamento" width="696" height="665" loading="lazy"></a><figcaption>Janela de cancelamento</figcaption></figure></div>
+<table class="fields">
+<tr><th>Devolução</th><th>O que acontece</th></tr>
+<tr><td>Estorno no Mercado Pago</td><td>Para pedido pago online. O sistema pede o estorno na hora.</td></tr>
+<tr><td>Pix feito pela loja</td><td><strong>O sistema não faz o Pix.</strong> Alguém da loja precisa enviar o valor.</td></tr>
+<tr><td>Devolvido no balcão</td><td>Você já entregou o dinheiro ao cliente.</td></tr>
+<tr><td>Sem devolução</td><td>O valor não volta.</td></tr>
+</table>
+<p>Aparecem só as opções que combinam com a forma de pagamento do pedido.</p>
+<h3>Pedido de mesa</h3>
+<table class="fields">
+<tr><th>Situação</th><th>Quem cancela</th></tr>
+<tr><td>Pedido ainda na cozinha</td><td>O garçom, com o código dele, dentro da comanda.</td></tr>
+<tr><td>Pedido já liberado ou entregue</td><td>Administrador ou supervisor.</td></tr>
+<tr><td>Comanda sem pedidos</td><td>Qualquer pessoa da equipe.</td></tr>
+<tr><td>Comanda com pedidos</td><td>Administrador ou supervisor. Todos os pedidos dela são cancelados.</td></tr>
+</table>
+<div class="note">Se a venda tem cupom fiscal ativo, cancele primeiro o cupom. Veja <a href="#fiscal">Notas fiscais</a>.</div><div class="next"><a href="#mesas"><small>Próximo capítulo</small>Mesas e comandas</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-mesas" hidden><p class="crumb"><a href="#inicio">Manual</a> / Salão</p><h1>Mesas e comandas</h1><p>Cada mesa pode ter uma ou mais comandas abertas. O garçom lança os pedidos, a cozinha recebe na hora e a conta se soma sozinha.</p>
+<h3>O mapa das mesas</h3>
+<figure class="guide-figure"><a href="img/mesas-mapa.webp" target="_blank" rel="noopener" aria-label="Ampliar: Mapa de mesas da Hamburgueria Exemplo"><img src="img/mesas-mapa.webp" alt="Mapa de mesas da Hamburgueria Exemplo" width="1698" height="1115" loading="lazy"></a><figcaption>Mapa de mesas da Hamburgueria Exemplo</figcaption></figure>
+<ol class="legend two">
+<li><strong>Novo pedido:</strong> atalho para lançar numa comanda já aberta.</li>
+<li><strong>Áreas:</strong> mostram só as mesas de um ambiente.</li>
+<li><strong>Liberados:</strong> pedidos prontos que o garçom precisa levar.</li>
+<li><strong>Pedidos pelo QR:</strong> feitos pelo cliente, esperando alguém confirmar.</li>
+</ol>
+<p>A cor mostra a situação: branca está livre, azul está ocupada e amarela tem pedido na cozinha. O sino indica que o cliente chamou o garçom; o papel, que pediu a conta. O quadro <strong>Balcão</strong> guarda as comandas de quem não está em mesa.</p>
+<h3><span class="step">1</span>Abrir a comanda</h3>
+<div class="side"><div>
+<ol class="steps">
+<li>Toque na mesa.</li>
+<li>Preencha nome, telefone com DDD e número de pessoas.</li>
+<li>Escolha o garçom e digite o código dele. Se o usuário que entrou no sistema está ligado a esse garçom, o código não é pedido.</li>
+<li>Toque em <strong>Abrir comanda</strong>.</li>
+</ol>
+<p>Cada um paga o seu? Abra uma comanda por pessoa na mesma mesa.</p>
+</div><figure class="guide-figure"><a href="img/mesa-abrir.webp" target="_blank" rel="noopener" aria-label="Ampliar: Abrir comanda na Mesa 3"><img src="img/mesa-abrir.webp" alt="Abrir comanda na Mesa 3" width="696" height="631" loading="lazy"></a><figcaption>Abrir comanda na Mesa 3</figcaption></figure></div>
+<h3><span class="step">2</span>Lançar o pedido</h3>
+<figure class="guide-figure" style="max-width:760px"><a href="img/lancar.webp" target="_blank" rel="noopener" aria-label="Ampliar: Escolha dos itens do pedido"><img src="img/lancar.webp" alt="Escolha dos itens do pedido" width="1470" height="1434" loading="lazy"></a><figcaption>Escolha dos itens do pedido</figcaption></figure>
+<ol class="steps">
+<li>Na comanda, toque em <strong>Lançar pedido</strong>.</li>
+<li>Toque nos itens. Se o item tiver opções, marque o ponto da carne, os acréscimos e a observação.</li>
+<li>Confira a lista e a observação geral.</li>
+<li>Informe o garçom e o código e envie para a cozinha.</li>
+</ol>
+<h3><span class="step">3</span>Levar à mesa</h3>
+<p>Quando a cozinha libera, o pedido aparece em <strong>Liberados</strong>. Depois de servir, toque em <strong>Entregue na mesa</strong>.</p>
+<figure class="guide-figure"><a href="img/liberados.webp" target="_blank" rel="noopener" aria-label="Ampliar: Pedidos prontos para levar"><img src="img/liberados.webp" alt="Pedidos prontos para levar" width="1698" height="500" loading="lazy"></a><figcaption>Pedidos prontos para levar</figcaption></figure>
+<h3>Mudanças na comanda</h3>
+<figure class="guide-figure" style="max-width:600px"><a href="img/comanda.webp" target="_blank" rel="noopener" aria-label="Ampliar: Comanda da Ana, na Mesa 2"><img src="img/comanda.webp" alt="Comanda da Ana, na Mesa 2" width="930" height="932" loading="lazy"></a><figcaption>Comanda da Ana, na Mesa 2</figcaption></figure>
+<table class="fields">
+<tr><th>Preciso…</th><th>Use</th></tr>
+<tr><td>Mudar o cliente de lugar</td><td><strong>Trocar de mesa</strong>. Os pedidos vão junto.</td></tr>
+<tr><td>Passar um item para outra pessoa</td><td><strong>Transferir</strong>, no item. Escolha a quantidade e a comanda de destino.</td></tr>
+<tr><td>Unir duas comandas</td><td><strong>Juntar comandas</strong>.</td></tr>
+<tr><td>Corrigir nome, telefone ou pessoas</td><td>O lápis, no topo da comanda.</td></tr>
+<tr><td>Saber quem fez cada coisa</td><td><strong>Histórico</strong>, no fim da comanda.</td></tr>
+</table><div class="next"><a href="#conta"><small>Próximo capítulo</small>Fechar a conta</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-conta" hidden><p class="crumb"><a href="#inicio">Manual</a> / Salão</p><h1>Fechar a conta</h1><p>A conta já chega somada. Você confere, escolhe se cobra o serviço, divide se for preciso e registra como foi pago.</p>
+<figure class="guide-figure" style="max-width:560px"><a href="img/conta.webp" target="_blank" rel="noopener" aria-label="Ampliar: Fechamento da conta da Gabi, na Mesa 9"><img src="img/conta.webp" alt="Fechamento da conta da Gabi, na Mesa 9" width="930" height="862" loading="lazy"></a><figcaption>Fechamento da conta da Gabi, na Mesa 9</figcaption></figure>
+<h3>Passo a passo</h3>
+<ol class="steps">
+<li>Abra a comanda e toque em <strong>Fechar conta</strong>.</li>
+<li>Deixe ligado ou desligue <strong>Incluir serviço do garçom</strong>. O serviço é opcional para o cliente.</li>
+<li>Se houver desconto, digite o valor em reais.</li>
+<li>Em <strong>Dividir por</strong>, informe quantas pessoas vão pagar. O sistema mostra o valor de cada uma.</li>
+<li>Toque em <strong>Imprimir prévia</strong> se o cliente quiser conferir no papel.</li>
+<li>Escolha a forma de pagamento. Para mais de uma, adicione outra linha e ajuste os valores até fechar o total.</li>
+<li>Confirme o fechamento. A mesa fica livre e a venda entra no caixa.</li>
+</ol>
+<div class="example"><h4>Exemplo: duas formas de pagamento</h4><p>A conta deu R$ 105,16. O casal paga R$ 60,00 no Pix e o resto no cartão. Na primeira linha, escolha Pix e digite 60,00. Adicione outra linha, escolha Crédito e digite 45,16.</p></div>
+<h3>Pagar várias comandas juntas</h3>
+<p>Na janela de fechamento, use <strong>Juntar comandas nesta conta</strong>, marque quem vai pagar junto e toque em <strong>Juntar na conta</strong>. As comandas passam a ser uma só.</p>
+<h3>Dúvidas comuns</h3>
+<details><summary>O cliente pediu a conta, mas ainda vai ficar</summary><p>Toque em <strong>Pedir conta</strong> na comanda. A mesa ganha o sinal de conta pedida, e a comanda continua aberta.</p></details>
+<details><summary>Fechei a conta errada</summary><p>Conta fechada não reabre. Avise o administrador, para a correção ser registrada no caixa.</p></details><div class="next"><a href="#qr-mesa"><small>Próximo capítulo</small>QR code da mesa</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-qr-mesa" hidden><p class="crumb"><a href="#inicio">Manual</a> / Salão</p><h1>QR code da mesa</h1><p>Cada mesa pode ter um QR code próprio. O cliente aponta a câmera e vê o cardápio, chama o garçom, pede a conta e, se a loja permitir, faz o pedido.</p>
+<div class="side"><div>
+<h3>O que o cliente pode fazer</h3>
+<ul class="check">
+<li>Ver o cardápio com fotos ou numa lista simples.</li>
+<li>Tocar em <strong>Chamar garçom</strong>: a mesa ganha um sino no mapa.</li>
+<li>Tocar em <strong>Pedir a conta</strong>: a mesa ganha o sinal de conta.</li>
+<li>Pedir direto do celular, nas mesas com essa opção.</li>
+</ul>
+</div><figure class="guide-figure"><a href="img/mesa-qr.webp" target="_blank" rel="noopener" aria-label="Ampliar: O que o cliente vê ao ler o QR"><img src="img/mesa-qr.webp" alt="O que o cliente vê ao ler o QR" width="800" height="1600" loading="lazy"></a><figcaption>O que o cliente vê ao ler o QR</figcaption></figure></div>
+<h3>Três modos de pedido</h3>
+<table class="fields">
+<tr><th>Modo</th><th>Como funciona</th></tr>
+<tr><td>Desligado</td><td>O cliente só consulta o cardápio e chama o garçom.</td></tr>
+<tr><td>Com confirmação</td><td>O pedido espera alguém da equipe confirmar. Bom para começar.</td></tr>
+<tr><td>Direto</td><td>O pedido vai para a cozinha sem passar por ninguém.</td></tr>
+</table>
+<div class="note">Para pedir pelo QR, o cliente precisa ter uma comanda aberta na mesa e usar o mesmo telefone dela. Isso evita pedido feito por quem não está na loja.</div>
+<h3>Confirmar um pedido do QR</h3>
+<ol class="steps">
+<li>No mapa, veja o quadro <strong>Pedidos pelo QR aguardando confirmação</strong>.</li>
+<li>Confira a mesa, o nome e os itens.</li>
+<li>Toque em <strong>Confirmar</strong> para mandar à cozinha ou em <strong>Recusar</strong>.</li>
+</ol>
+<h3>Imprimir os QR codes</h3>
+<ol class="steps">
+<li>O administrador abre <strong>Mesas e Balcão → Configurar</strong>.</li>
+<li>Escolhe o modo de pedido de cada mesa.</li>
+<li>Clica em <strong>Imprimir QR codes das mesas</strong> e cola cada um na mesa certa.</li>
+</ol>
+<p>O QR de cada mesa é sempre o mesmo. Se um adesivo estragar, imprima de novo.</p><div class="next"><a href="#mesas-config"><small>Próximo capítulo</small>Configurar mesas, áreas e garçons</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-mesas-config" hidden><p class="crumb"><a href="#inicio">Manual</a> / Salão</p><h1>Configurar mesas, áreas e garçons</h1><p>Tudo fica em <strong>Mesas e Balcão → Configurar</strong>. Só o administrador vê essa aba.</p>
+<figure class="guide-figure"><a href="img/mesas-config.webp" target="_blank" rel="noopener" aria-label="Ampliar: Aba Configurar"><img src="img/mesas-config.webp" alt="Aba Configurar" width="1698" height="1715" loading="lazy"></a><figcaption>Aba Configurar</figcaption></figure>
+<h3>O que ajustar</h3>
+<table class="fields">
+<tr><th>Ajuste</th><th>Como usar</th></tr>
+<tr><td>Mesas</td><td>Crie uma a uma ou em faixa: <em>1-20</em> cria da Mesa 1 à Mesa 20.</td></tr>
+<tr><td>Áreas</td><td>Ambientes, como Salão e Varanda. Uma área pode ter um garçom responsável.</td></tr>
+<tr><td>Garçons</td><td>Nome e código de 4 números. Se o garçom tem usuário no sistema, ligue um ao outro: ele deixa de precisar do código.</td></tr>
+<tr><td>Taxa de serviço</td><td>A porcentagem sugerida no fechamento da conta.</td></tr>
+<tr><td>Comissão</td><td>A porcentagem usada no relatório de comissões dos garçons.</td></tr>
+<tr><td>Etapa "Em preparo"</td><td>Ligada, a cozinha marca quando começa um pedido, além de quando termina.</td></tr>
+<tr><td>Pedido pelo QR</td><td>O modo de cada mesa. Veja <a href="#qr-mesa">QR code da mesa</a>.</td></tr>
+<tr><td>Totens</td><td>Os aparelhos em Modo Totem, com a opção de desligar à distância.</td></tr>
+</table>
+<div class="warn">O código identifica quem abriu a comanda e lançou o pedido, e vale para a comissão. Cada garçom deve ter o seu e não emprestar.</div>
+<h3>Relatórios do salão</h3>
+<p>A aba <strong>Relatórios</strong> mostra o total por garçom com a comissão, por mesa, por forma de pagamento e os itens mais vendidos. <strong>Exportar comissões (CSV)</strong> baixa a planilha para pagar os garçons.</p>
+<figure class="guide-figure"><a href="img/mesas-relatorio.webp" target="_blank" rel="noopener" aria-label="Ampliar: Relatório das mesas no mês"><img src="img/mesas-relatorio.webp" alt="Relatório das mesas no mês" width="1698" height="1415" loading="lazy"></a><figcaption>Relatório das mesas no mês</figcaption></figure><div class="next"><a href="#cozinha"><small>Próximo capítulo</small>A tela da cozinha</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-cozinha" hidden><p class="crumb"><a href="#inicio">Manual</a> / Cozinha e entrega</p><h1>A tela da cozinha</h1><p>Todos os pedidos chegam aqui, de mesa, balcão, WhatsApp e loja online, do mais antigo para o mais novo. Deixe a tela aberta num computador, tablet ou TV perto do fogão.</p>
+<figure class="guide-figure"><a href="img/cozinha.webp" target="_blank" rel="noopener" aria-label="Ampliar: Pedidos em preparo na Hamburgueria Exemplo"><img src="img/cozinha.webp" alt="Pedidos em preparo na Hamburgueria Exemplo" width="1698" height="1145" loading="lazy"></a><figcaption>Pedidos em preparo na Hamburgueria Exemplo</figcaption></figure>
+<h3>Preparar e liberar</h3>
+<ol class="steps">
+<li>Pegue o primeiro pedido da fila. Leia os acréscimos e a observação de cada item.</li>
+<li>Se a loja usa essa etapa, toque em <strong>Começar preparo</strong>.</li>
+<li>Terminou? Toque em <strong>Liberar</strong>.</li>
+</ol>
+<p>O pedido de mesa vai para a lista de liberados do garçom. O de entrega vai para <strong>Entregas</strong>, e o cliente recebe a mensagem de pronto. O de retirada avisa que já pode buscar.</p>
+<h3>O tempo de cada pedido</h3>
+<p>O cartão mostra há quantos minutos o pedido entrou. A cor muda aos <strong>15 minutos</strong> e de novo aos <strong>25 minutos</strong>, para chamar atenção para o que está atrasando.</p>
+<h3>Imprimir</h3>
+<ul class="check">
+<li><strong>Imprimir</strong> no cartão tira a comanda daquele pedido.</li>
+<li>Ligue <strong>Imprimir os pedidos novos automaticamente</strong> no computador que tem a impressora. A opção vale só para aquele aparelho.</li>
+</ul>
+<h3>Dúvidas comuns</h3>
+<details><summary>Não toca o aviso de pedido novo</summary><p>Confira o volume do aparelho e toque uma vez na tela depois de abrir. O navegador só libera o som após um toque.</p></details>
+<details><summary>Um pedido do WhatsApp não apareceu</summary><p>Ele só entra na cozinha depois de pago. Veja no Kanban se ainda está em <strong>Aguardando pagamento</strong>.</p></details>
+<details><summary>Liberei sem querer</summary><p>Avise o garçom ou o entregador. O pedido liberado não volta para a cozinha, mas continua na lista <strong>Liberados nas últimas horas</strong>, para consulta.</p></details><div class="next"><a href="#entregas"><small>Próximo capítulo</small>Entregas e entregadores</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-entregas" hidden><p class="crumb"><a href="#inicio">Manual</a> / Cozinha e entrega</p><h1>Entregas e entregadores</h1><p>Esta tela organiza quem leva cada pedido. O entregador vê endereço, itens e quanto receber.</p>
+<figure class="guide-figure"><a href="img/entregas.webp" target="_blank" rel="noopener" aria-label="Ampliar: Pedidos prontos para sair"><img src="img/entregas.webp" alt="Pedidos prontos para sair" width="1698" height="1115" loading="lazy"></a><figcaption>Pedidos prontos para sair</figcaption></figure>
+<ol class="legend two">
+<li><strong>Disponível e Indisponível:</strong> o entregador entra na fila ou sai dela.</li>
+<li><strong>Abas:</strong> prontos para sair, em rota e retiradas.</li>
+<li><strong>Quanto receber:</strong> valor e forma de pagamento, com o troco. Pedido pago online aparece como pago.</li>
+<li><strong>Maps, Waze e Ligar:</strong> abrem a rota ou a ligação no celular.</li>
+<li><strong>Sair para entrega:</strong> registra a saída.</li>
+</ol>
+<h3>O dia do entregador</h3>
+<div class="side"><div>
+<ol class="steps">
+<li>Ao chegar, toque em <strong>Disponível</strong>, escolha o seu nome e digite o código.</li>
+<li>Quando chegar a sua vez, toque em <strong>Sair para entrega</strong> no pedido e confirme com o código. O cliente recebe o aviso de que o pedido saiu.</li>
+<li>Entregou? Abra <strong>Em rota</strong> e toque em <strong>Entregue</strong>.</li>
+<li>De volta à loja, toque em <strong>Disponível</strong> de novo para voltar à fila.</li>
+<li>No fim do turno, toque em <strong>Indisponível</strong>.</li>
+</ol>
+</div><figure class="guide-figure"><a href="img/sair.webp" target="_blank" rel="noopener" aria-label="Ampliar: Confirmar a saída com o código"><img src="img/sair.webp" alt="Confirmar a saída com o código" width="696" height="428" loading="lazy"></a><figcaption>Confirmar a saída com o código</figcaption></figure></div>
+<h3>Pedido para retirar</h3>
+<p>Quando o cliente buscar, abra a aba <strong>Retiradas</strong> e toque em <strong>Retirado</strong>. Se o pagamento é na retirada, receba antes.</p>
+<h3>Cadastrar entregadores</h3>
+<p>Só o administrador vê o botão <strong>Entregadores e fila</strong>.</p>
+<figure class="guide-figure"><a href="img/entregadores.webp" target="_blank" rel="noopener" aria-label="Ampliar: Cadastro de entregadores e regra da fila"><img src="img/entregadores.webp" alt="Cadastro de entregadores e regra da fila" width="1698" height="845" loading="lazy"></a><figcaption>Cadastro de entregadores e regra da fila</figcaption></figure>
+<ol class="steps">
+<li>Clique em <strong>Entregadores e fila</strong>.</li>
+<li>Em <strong>Quem pega o próximo pedido</strong>, escolha a ordem de chegada ou qualquer entregador disponível.</li>
+<li>Escreva o nome, crie um código de 4 números e clique em <strong>Cadastrar</strong>.</li>
+<li>Quem saiu da equipe: desligue <strong>Ativo</strong>. Quem esqueceu o código: use <strong>Trocar código</strong>.</li>
+</ol>
+<h3>Dúvidas comuns</h3>
+<details><summary>Aparece "A vez é de…"</summary><p>A loja usa a fila por ordem de chegada. Só o primeiro da fila pega o próximo pedido. O administrador pode despachar por outro, se precisar.</p></details>
+<details><summary>Código bloqueado</summary><p>Depois de 5 tentativas erradas, o código fica bloqueado por alguns minutos. Se a pessoa esqueceu, o administrador cria um novo.</p></details><div class="next"><a href="#totem"><small>Próximo capítulo</small>Modo Totem</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-totem" hidden><p class="crumb"><a href="#inicio">Manual</a> / Cozinha e entrega</p><h1>Modo Totem</h1><p>O Modo Totem deixa um tablet ou uma TV preso numa tela só: Mesas, Cozinha ou Entregas. Quem usa não vê conversas, relatórios nem configurações.</p>
+<h3>Ativar no aparelho</h3>
+<div class="side"><div>
+<ol class="steps">
+<li>No próprio aparelho, entre com o usuário de administrador.</li>
+<li>Abra <strong>Mesas e Balcão</strong>, <strong>Cozinha</strong> ou <strong>Entregas</strong> e clique em <strong>Modo Totem</strong>.</li>
+<li>Dê um <strong>Nome do totem</strong>, como <em>Tablet do salão</em>, e escolha a <strong>Tela do totem</strong>.</li>
+<li>Clique em <strong>Ativar e sair do meu login</strong>. O seu usuário sai daquele aparelho.</li>
+<li>Toque em <strong>Tela cheia</strong>.</li>
+</ol>
+</div><figure class="guide-figure"><a href="img/totem.webp" target="_blank" rel="noopener" aria-label="Ampliar: Ativar o Modo Totem"><img src="img/totem.webp" alt="Ativar o Modo Totem" width="696" height="557" loading="lazy"></a><figcaption>Ativar o Modo Totem</figcaption></figure></div>
+<h3>Usar</h3>
+<p>No totem, cada garçom ou entregador se identifica com o nome e o código de 4 números. Cancelar o que já saiu da cozinha continua sendo tarefa do gestor.</p>
+<h3>Sair ou desligar</h3>
+<ul class="check">
+<li><strong>No aparelho:</strong> toque em <strong>Sair do modo totem</strong> e digite o e-mail e a senha de um administrador.</li>
+<li><strong>À distância:</strong> em <strong>Mesas e Balcão → Configurar</strong>, desligue o totem na lista. Faça isso se o aparelho for perdido.</li>
+</ul><div class="next"><a href="#painel"><small>Próximo capítulo</small>Painel gerencial</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-painel" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão</p><h1>Painel gerencial</h1><p>O painel mostra Kanban, Cozinha, Mesas e Entregas ao mesmo tempo, ao vivo. Serve para acompanhar a noite inteira numa tela só.</p>
+<figure class="guide-figure"><a href="img/painel.webp" target="_blank" rel="noopener" aria-label="Ampliar: Os quatro quadros do painel gerencial"><img src="img/painel.webp" alt="Os quatro quadros do painel gerencial" width="1784" height="1096" loading="lazy"></a><figcaption>Os quatro quadros do painel gerencial</figcaption></figure>
+<h3>Ajustar a tela</h3>
+<ul class="check">
+<li>Os botões <strong>−</strong> e <strong>+</strong> mudam o tamanho de cada quadro.</li>
+<li><strong>⤢</strong> amplia um quadro. A seta ↗ abre a tela completa dele.</li>
+<li><strong>Modo TV</strong> tira o menu e ocupa a tela toda.</li>
+</ul>
+<div class="note">Os quadros funcionam de verdade: um toque em Liberar aqui libera o pedido. Numa TV que fica à vista de clientes, prefira mostrar só a tela que faz sentido para eles.</div><div class="next"><a href="#caixa"><small>Próximo capítulo</small>Caixa: abrir, movimentar e fechar</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-caixa" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão</p><h1>Caixa: abrir, movimentar e fechar</h1><p>O caixa é opcional e aparece no menu do supervisor e do administrador. Com ele ligado, as vendas entram sozinhas e, no fim do turno, o sistema compara o que foi contado com o que deveria ter.</p>
+<figure class="guide-figure"><a href="img/caixa.webp" target="_blank" rel="noopener" aria-label="Ampliar: Caixa aberto, visto pelo administrador"><img src="img/caixa.webp" alt="Caixa aberto, visto pelo administrador" width="1698" height="935" loading="lazy"></a><figcaption>Caixa aberto, visto pelo administrador</figcaption></figure>
+<ol class="legend two">
+<li><strong>Sangria:</strong> dinheiro que sai da gaveta.</li>
+<li><strong>Suprimento:</strong> dinheiro que entra na gaveta sem ser venda.</li>
+<li><strong>Fechar caixa:</strong> encerra o turno.</li>
+<li><strong>Histórico:</strong> os fechamentos anteriores. Só o administrador vê.</li>
+<li><strong>Caixas e origens:</strong> quais vendas entram em cada caixa. Só o administrador vê.</li>
+</ol>
+<h3>Ligar o caixa</h3>
+<ol class="steps">
+<li>O administrador abre <strong>Caixa</strong> e clica em <strong>Ativar caixa</strong>.</li>
+<li>Em <strong>Caixas e origens</strong>, escolhe o que entra em cada um: mesas, balcão e online. Cada origem fica num caixa só.</li>
+<li>Se quiser, liga <strong>Exigir caixa aberto</strong>. A partir daí, ninguém vende no balcão nem fecha conta com o caixa fechado.</li>
+</ol>
+<h3>No dia a dia</h3>
+<ol class="steps">
+<li><strong>Abrir:</strong> clique em <strong>Abrir caixa</strong> e informe o troco que está na gaveta.</li>
+<li><strong>Movimentar:</strong> a cada retirada ou entrada de dinheiro, registre a sangria ou o suprimento com o motivo.</li>
+<li><strong>Fechar:</strong> conte e informe os valores, como mostrado abaixo.</li>
+</ol>
+<h3>Fechar às cegas</h3>
+<div class="side"><div>
+<p>Quem fecha não vê o valor esperado. Isso faz a contagem ser real.</p>
+<ol class="steps">
+<li>Clique em <strong>Fechar caixa</strong>.</li>
+<li>Em <strong>Dinheiro na gaveta</strong>, digite tudo o que contou, com o troco.</li>
+<li>Em Pix, Débito e Crédito, digite os totais da maquininha e do extrato.</li>
+<li>Escreva uma observação, se houver diferença conhecida.</li>
+<li>Confirme e confira o relatório com a diferença por forma de pagamento.</li>
+</ol>
+</div><figure class="guide-figure"><a href="img/caixa-fechar.webp" target="_blank" rel="noopener" aria-label="Ampliar: Fechamento sem o valor esperado"><img src="img/caixa-fechar.webp" alt="Fechamento sem o valor esperado" width="696" height="680" loading="lazy"></a><figcaption>Fechamento sem o valor esperado</figcaption></figure></div>
+<div class="example"><h4>Exemplo</h4><p>O Renato abriu com R$ 150,00 de troco, vendeu R$ 128,60 em dinheiro e fez uma sangria de R$ 80,00. O esperado na gaveta é R$ 198,60. Se ele contar R$ 195,60, o relatório mostra R$ 3,00 a menos.</p></div>
+<h3>Dúvidas comuns</h3>
+<details><summary>O dinheiro das entregas entra quando?</summary><p>O pedido com pagamento na entrega entra no caixa junto com as outras vendas online. Receba o dinheiro do entregador antes de fechar.</p></details>
+<details><summary>Esqueci de registrar uma sangria e já fechei</summary><p>O fechamento não reabre. Avise o administrador e escreva o motivo da diferença.</p></details><div class="next"><a href="#relatorios"><small>Próximo capítulo</small>Relatórios de vendas</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-relatorios" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão</p><h1>Relatórios de vendas</h1><p>O administrador vê as vendas do delivery e do balcão em <strong>Delivery → Relatórios</strong>. As vendas das mesas ficam em <strong>Mesas e Balcão → Relatórios</strong>.</p>
+<figure class="guide-figure"><a href="img/relatorio.webp" target="_blank" rel="noopener" aria-label="Ampliar: Relatório do delivery nos últimos 30 dias"><img src="img/relatorio.webp" alt="Relatório do delivery nos últimos 30 dias" width="1698" height="1257" loading="lazy"></a><figcaption>Relatório do delivery nos últimos 30 dias</figcaption></figure>
+<h3>Consultar</h3>
+<ol class="steps">
+<li>Escolha <strong>Hoje</strong>, <strong>Ontem</strong>, <strong>7 dias</strong>, <strong>30 dias</strong> ou <strong>Este mês</strong>.</li>
+<li>Para outro período, preencha as datas e clique em <strong>Ver</strong>.</li>
+<li>Use <strong>Exportar Excel</strong> para guardar ou trabalhar os números.</li>
+</ol>
+<h3>O que cada número diz</h3>
+<table class="fields">
+<tr><th>Número</th><th>Como ler</th></tr>
+<tr><td>Faturamento</td><td>O que foi vendido, já sem os cancelados.</td></tr>
+<tr><td>Ticket médio</td><td>Quanto cada pedido vale em média. Bom para saber se os acréscimos e combos ajudam.</td></tr>
+<tr><td>Conversão online</td><td>De cada 100 pedidos que esperavam pagamento online, quantos foram pagos.</td></tr>
+<tr><td>Horário de pico e dia da semana</td><td>Quando reforçar a equipe.</td></tr>
+<tr><td>Entregas e retiradas</td><td>Tempo de preparo e de entrega. Depende de a equipe marcar as etapas na hora certa.</td></tr>
+<tr><td>Cancelamentos</td><td>Quantos foram e por quê.</td></tr>
+</table>
+<div class="note">Para o faturamento total da loja, some o relatório do delivery com o das mesas. O pacote da <a href="#contabilidade">Contabilidade</a> já traz os dois juntos.</div><div class="next"><a href="#contabilidade"><small>Próximo capítulo</small>Pacote para o contador</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-contabilidade" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão</p><h1>Pacote para o contador</h1><p>A tela <strong>Contabilidade</strong> reúne vendas, pagamentos, itens, cancelamentos e caixas do período num arquivo só. É um relatório de gestão: <strong>não substitui a nota fiscal</strong>.</p>
+<figure class="guide-figure"><a href="img/contabilidade.webp" target="_blank" rel="noopener" aria-label="Ampliar: Tela Contabilidade"><img src="img/contabilidade.webp" alt="Tela Contabilidade" width="1698" height="830" loading="lazy"></a><figcaption>Tela Contabilidade</figcaption></figure>
+<h3>Baixar ou enviar</h3>
+<ol class="steps">
+<li>Clique em <strong>Mês passado</strong> ou escolha as datas.</li>
+<li>Escolha o formato: planilha, CSV ou os dois.</li>
+<li>Clique em <strong>Baixar (ZIP)</strong> ou em <strong>Enviar agora ao contador</strong>.</li>
+</ol>
+<h3>Enviar todo mês sozinho</h3>
+<ol class="steps">
+<li>Em <strong>Contador</strong>, escreva até 3 e-mails, separados por vírgula.</li>
+<li>Escolha o formato e ligue <strong>Enviar o mês anterior automaticamente</strong>.</li>
+<li>Clique em <strong>Salvar</strong>.</li>
+</ol>
+<p>O quadro <strong>Envios</strong> guarda o que já foi mandado.</p><div class="next"><a href="#fiscal"><small>Próximo capítulo</small>Notas fiscais (em preparação)</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-fiscal" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão</p><h1>Notas fiscais (em preparação)</h1><div class="warn"><strong>Hoje este módulo funciona em simulação ou em teste, sem valor fiscal.</strong> Nenhum cupom emitido nele vale como nota. Continue emitindo pelo seu sistema atual até o suporte avisar que a sua loja está liberada.</div>
+<p>O módulo é ligado loja por loja. Se <strong>Notas fiscais</strong> não aparece no menu, a sua loja ainda não participa.</p>
+<figure class="guide-figure"><a href="img/fiscal.webp" target="_blank" rel="noopener" aria-label="Ampliar: Vendas sem cupom, em simulação"><img src="img/fiscal.webp" alt="Vendas sem cupom, em simulação" width="1698" height="995" loading="lazy"></a><figcaption>Vendas sem cupom, em simulação</figcaption></figure>
+<h3>As abas</h3>
+<table class="fields">
+<tr><th>Aba</th><th>O que mostra</th></tr>
+<tr><td>Emitidas</td><td>Os cupons do período, com a situação de cada um. Em <strong>Ver</strong>, dá para imprimir, baixar o XML e enviar ao cliente.</td></tr>
+<tr><td>Vendas sem cupom</td><td>As vendas que ainda não têm cupom, com o botão <strong>Emitir</strong>.</td></tr>
+<tr><td>Configuração</td><td>Dados da loja, perfis fiscais e produtos. Só o administrador vê.</td></tr>
+</table>
+<h3>Preparar a loja</h3>
+<p>Os dados da empresa e os códigos dos produtos precisam vir do contador. Não preencha por conta própria.</p>
+<ul class="check">
+<li>Peça ao contador os códigos fiscais de cada tipo de produto.</li>
+<li>Confirme com ele o certificado digital da empresa.</li>
+<li>Fale com o suporte para combinar a data de início.</li>
+</ul>
+<div class="note">Nunca mande o certificado digital nem a senha dele por WhatsApp ou e-mail.</div>
+<h3>Cancelar um cupom</h3>
+<p>Abra o cupom em <strong>Emitidas → Ver</strong>, clique em <strong>Cancelar cupom</strong>, escreva o motivo com 15 letras ou mais e confirme que a mercadoria não saiu da loja. Só depois cancele o pedido.</p><div class="next"><a href="#usuarios"><small>Próximo capítulo</small>Usuários e perfis</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-usuarios" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão</p><h1>Usuários e perfis</h1><p>Crie um usuário para cada pessoa que atende ou administra. Garçons e entregadores podem usar só o código de 4 números.</p>
+<figure class="guide-figure"><a href="img/usuarios.webp" target="_blank" rel="noopener" aria-label="Ampliar: Equipe da Hamburgueria Exemplo"><img src="img/usuarios.webp" alt="Equipe da Hamburgueria Exemplo" width="1698" height="755" loading="lazy"></a><figcaption>Equipe da Hamburgueria Exemplo</figcaption></figure>
+<h3>Cadastrar uma pessoa</h3>
+<div class="side"><div>
+<ol class="steps">
+<li>Abra <strong>Usuários</strong> e clique em <strong>Adicionar usuário</strong>.</li>
+<li>Preencha nome, e-mail e uma senha inicial.</li>
+<li>Escolha o <strong>Perfil</strong>: User, Supervisor ou Admin.</li>
+<li>Marque as <strong>Filas</strong> que a pessoa atende. Sem fila, ela não vê as conversas dos clientes.</li>
+<li>Confira o horário de trabalho. Fora dele, a pessoa não entra no sistema.</li>
+<li>Clique em <strong>Adicionar</strong>.</li>
+</ol>
+</div><figure class="guide-figure" style="max-width:400px"><a href="img/usuario-novo.webp" target="_blank" rel="noopener" aria-label="Ampliar: Cadastro de usuário"><img src="img/usuario-novo.webp" alt="Cadastro de usuário" width="930" height="1256" loading="lazy"></a><figcaption>Cadastro de usuário</figcaption></figure></div>
+<h3>Qual perfil escolher</h3>
+<table class="fields">
+<tr><th>Função</th><th>Perfil sugerido</th></tr>
+<tr><td>Dono ou gerente geral</td><td>Admin</td></tr>
+<tr><td>Líder de turno e operador de caixa</td><td>Supervisor. Também cancela pedidos.</td></tr>
+<tr><td>Atendente do WhatsApp e do balcão</td><td>User</td></tr>
+<tr><td>Garçom, cozinha e entregador</td><td>Aparelho em <a href="#totem">Modo Totem</a>. Garçom e entregador usam o código de 4 números.</td></tr>
+</table>
+<div class="warn">Quando alguém sair da equipe, exclua o usuário e desative o código no mesmo dia. Não use um usuário para várias pessoas: o histórico deixa de mostrar quem fez o quê.</div>
+<p>Mudou o perfil de alguém? A mudança vale depois que a pessoa sair e entrar de novo.</p><div class="next"><a href="#conexoes"><small>Próximo capítulo</small>Conectar o WhatsApp da loja</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-conexoes" hidden><p class="crumb"><a href="#inicio">Manual</a> / Gestão</p><h1>Conectar o WhatsApp da loja</h1><p>É por essa conexão que o robô atende e que os avisos de pedido saem. Se ela cair, a loja online continua recebendo pedidos, mas o cliente deixa de receber as mensagens.</p>
+<figure class="guide-figure"><a href="img/conexoes.webp" target="_blank" rel="noopener" aria-label="Ampliar: Conexão da Hamburgueria Exemplo"><img src="img/conexoes.webp" alt="Conexão da Hamburgueria Exemplo" width="1698" height="455" loading="lazy"></a><figcaption>Conexão da Hamburgueria Exemplo</figcaption></figure>
+<h3>Conectar com o QR code</h3>
+<ol class="steps">
+<li>Abra <strong>Conexões</strong>. Para um número novo, clique em <strong>Nova conexão</strong>, escolha o WhatsApp, dê um nome e salve.</li>
+<li>Clique no botão de <strong>QR Code</strong> da conexão.</li>
+<li>No celular da loja, abra o WhatsApp, toque em <strong>Dispositivos conectados</strong> e em <strong>Conectar dispositivo</strong>.</li>
+<li>Aponte a câmera para o QR code e espere o status mudar para <strong>Conectado</strong>.</li>
+</ol>
+<h3>Para não cair</h3>
+<ul class="check">
+<li>Mantenha o WhatsApp do celular da loja atualizado.</li>
+<li>Não remova o aparelho em <strong>Dispositivos conectados</strong>.</li>
+<li>Abra o WhatsApp do celular com frequência, com internet.</li>
+</ul>
+<h3>Se desconectar</h3>
+<ol class="steps">
+<li>Em <strong>Conexões</strong>, veja se o status está como desconectado.</li>
+<li>Gere um novo QR code e leia com o celular da loja.</li>
+<li>Mande uma mensagem de teste de outro número.</li>
+</ol>
+<p>Se não voltar, clique em <strong>Chamar suporte</strong>.</p>
+<div class="warn">Não apague a conexão para tentar resolver. O robô e as filas estão ligados a ela.</div><div class="next"><a href="#ajuda"><small>Próximo capítulo</small>Problemas comuns</a></div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+<section class="doc" id="d-ajuda" hidden><p class="crumb"><a href="#inicio">Manual</a> / Ajuda</p><h1>Problemas comuns</h1><p>Antes de chamar o suporte, veja se o seu caso está aqui.</p>
+<h3>Pedidos</h3>
+<details><summary>O pedido não aparece na cozinha</summary><p>Veja no Kanban se ele está em <strong>Aguardando pagamento</strong>. Se for pedido do QR, confirme no mapa de mesas. Se já está pago, atualize a página da cozinha.</p></details>
+<details><summary>O cliente não recebeu a mensagem</summary><p>Confira se o WhatsApp está <strong>Conectado</strong> e se o telefone do pedido tem DDD e está certo.</p></details>
+<details><summary>Ninguém consegue pedir</summary><p>No topo da tela <strong>Delivery</strong>, veja se o canal está aberto. Confira também o pedido mínimo e os bairros.</p></details>
+<h3>Mesas e entregas</h3>
+<details><summary>Código do garçom incorreto</summary><p>Confira se o nome escolhido é o da pessoa certa. Se ela esqueceu o código, o administrador cria outro.</p></details>
+<details><summary>A mesa continua ocupada depois do pagamento</summary><p>Há outra comanda aberta nela. Toque na mesa para ver.</p></details>
+<h3>Sistema</h3>
+<details><summary>A tela parou de atualizar</summary><p>Confira a internet e recarregue a página. Os pedidos não se perdem. Se a página voltar ao início, abra a tela de novo pelo menu.</p></details>
+<details><summary>A impressora não imprime</summary><p>Verifique se ela está ligada e se é a impressora padrão do computador. A impressão automática é ligada em cada aparelho.</p></details>
+<h3>Falar com o suporte</h3>
+<p>Chame no WhatsApp <a href="https://wa.me/553140428010" target="_blank" rel="noopener">(31) 4042-8010</a> e mande de uma vez:</p>
+<ul class="check">
+<li>O nome da loja e o seu nome.</li>
+<li>O número do pedido ou da mesa, se houver.</li>
+<li>O que você fez, o que esperava e o que aconteceu.</li>
+<li>Uma foto ou um print da tela.</li>
+</ul>
+<div class="warn">O suporte não precisa da sua senha. Não mande senhas, códigos de garçom nem tokens por mensagem.</div><p class="help">Ficou alguma dúvida? <a href="https://wa.me/553140428010" target="_blank" rel="noopener">Fale com o suporte no WhatsApp</a>.</p></section>
+
+</main>
+</div>
+<dialog id="zoom" aria-label="Imagem ampliada"><button type="button">Fechar</button><img alt=""></dialog>
+<footer><div><span>ZapDelivery, um produto da TW Estratégia Digital. Telas com dados fictícios.</span><span><a href="https://wa.me/553140428010" target="_blank" rel="noopener">Falar com o suporte: (31) 4042-8010</a></span></div></footer>
+<script>
+(function(){
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+var docs=$$('main>section'),menu=$('#topicos'),btn=$('.menu-btn');
+var suave=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+// índice de cada manual, a partir dos subtítulos
+docs.forEach(function(d){var h=$$('h3',d);if(h.length<3||d.id==='d-inicio')return;var ul=document.createElement('ul');ul.className='toc';ul.setAttribute('aria-label','Neste manual');
+h.forEach(function(x){x.tabIndex=-1;var li=document.createElement('li'),b=document.createElement('button');b.type='button';var c=x.cloneNode(true),s=$('.step',c);if(s)s.textContent+='. ';b.textContent=c.textContent;b.onclick=function(){x.scrollIntoView({behavior:suave});x.focus({preventScroll:true})};li.appendChild(b);ul.appendChild(li)});
+h[0].parentNode.insertBefore(ul,h[0])});
+function mostrar(foco){var k=decodeURIComponent(location.hash.slice(1))||'inicio',alvo=document.getElementById('d-'+k);if(k==='conteudo')return;if(!alvo){k='inicio';alvo=$('#d-inicio')}
+docs.forEach(function(d){d.hidden=d!==alvo});$$('a',menu).forEach(function(a){if(a.getAttribute('href')==='#'+k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+$('#busca-lateral').hidden=k==='inicio';document.title=(k==='inicio'?'':$('h1',alvo).textContent+' | ')+'Manual do ZapDelivery';
+menu.classList.remove('aberto');btn.setAttribute('aria-expanded','false');limpar();
+if(foco){scrollTo({top:0,behavior:'instant'});$('#conteudo').focus({preventScroll:true})}}
+btn.onclick=function(){btn.setAttribute('aria-expanded',menu.classList.toggle('aberto'))};
+// busca sem diferenciar acentos
+var norm=function(t){return t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()};
+var base=docs.filter(function(d){return d.id!=='d-inicio'}).map(function(d){var t=$('h1',d).textContent,x=$$('p,li,td,summary,h3',d).filter(function(e){return !e.closest('.toc,.next,.crumb,.help')}).map(function(e){return e.textContent.trim()});return{k:d.id.slice(2),t:t,nt:norm(t),x:x,nx:x.map(norm)}});
+function limpar(){$$('.search').forEach(function(s){$('input',s).value='';$('div',s).innerHTML=''})}
+$$('.search').forEach(function(s){var out=$('div',s);$('input',s).addEventListener('input',function(){var q=norm(this.value.trim());out.innerHTML='';if(q.length<2)return;
+var pal=q.split(/\s+/),r=base.map(function(b){var i=-1,p=pal.every(function(w){return b.nt.indexOf(w)>=0})?10:0;b.nx.some(function(n,j){if(pal.every(function(w){return n.indexOf(w)>=0})){i=j;return true}});return{b:b,i:i,p:p+(i>=0?1:0)}}).filter(function(o){return o.p}).sort(function(a,b){return b.p-a.p}).slice(0,6);
+var ul=document.createElement(r.length?'ul':'div');ul.className='results';if(!r.length)ul.innerHTML='<p>Nada encontrado. Tente outra palavra.</p>';
+r.forEach(function(o){var li=document.createElement('li'),a=document.createElement('a');li.style.margin=0;a.href='#'+o.b.k;a.textContent=o.b.t;if(o.i>=0){var m=document.createElement('small'),t=o.b.x[o.i];m.textContent=t.length>110?t.slice(0,107)+'…':t;a.appendChild(m)}li.appendChild(a);ul.appendChild(li)});out.appendChild(ul)})});
+// ampliar imagem
+var z=$('#zoom');if(z.showModal){document.addEventListener('click',function(e){var a=e.target.closest('.guide-figure a');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();var i=$('img',z);i.src=a.href;z.className=(+$("img",a).getAttribute("width")||$("img",a).naturalWidth)>1200?"larga":"";i.alt=$('img',a).alt;z.showModal()});z.addEventListener('click',function(){z.close()})}
+addEventListener('hashchange',function(){mostrar(true)});mostrar(false);
+})();
+</script>
+</body>
+</html>
