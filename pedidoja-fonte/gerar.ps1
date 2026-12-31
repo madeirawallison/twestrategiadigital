@@ -88,6 +88,8 @@ foreach ($arq in Get-ChildItem (Join-Path $fonte 'paginas') -Filter *.html) {
 }
 
 # sitemap e robots
+# o manual é montado fora daqui (Projetos\manuais\zapdelivery) e copiado para pedidoja/manual/
+if (Test-Path (Join-Path $saida 'manual/index.html')) { $mapa += $dominio + 'manual/' }
 $hoje = Get-Date -Format 'yyyy-MM-dd'
 $urls = ($mapa | Sort-Object | ForEach-Object { "  <url><loc>$_</loc><lastmod>$hoje</lastmod></url>" }) -join "`n"
 [IO.File]::WriteAllText((Join-Path $saida 'sitemap.xml'), "<?xml version=""1.0"" encoding=""UTF-8""?>`n<urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9"">`n$urls`n</urlset>`n", $utf8)
